@@ -301,8 +301,8 @@ export const about = {
   stats: [
     { v: '5', l: 'apps live right now', s: 'Go on, try to break one' },
     { v: '120,496', l: 'nodes in my football graph', s: 'It started as a small side project' },
-    { v: '4', l: 'companies since 2023', s: 'From support chatbots to BMW plants' },
-    { v: '5', l: 'languages spoken', s: 'German is still in beta (A2–B1)' },
+    { v: '30+', l: 'FPS pose tracking on a CPU', s: 'No GPUs were harmed' },
+    { v: '684', l: 'model answers graded', s: 'None of them by another AI' },
   ],
   focusTitle: "Three things I'll happily talk about for too long",
   focus: [
