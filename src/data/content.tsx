@@ -295,7 +295,14 @@ export const about = {
   lead: 'I have trust issues with AI. Luckily, that turned out to be a career.',
   paragraphs: [
     "I'm from Goa, a place people save up all year to visit. I left it for German winters and an MSc in Artificial Intelligence at THWS. Now I'm at BMW in Munich, working on AI that can back up what it says.",
-    "My German is A2–B1, which means I can start any conversation and finish about half of them. I'm working on the other half.",
+    "The demo is the easy half of AI. I like the other half: checking the sources, testing the code and asking a very confident model how it knows. It makes me slightly annoying at demos and quite useful before a launch.",
+    'I learn by shipping. My football habit became a knowledge graph, F1 became a dashboard, and unfair letters got an AI agent that argues back. If something bothers me for long enough, it tends to end up with a repository.',
+  ],
+  stats: [
+    { v: '5', l: 'apps live right now', s: 'Go on, try to break one' },
+    { v: '120,496', l: 'nodes in my football graph', s: 'It started as a small side project' },
+    { v: '4', l: 'companies since 2023', s: 'From support chatbots to BMW plants' },
+    { v: '5', l: 'languages spoken', s: 'German is still in beta (A2–B1)' },
   ],
   focusTitle: "Three things I'll happily talk about for too long",
   focus: [

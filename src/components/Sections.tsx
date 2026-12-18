@@ -117,6 +117,11 @@ export function About() {
             </div>
           </Reveal>
         </div>
+        <Reveal className="about-stats">
+          {about.stats.map((x) => (
+            <div key={x.l}><b>{x.v}</b><span>{x.l}</span><small>{x.s}</small></div>
+          ))}
+        </Reveal>
         <div className="focus">
           <h3>{about.focusTitle}</h3>
           <div className="focus-grid">
