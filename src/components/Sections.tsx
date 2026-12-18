@@ -1,6 +1,6 @@
-import { about, experience, interests, profile, skills } from '../data/content';
+import { about, educationText, experience, interests, languagesText, profile, skills } from '../data/content';
 import { copyEmail, copySummary, mailto, printCV, showWork } from '../lib/ui';
-import { Arrow, interestIcon } from './Icons';
+import { Arrow, GitHub, interestIcon, LinkedIn } from './Icons';
 import { Reveal } from './Reveal';
 import { SectionHead } from './SectionHead';
 import { useState } from 'react';
@@ -105,16 +105,35 @@ export function About() {
             <p className="big no-print">{about.lead}</p>
             {about.paragraphs.map((p) => <p key={p} className="no-print">{p}</p>)}
             <p className="print-only">
-              <b>Education:</b> MSc Artificial Intelligence, THWS (2025–) · BTech Electronics and Computer Engineering, Goa College of Engineering (2024).{' '}
-              <b>Languages:</b> {about.languages}. <b>Interests:</b> {interests.map((i) => i.title.toLowerCase()).join(', ')}.
+              <b>Education:</b> {educationText}.{' '}
+              <b>Languages:</b> {languagesText}. <b>Interests:</b> {interests.map((i) => i.title.toLowerCase()).join(', ')}.
             </p>
-            <div className="facts">
-              <div><div className="k mono">Education</div><div className="v">{about.education.map((e) => <div key={e}>{e}</div>)}</div></div>
-              <div><div className="k mono">Languages</div><div className="v">{about.languages}</div></div>
-              <div><div className="k mono">Elsewhere</div><div className="v">
-                <a href={profile.github}>GitHub</a> · <a href={profile.kaggle}>Kaggle</a> · <a href={profile.linkedin}>LinkedIn</a>
-              </div></div>
-            </div>
+            <dl className="facts">
+              <div>
+                <dt className="mono">Education</dt>
+                <dd>
+                  {about.education.map((e) => (
+                    <div className="edu" key={e.degree}>
+                      <b>{e.degree}</b><span className="year">{e.year}</span><span>{e.school}</span>
+                    </div>
+                  ))}
+                </dd>
+              </div>
+              <div>
+                <dt className="mono">Languages</dt>
+                <dd className="langs">
+                  {about.languages.map((l) => <span key={l.name}><b>{l.name}</b>{l.level && ` ${l.level}`}</span>)}
+                </dd>
+              </div>
+              <div>
+                <dt className="mono">Elsewhere</dt>
+                <dd className="elsewhere">
+                  <a href={profile.github}><GitHub />GitHub</a>
+                  <a href={profile.linkedin}><LinkedIn />LinkedIn</a>
+                  <a href={profile.kaggle}>Kaggle<Arrow /></a>
+                </dd>
+              </div>
+            </dl>
           </Reveal>
         </div>
         <Reveal className="about-stats">

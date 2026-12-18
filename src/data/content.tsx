@@ -313,9 +313,22 @@ export const about = {
     { tag: 'cv', title: 'Computer vision', link: 'See the vision projects',
       text: "I built a smart lock that won't open for a photo of you, however good the photo. It has trust issues too. I've never been prouder." },
   ] as { tag: 'data' | 'agents' | 'cv'; title: string; link: string; text: string }[],
-  education: ['MSc AI, THWS (2025–)', 'BTech ECE, Goa College of Engineering (2024)'],
-  languages: 'English (C1), German (A2–B1), Hindi, Marathi, Konkani',
+  education: [
+    { degree: 'MSc Artificial Intelligence', school: 'THWS', year: '2025 – present' },
+    { degree: 'BTech Electronics and Computer Engineering', school: 'Goa College of Engineering', year: '2024' },
+  ],
+  languages: [
+    { name: 'English', level: 'C1' },
+    { name: 'German', level: 'A2–B1' },
+    { name: 'Hindi' },
+    { name: 'Marathi' },
+    { name: 'Konkani' },
+  ] as { name: string; level?: string }[],
 };
+
+// One-line versions for the PDF CV, the copyable summary and the chat.
+export const educationText = about.education.map((e) => `${e.degree}, ${e.school} (${e.year})`).join('; ');
+export const languagesText = about.languages.map((l) => (l.level ? `${l.name} (${l.level})` : l.name)).join(', ');
 
 // Interests. To add a photo, put an image in public/interests/ and set `photo`,
 // e.g. photo: '/interests/hiking.jpg'; `pos` is the CSS object-position for the crop.

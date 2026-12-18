@@ -252,17 +252,29 @@ main > section + section{border-top:1px solid var(--line)}
 .portrait figcaption{margin-top:10px;font-size:13.5px;color:var(--muted)}
 .about .text p{max-width:64ch;margin:0 0 18px;font-size:18px;color:var(--ink-2)}
 .about .text p.big{font-family:var(--display);font-weight:700;font-size:clamp(28px,3.6vw,44px);line-height:1.1;letter-spacing:-.03em;max-width:24ch;color:var(--ink)}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}
-.facts .k{color:var(--muted);margin-bottom:6px}
-.facts .v{font-weight:600;line-height:1.45}
-@media (max-width:860px){.about{grid-template-columns:1fr}.portrait{max-width:280px}.facts{grid-template-columns:1fr 1fr}}
-@media (max-width:480px){.facts{grid-template-columns:1fr}}
+.facts{margin:40px 0 0;border-top:1px solid var(--line)}
+.facts > div{display:grid;grid-template-columns:132px minmax(0,1fr);gap:24px;padding:24px 0;border-bottom:1px solid var(--line)}
+.facts > div:last-child{border-bottom:0;padding-bottom:0}
+.facts dt{color:var(--muted);line-height:26px}
+.facts dd{margin:0;font-size:16.5px;line-height:26px;color:var(--muted)}
+.facts b{font-weight:600;color:var(--ink)}
+.facts .edu{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px}
+.facts .edu + .edu{margin-top:16px}
+.facts .year{font-variant-numeric:tabular-nums;white-space:nowrap}
+.facts .langs{display:flex;flex-wrap:wrap;gap:6px 28px}
+.facts .langs span{white-space:nowrap}
+.facts .elsewhere{display:flex;flex-wrap:wrap;gap:8px 28px}
+.facts .elsewhere a{display:inline-flex;align-items:center;gap:8px;color:var(--ink);font-weight:600;text-decoration:none}
+.facts .elsewhere a:hover{color:var(--accent)}
+.facts .elsewhere svg{width:17px;height:17px}
+@media (max-width:860px){.about{grid-template-columns:1fr}.portrait{max-width:280px}}
+@media (max-width:560px){.facts > div{grid-template-columns:1fr;gap:8px;padding:20px 0}.facts .edu{grid-template-columns:1fr}.facts .year{order:3}}
 /* the portrait gets its own detection box */
 .portrait .shot{position:relative}
 .detect{position:absolute;left:30%;top:24%;width:38%;height:41%;border:2px solid #5EE0B5;border-radius:6px}
 .detect b{position:absolute;left:-2px;bottom:100%;transform:translateY(50%);background:#5EE0B5;color:#06251B;font-size:11px;font-weight:500;line-height:1;padding:5px 7px;border-radius:5px;text-transform:none;letter-spacing:0;white-space:nowrap}
 .about .text p.big{margin-bottom:26px}
-.about-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:72px;padding:36px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.about-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:64px;padding:36px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .about-stats > div{display:flex;flex-direction:column;padding:0 28px}
 .about-stats > div:first-child{padding-left:0}
 .about-stats > div + div{border-left:1px solid var(--line)}

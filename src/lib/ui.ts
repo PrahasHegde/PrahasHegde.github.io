@@ -1,4 +1,4 @@
-import { about, glance, profile, type Tag } from '../data/content';
+import { educationText, glance, languagesText, profile, type Tag } from '../data/content';
 
 export const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -57,8 +57,8 @@ export async function copySummary() {
     profile.status,
     '',
     ...glance.map((g) => `${g.k}: ${g.v} (${g.s})`),
-    `Education: ${about.education.join('; ')}`,
-    `Languages: ${about.languages}`,
+    `Education: ${educationText}`,
+    `Languages: ${languagesText}`,
     '',
     `Portfolio and live demos: https://${profile.site}`,
     `GitHub: ${profile.github}`,
