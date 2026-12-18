@@ -4,8 +4,9 @@ import { toggleTheme } from '../lib/ui';
 import { Moon, Search, Sun } from './Icons';
 
 const sections = [
-  { id: 'work', label: 'Work' },
+  { id: 'demos', label: 'Demos' },
   { id: 'experience', label: 'Experience' },
+  { id: 'work', label: 'Projects' },
   { id: 'skills', label: 'Skills' },
   { id: 'about', label: 'About' },
 ];

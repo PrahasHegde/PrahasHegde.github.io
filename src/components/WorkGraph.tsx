@@ -24,8 +24,10 @@ const HUBS: { id: Hue; label: string; ang: number }[] = [
 
 // Projects and roles: which focus areas they connect to, and where they sit.
 const LEAVES: { id: string; label: string; hubs: Hue[]; ang: number; target: string; desc: string }[] = [
-  { id: 'kg', label: 'Knowledge graphs', hubs: ['data'], ang: 180, target: 'p-kg', desc: 'Connecting multi-source automotive data' },
-  { id: 'bmw', label: 'BMW Group', hubs: ['data', 'rag'], ang: 205, target: 'x-bmw', desc: 'AI Intern: knowledge graphs, LLM and RAG for plants' },
+  { id: 'f1', label: 'F1 analytics', hubs: ['data'], ang: 169, target: 'p-f1', desc: 'Live race analytics for any session since 2023' },
+  { id: 'kg', label: 'Plant graphs', hubs: ['data'], ang: 180, target: 'p-kg', desc: 'Connecting multi-source automotive data' },
+  { id: 'footballkg', label: 'Football graph', hubs: ['data', 'agents'], ang: 192, target: 'p-footballkg', desc: 'Live: 120,496 nodes of football history, with an AI agent' },
+  { id: 'bmw', label: 'BMW Group', hubs: ['data', 'rag'], ang: 206, target: 'x-bmw', desc: 'AI Intern: knowledge graphs, LLM and RAG for plants' },
   { id: 'lessons', label: 'Lessons Learned', hubs: ['data', 'rag'], ang: 225, target: 'p-lessons', desc: 'LLM platform for manufacturing quality issues' },
   { id: 'wiki', label: 'WikiPilot', hubs: ['rag', 'data'], ang: 245, target: 'p-wikipilot', desc: 'Time-travel RAG over 862,076 Wikipedia versions' },
   { id: 'career', label: 'CareerForge', hubs: ['rag'], ang: 263, target: 'p-careerforge', desc: 'RAG resume matching with a skill-gap graph' },

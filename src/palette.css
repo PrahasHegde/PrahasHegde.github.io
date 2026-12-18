@@ -114,7 +114,6 @@
 /* misc accents */
 .progress { background: var(--accent); }
 .timeline::before { background: var(--line); }
-.marquee span::before { color: var(--accent); }
 .contact, :root[data-theme="dark"] .contact { background: #111214; }
 .contact .mono { color: #8AD8CB; }
 .contact .email { border-bottom-color: #5BC2B1; }

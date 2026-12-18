@@ -1,9 +1,11 @@
-import { profile, type Tag } from '../data/content';
+import { about, glance, profile, type Tag } from '../data/content';
 
 export const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export const mailto = `mailto:${profile.email}?subject=Hi%20Prahas`;
+
+export const mailtoAbout = (role: string) => `mailto:${profile.email}?subject=${encodeURIComponent(`${role} role`)}`;
 
 /** Scroll to an element by id. Lets the project grid clear its filter first if the target is hidden. */
 export function jump(id: string) {
@@ -45,6 +47,29 @@ export async function copyEmail(): Promise<boolean> {
   } catch {
     toast(profile.email);
     return false;
+  }
+}
+
+/** A plain-text candidate summary to paste into an ATS, an email or a chat with the hiring manager. */
+export async function copySummary() {
+  const text = [
+    `${profile.name}, ${profile.role} (${profile.city})`,
+    profile.status,
+    '',
+    ...glance.map((g) => `${g.k}: ${g.v} (${g.s})`),
+    `Education: ${about.education.join('; ')}`,
+    `Languages: ${about.languages}`,
+    '',
+    `Portfolio and live demos: https://${profile.site}`,
+    `GitHub: ${profile.github}`,
+    `LinkedIn: ${profile.linkedin}`,
+    `Email: ${profile.email}`,
+  ].join('\n');
+  try {
+    await navigator.clipboard.writeText(text);
+    toast('Candidate summary copied');
+  } catch {
+    toast('Your browser blocked copying');
   }
 }
 

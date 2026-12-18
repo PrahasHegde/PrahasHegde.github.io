@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, LayoutGroup, motion, useInView } from 'framer-motion';
-import { featured, filters, more, tiebreakChart, type Project, type Tag } from '../data/content';
+import { featured, filters, more, MORE_SHOWN, tiebreakChart, type Project, type Tag } from '../data/content';
 import { Arrow } from './Icons';
 import { Diagram } from './Diagrams';
 import { SectionHead } from './SectionHead';
@@ -89,11 +89,12 @@ function Card({ p, flag }: { p: Project; flag?: boolean }) {
 }
 
 function Item({ p }: { p: Project }) {
+  const extra = more.indexOf(p) >= MORE_SHOWN; // left out of the PDF CV
   return (
     <motion.div
       layout
       id={p.id}
-      className="item reveal"
+      className={`item reveal${extra ? ' extra' : ''}`}
       initial={{ opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0 }}
@@ -110,12 +111,14 @@ function Item({ p }: { p: Project }) {
 
 export function Work() {
   const [filter, setFilter] = useState<Filter>('all');
+  const [expanded, setExpanded] = useState(false);
 
   useEffect(() => {
     const onReveal = (e: Event) => {
       const id = (e as CustomEvent<string>).detail;
       const p = all.find((x) => x.id === id);
       if (p && !matches(p, filter)) setFilter('all');
+      if (p && more.indexOf(p) >= MORE_SHOWN) setExpanded(true);
     };
     const onFilter = (e: Event) => setFilter((e as CustomEvent<Tag>).detail);
     const showAll = () => setFilter('all');
@@ -132,12 +135,13 @@ export function Work() {
   }, [filter]);
 
   const shownFeatured = featured.filter((p) => matches(p, filter));
-  const shownMore = more.filter((p) => matches(p, filter));
+  const collapsed = filter === 'all' && !expanded;
+  const shownMore = collapsed ? more.slice(0, MORE_SHOWN) : more.filter((p) => matches(p, filter));
 
   return (
     <section id="work">
       <div className="wrap">
-        <SectionHead n="01" kicker="Selected work" title="Things I've built">
+        <SectionHead n="03" kicker="Selected work" print="Projects" title="Things I've built">
           One idea runs through all of it: an AI system should show its evidence. The data it checked, the source it cited, the test it passed.
         </SectionHead>
 
@@ -164,6 +168,9 @@ export function Work() {
                 {shownMore.map((p) => <Item key={p.id} p={p} />)}
               </AnimatePresence>
             </div>
+            {collapsed && (
+              <button className="btn show-all" type="button" onClick={() => setExpanded(true)}>Show {more.length - MORE_SHOWN} more projects</button>
+            )}
             {!shownMore.length && <p className="empty">No smaller projects in this category. The highlights above cover it.</p>}
           </motion.div>
         </LayoutGroup>

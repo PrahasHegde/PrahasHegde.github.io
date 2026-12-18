@@ -6,6 +6,7 @@ import { Work } from './components/Work';
 import { About, Contact, Experience, Interests, Skills } from './components/Sections';
 import { CommandPalette } from './components/CommandPalette';
 import { Manifesto, Numbers } from './components/Showcase';
+import { Demos, RoleFit } from './components/Recruiter';
 
 function Toast() {
   const [msg, setMsg] = useState('');
@@ -58,11 +59,13 @@ export default function App() {
       <Nav onSearch={() => setCmdOpen(true)} />
       <main>
         <Hero />
-        <Manifesto />
+        <Demos />
+        <RoleFit />
+        <Experience />
         <Numbers />
         <Work />
-        <Experience />
         <Skills />
+        <Manifesto />
         <About />
         <Interests />
       </main>

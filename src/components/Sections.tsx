@@ -1,5 +1,5 @@
 import { about, experience, interests, profile, skills } from '../data/content';
-import { copyEmail, mailto, printCV, showWork } from '../lib/ui';
+import { copyEmail, copySummary, mailto, printCV, showWork } from '../lib/ui';
 import { Arrow, interestIcon } from './Icons';
 import { Reveal } from './Reveal';
 import { SectionHead } from './SectionHead';
@@ -36,7 +36,7 @@ export function Skills() {
   return (
     <section id="skills">
       <div className="wrap">
-        <SectionHead n="03" kicker="Skills" title="What I work with">
+        <SectionHead n="04" kicker="Skills" title="What I work with">
           Grouped by what they're for. Each one shows up in the work above.
         </SectionHead>
         <div className="skills">
@@ -92,7 +92,7 @@ export function About() {
   return (
     <section id="about">
       <div className="wrap">
-        <SectionHead n="04" kicker="About" title="Human, in the loop" />
+        <SectionHead n="05" kicker="About" print="Education and languages" title="Human, in the loop" />
         <div className="about">
           <Reveal as="figure" className="portrait">
             <div className="shot">
@@ -102,8 +102,8 @@ export function About() {
             <figcaption>Outside BMW headquarters, Munich. Detection verified manually.</figcaption>
           </Reveal>
           <Reveal className="text">
-            <p className="big">{about.lead}</p>
-            {about.paragraphs.map((p) => <p key={p}>{p}</p>)}
+            <p className="big no-print">{about.lead}</p>
+            {about.paragraphs.map((p) => <p key={p} className="no-print">{p}</p>)}
             <p className="print-only">
               <b>Education:</b> MSc Artificial Intelligence, THWS (2025–) · BTech Electronics and Computer Engineering, Goa College of Engineering (2024).{' '}
               <b>Languages:</b> {about.languages}. <b>Interests:</b> {interests.map((i) => i.title.toLowerCase()).join(', ')}.
@@ -139,7 +139,7 @@ export function Interests() {
   return (
     <section id="interests">
       <div className="wrap">
-        <SectionHead n="05" kicker="Beyond work" title="Off the clock">
+        <SectionHead n="06" kicker="Beyond work" title="Off the clock">
           The things that keep me curious, patient and moving, on and off the trail.
         </SectionHead>
         <div className="interests">
@@ -170,7 +170,7 @@ export function Contact() {
   return (
     <footer className="contact" id="contact">
       <div className="wrap">
-        <span className="mono">06 · Contact</span>
+        <span className="mono">07 · Contact</span>
         <Reveal>
           <h2>Let's build something you can trust.</h2>
         </Reveal>
@@ -184,6 +184,7 @@ export function Contact() {
         <div className="cta-row">
           <a className="btn primary" href={profile.linkedin}>Connect on LinkedIn</a>
           <button className="btn" type="button" onClick={printCV}>Save CV as PDF</button>
+          <button className="btn" type="button" onClick={() => void copySummary()}>Copy summary for a colleague</button>
         </div>
         <div className="foot">
           <div style={{ display: 'flex', gap: 22, flexWrap: 'wrap' }}>

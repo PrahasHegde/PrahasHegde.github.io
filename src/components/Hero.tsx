@@ -13,8 +13,6 @@ const rise = (i: number) => ({
   transition: { duration: 0.7, ease: [0.2, 0.8, 0.2, 1], delay: 0.06 * i },
 });
 
-const STACK = ['PyTorch', 'Hugging Face', 'LoRA', 'GRPO', 'RAG', 'Qdrant', 'FAISS', 'LangChain', 'Claude', 'Gemini', 'Qwen', 'Llama', 'Nemotron', 'Ollama', 'FastAPI', 'React', 'TypeScript', 'Docker', 'AWS', 'Palantir Foundry', 'OpenCV', 'Knowledge graphs'];
-
 const PHRASES = ['agents that cite their sources.', 'RAG that respects permissions.', 'evals that catch what models get wrong.', 'knowledge graphs for real factories.'];
 
 type Tab = 'map' | 'ask';
@@ -83,7 +81,8 @@ export function Hero() {
             </p>
             <motion.div className="actions reveal" {...rise(5)}>
               <a className="btn primary" href={mailto}><Mail />Email me</a>
-              <button className="btn" type="button" onClick={printCV}><Download />Save CV as PDF</button>
+              <a className="btn" href="#demos">Try the demos</a>
+              <button className="btn" type="button" onClick={printCV}><Download />Save CV</button>
               <a className="btn sq" href={profile.github} aria-label="GitHub"><GitHub /></a>
               <a className="btn sq" href={profile.linkedin} aria-label="LinkedIn"><LinkedIn /></a>
             </motion.div>
@@ -132,12 +131,6 @@ export function Hero() {
               <div className="v">{g.v}<small>{g.s}</small></div>
             </div>
           ))}
-        </div>
-      </div>
-
-      <div className="marquee" aria-hidden="true">
-        <div className="track">
-          {[...STACK, ...STACK].map((s, i) => <span key={i}>{s}</span>)}
         </div>
       </div>
     </>

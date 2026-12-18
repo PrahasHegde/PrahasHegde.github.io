@@ -16,6 +16,9 @@ Components in `src/components/` only handle layout and behaviour.
 
 ## Features
 
+- **Live demos** (`demos`) and **What are you hiring for?** (`fits`), both in `content.tsx`. Screenshots live in `public/demos/` (1200×750 webp).
+- The first `MORE_SHOWN` entries of `more` are visible by default and printed in the PDF CV; the rest sit behind a button.
+- **Copy summary for a colleague** (contact section): a plain-text candidate summary for an email or ATS.
 - **Map of my work** (hero, default tab): an interactive, draggable map. Click a project or role to open it,
   or a focus area to filter the project list.
 - **Ask my portfolio** (hero, second tab): a retrieval engine over the site's own content that runs in the browser

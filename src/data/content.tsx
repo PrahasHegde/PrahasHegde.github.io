@@ -41,6 +41,8 @@ export type Project = {
   note?: string;
 };
 
+const live = (app: string) => `https://${app}.vercel.app`;
+
 export const featured: Project[] = [
   {
     id: 'p-tiebreak',
@@ -72,7 +74,7 @@ export const featured: Project[] = [
       'A planner model structures the work, a coding agent writes files and runs tests through a tool loop, and the backend re-runs pytest itself before it reports success. Failures go back to the agent within a bounded turn budget. Imported projects are sandboxed per run, with ZIP checks against unsafe paths and symlinks.',
     ],
     stack: ['Nemotron 3 Ultra + Nano', 'Tool calling', 'FastAPI', 'SSE', 'React + TS', 'Tavily'],
-    links: [{ label: 'View code', href: 'https://github.com/PrahasHegde/Patch_Pilot' }],
+    links: [{ label: 'Live demo', href: live('patchpilot-mu') }, { label: 'View code', href: 'https://github.com/PrahasHegde/Patch_Pilot' }],
   },
   {
     id: 'p-pushback',
@@ -86,7 +88,7 @@ export const featured: Project[] = [
       'Paste or photograph a rent increase, a flight-delay refusal or a surprise bill. Pushback highlights every claim, researches current law and official sources live with Exa, stamps each claim with a verdict, and drafts a reply that quotes the rule. Every statement carries a citation, and any citation the model invents is removed automatically.',
     ],
     stack: ['Exa search', 'Gemini vision', 'Citation grounding', 'Human-in-the-loop'],
-    links: [{ label: 'View code and demo', href: 'https://github.com/PrahasHegde/Pushback_junction_2026' }],
+    links: [{ label: 'Live demo', href: live('pushback-junction-2026') }, { label: 'View code', href: 'https://github.com/PrahasHegde/Pushback_junction_2026' }],
   },
   {
     id: 'p-permrag',
@@ -134,13 +136,31 @@ export const tiebreakChart = {
 
 const gh = (repo: string) => `https://github.com/PrahasHegde/${repo}`;
 
+/** The first MORE_SHOWN are visible by default and are the ones that go into the PDF CV. */
+export const MORE_SHOWN = 6;
+
 export const more: Project[] = [
+  { id: 'p-footballkg', title: 'Football Knowledge Graph', kicker: 'Knowledge graph + agent', when: 'Dec 2026', hue: 'data', tags: ['data', 'agents'],
+    body: ["Every men's international since 1872 as one graph: 120,496 nodes, 421,592 edges and 50,099 matches. A tool-calling agent searches entities, writes read-only SQL, finds paths between players and draws its answers on the canvas."],
+    links: [{ label: 'Live demo', href: live('footballkg') }, { label: 'View code', href: gh('Football_KG') }] },
   { id: 'p-wikipilot', title: 'WikiPilot', kicker: 'Time-travel RAG', when: 'Junction 2026', hue: 'rag', tags: ['rag', 'data'],
     body: ['Ask Wikipedia a question as it stood on any day since 2003. Vector search, full-text match and system-versioned history fused in one MariaDB query over 862,076 article versions, plus sentence-level blame and edit-war detection.'],
     links: [{ label: 'View code', href: gh('wiki_pilot_junction_2026') }] },
   { id: 'p-moneywise', title: 'MoneyWise', kicker: 'Tool-calling agent', when: 'Junction 2026', hue: 'agents', tags: ['agents'],
     body: ['A finance coach that chats with your own transactions. Every number comes from deterministic pandas tools, never the model, and each reply shows the data it checked. Works in Finnish, Swedish and English, with Claude or Gemini.'],
-    links: [{ label: 'View code', href: gh('MoneyWise_junction_2026') }, { label: 'Watch demo', href: 'https://youtu.be/KpjejMlj3NM' }] },
+    links: [{ label: 'Live demo', href: live('money-wise-junction-2026') }, { label: 'View code', href: gh('MoneyWise_junction_2026') }, { label: 'Watch video', href: 'https://youtu.be/KpjejMlj3NM' }] },
+  { id: 'p-kg', title: 'Knowledge graphs for plants', kicker: 'Knowledge graphs', when: 'BMW Group', hue: 'data', tags: ['rag', 'data'],
+    body: ['Graphs that connect multi-source automotive data into entities and relationships, with LLM and RAG systems on top to answer real questions from production.'],
+    note: 'Internal work' },
+  { id: 'p-secure', title: 'Secure AI smart lock', kicker: '3D vision', when: 'CAIRO.thws expo', hue: 'cv', tags: ['cv'],
+    body: ["Uses stereo vision to check real depth in real time, so a printed photo or a screen can't unlock it. Runs on a Raspberry Pi 5 with two camera modules. Demonstrated live at the CAIRO.thws expo."],
+    links: [{ label: 'View code', href: gh('Vision_pro_surveillance') }] },
+  { id: 'p-worldcup', title: 'World Cup 2026 predictor', kicker: 'Machine learning', when: 'Jul 2026', hue: 'data', tags: ['data'],
+    body: ['Predicts scorelines from 150 years of results: time-decayed Elo ratings, engineered form and fatigue features, dual Poisson XGBoost models and Monte Carlo simulation of the tournament.'],
+    links: [{ label: 'View code', href: gh('FIFA_WC_prediction_EDA') }] },
+  { id: 'p-f1', title: 'APEX: F1 race intelligence', kicker: 'Data product', when: 'Dec 2026', hue: 'data', tags: ['data'],
+    body: ['Compares any two drivers in any session since 2023: lap-by-lap race story, distance-aligned telemetry, tyre strategy and a short pace projection that shows its own backtest error.'],
+    links: [{ label: 'Live demo', href: live('f1-analytics-indol') }, { label: 'View code', href: gh('F1') }] },
   { id: 'p-careerforge', title: 'CareerForge AI', kicker: 'RAG platform', when: 'THWS · team of 4', hue: 'rag', tags: ['rag'],
     body: ['Reads a resume against a job description, scores the semantic match with embeddings, draws a skill-gap graph and runs an audio mock interview that grades spoken answers with Whisper.'],
     links: [{ label: 'View code', href: gh('CareerForge_AI') }] },
@@ -153,12 +173,6 @@ export const more: Project[] = [
   { id: 'p-lessons', title: 'BMW Lessons Learned', kicker: 'LLM platform', when: 'BMW Group', hue: 'data', tags: ['rag', 'data'],
     body: ['Turns manufacturing quality-issue records into lessons learned and preventive actions, and searches for fixes across past incidents, a RAG knowledge base and the web.'],
     links: [{ label: 'View code', href: gh('BMW_lesson_learned_LLM_project') }] },
-  { id: 'p-kg', title: 'Knowledge graphs for plants', kicker: 'Knowledge graphs', when: 'BMW Group', hue: 'data', tags: ['rag', 'data'],
-    body: ['Graphs that connect multi-source automotive data into entities and relationships, with LLM and RAG systems on top to answer real questions from production.'],
-    note: 'Internal work' },
-  { id: 'p-secure', title: 'Secure AI smart lock', kicker: '3D vision', when: 'CAIRO.thws expo', hue: 'cv', tags: ['cv'],
-    body: ["Uses stereo vision to check real depth in real time, so a printed photo or a screen can't unlock it. Demonstrated live at the CAIRO.thws expo."],
-    note: 'Stereo vision · deep learning · edge' },
   { id: 'p-drowsy', title: 'Driver drowsiness detection', kicker: 'Real-time CNN', when: 'PyTorch', hue: 'cv', tags: ['cv'],
     body: ["Classifies open eyes, closed eyes and yawns from a webcam in real time, with temporal smoothing so a blink doesn't trigger an alarm."],
     links: [{ label: 'View code', href: gh('Driver-Drowsiness-Detection') }] },
@@ -177,6 +191,67 @@ export const more: Project[] = [
   { id: 'p-pdf', title: 'Chat with your documents', kicker: 'RAG', when: 'Groq · FAISS', hue: 'rag', tags: ['rag'],
     body: ['Upload PDFs and ask questions in plain language. Hugging Face embeddings and FAISS find the right passages, and an LLM answers from them.'],
     links: [{ label: 'View code', href: gh('Chat_with_Your_Data') }] },
+];
+
+// Deployed apps, shown right under the hero. `id` is the project entry each one belongs to.
+export type Demo = { id: string; title: string; hue: Hue; href: string; code: string; shot: string; line: string; tryThis: string };
+export const demos: Demo[] = [
+  { id: 'p-footballkg', title: 'Football Knowledge Graph', hue: 'data', href: live('footballkg'), code: gh('Football_KG'), shot: '/demos/footballkg.webp',
+    line: '150 years of international football as one graph of 120,496 nodes, with an AI agent that answers from it.',
+    tryThis: 'ask how Pelé and Messi are connected' },
+  { id: 'p-pushback', title: 'Pushback', hue: 'agents', href: live('pushback-junction-2026'), code: gh('Pushback_junction_2026'), shot: '/demos/pushback.webp',
+    line: 'Paste an unfair letter. It checks every claim against current law, cites its sources and drafts your reply.',
+    tryThis: 'load one of the six sample letters' },
+  { id: 'p-patchpilot', title: 'PatchPilot', hue: 'agents', href: live('patchpilot-mu'), code: gh('Patch_Pilot'), shot: '/demos/patchpilot.webp',
+    line: 'Describe a Python task. Agents plan it, write it and only report success once the tests pass.',
+    tryThis: 'the LRU cache quick start' },
+  { id: 'p-moneywise', title: 'MoneyWise', hue: 'rag', href: live('money-wise-junction-2026'), code: gh('MoneyWise_junction_2026'), shot: '/demos/moneywise.webp',
+    line: 'A finance coach that chats about your transactions. The numbers come from code, never from the model.',
+    tryThis: 'switch customers, then ask the coach' },
+  { id: 'p-f1', title: 'APEX: F1 analytics', hue: 'eval', href: live('f1-analytics-indol'), code: gh('F1'), shot: '/demos/f1.webp',
+    line: 'Any two drivers, any session since 2023, compared lap by lap down to throttle and brake.',
+    tryThis: 'compare two laps' },
+];
+
+// "What are you hiring for?": each role points to the evidence for it. `id` is where the proof lives on the page.
+export type Fit = { id: string; role: string; hue: Hue; pitch: string; proof: { id: string; label: string; text: string }[]; stack: string[] };
+export const fits: Fit[] = [
+  { id: 'llm', role: 'AI / LLM engineer', hue: 'agents',
+    pitch: 'I build agents and RAG systems, and the evals that tell you whether to trust them.',
+    proof: [
+      { id: 'x-bmw', label: 'BMW Group', text: 'LLM and RAG systems for real production problems in BMW plants' },
+      { id: 'p-pushback', label: 'Pushback', text: 'Live agent that cites a source for every claim and strips invented ones' },
+      { id: 'p-permrag', label: 'Permission-aware RAG', text: 'Unauthorized text never reaches the model, and every retrieval is logged' },
+      { id: 'p-tiebreak', label: 'Tiebreak', text: 'An eval of 8 open-weight models: 684 graded responses, no LLM judge' },
+    ],
+    stack: ['Tool calling', 'RAG', 'Evals', 'Qdrant', 'FastAPI', 'Claude, Gemini, open models'] },
+  { id: 'ml', role: 'Machine learning engineer', hue: 'eval',
+    pitch: 'I train, post-train and ship models, and I measure them before I believe them.',
+    proof: [
+      { id: 'p-grpo', label: 'GRPO on Gemma-2 2B', text: 'Team of four, 55% accuracy on ARC vs. a 25% random baseline' },
+      { id: 'x-ei', label: 'EI Systems', text: 'ML pipelines for real-time data processing, training and deployment' },
+      { id: 'p-worldcup', label: 'World Cup predictor', text: 'Elo features, Poisson XGBoost models and Monte Carlo simulation' },
+      { id: 'p-costrouter', label: 'RAG Cost Router', text: 'Model routing and caching, monitored with Prometheus and Grafana' },
+    ],
+    stack: ['PyTorch', 'TensorFlow', 'XGBoost', 'LoRA and GRPO', 'scikit-learn', 'Docker, AWS'] },
+  { id: 'cv', role: 'Computer vision engineer', hue: 'cv',
+    pitch: 'I build vision systems that run in real time on modest hardware.',
+    proof: [
+      { id: 'p-secure', label: 'Secure AI smart lock', text: 'Stereo depth on a Raspberry Pi 5, so a photo can’t unlock it' },
+      { id: 'x-next24', label: 'NEXT24Tech', text: 'Real-time lane detection on custom datasets, from preprocessing to evaluation' },
+      { id: 'p-trainer', label: 'AI personal trainer', text: '33 body landmarks at 30+ FPS on a CPU' },
+      { id: 'p-drowsy', label: 'Drowsiness detection', text: 'Real-time CNN with smoothing, so a blink doesn’t trigger the alarm' },
+    ],
+    stack: ['OpenCV', 'PyTorch', 'CNNs', 'MediaPipe', 'Stereo vision', 'Detection and tracking'] },
+  { id: 'kg', role: 'Data / knowledge graph engineer', hue: 'data',
+    pitch: 'I turn scattered tables into connected data that people and models can query.',
+    proof: [
+      { id: 'x-bmw', label: 'BMW Group', text: 'Knowledge graphs over complex, multi-source automotive data' },
+      { id: 'p-footballkg', label: 'Football graph', text: 'Live: 120,496 nodes, 421,592 edges and an agent on top' },
+      { id: 'p-wikipilot', label: 'WikiPilot', text: 'Vector, full-text and time-travel SQL over 862,076 article versions' },
+      { id: 'p-f1', label: 'APEX', text: 'Live F1 analytics with distance-aligned telemetry' },
+    ],
+    stack: ['Python, SQL', 'Palantir Foundry', 'DuckDB', 'NetworkX', 'FastAPI', 'React and TypeScript'] },
 ];
 
 export const filters: { id: 'all' | Tag; label: string }[] = [
