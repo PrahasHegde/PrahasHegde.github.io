@@ -219,10 +219,18 @@ export const skills: { title: string; hue: Hue; items: string[] }[] = [
 export const about = {
   lead: 'I have trust issues with AI. Luckily, that turned out to be a career.',
   paragraphs: [
-    "I'm from Goa, a place people save up all year to visit. I left it for German winters and an MSc in Artificial Intelligence at THWS. Before that I studied Electronics and Computer Engineering, where I learned that when something doesn't work, it's usually the connections. Now I build knowledge graphs at BMW, and it's still usually the connections.",
-    'A language model is that friend with an answer for everything and a source for nothing. I build the part that asks "says who?": real tools for the maths, citations for the claims, tests for the code. I once quizzed eight models on World Cup tie-break rules. The big ones scored 43% from memory and 91% with the rulebook open. Relatable, but I still wrote it up.',
-    "Away from the keyboard I'm usually up a mountain, out on a run or watching football, where I now know the tie-break rules far too well. My German is A2–B1, which means I can start any conversation and finish about half of them. I'm working on the other half.",
+    "I'm from Goa, a place people save up all year to visit. I left it for German winters and an MSc in Artificial Intelligence at THWS. Now I'm at BMW in Munich, working on AI that can back up what it says.",
+    "My German is A2–B1, which means I can start any conversation and finish about half of them. I'm working on the other half.",
   ],
+  focusTitle: "Three things I'll happily talk about for too long",
+  focus: [
+    { tag: 'data', title: 'Knowledge graphs', link: 'See the graph projects',
+      text: "I studied electronics, where the problem was usually a loose connection. Then I moved to data, and it's still usually a loose connection." },
+    { tag: 'agents', title: 'LLMs and agents', link: 'See the agent projects',
+      text: 'That friend with an answer for everything and a source for nothing. I love them. I also check their homework, with tools, citations and evals.' },
+    { tag: 'cv', title: 'Computer vision', link: 'See the vision projects',
+      text: "I built a smart lock that won't open for a photo of you, however good the photo. It has trust issues too. I've never been prouder." },
+  ] as { tag: 'data' | 'agents' | 'cv'; title: string; link: string; text: string }[],
   education: ['MSc AI, THWS (2025–)', 'BTech ECE, Goa College of Engineering (2024)'],
   languages: 'English (C1), German (A2–B1), Hindi, Marathi, Konkani',
 };

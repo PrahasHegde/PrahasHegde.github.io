@@ -1,6 +1,6 @@
 import { about, experience, interests, profile, skills } from '../data/content';
-import { copyEmail, mailto, printCV } from '../lib/ui';
-import { interestIcon } from './Icons';
+import { copyEmail, mailto, printCV, showWork } from '../lib/ui';
+import { Arrow, interestIcon } from './Icons';
 import { Reveal } from './Reveal';
 import { SectionHead } from './SectionHead';
 import { useState } from 'react';
@@ -52,6 +52,42 @@ export function Skills() {
   );
 }
 
+/** Small illustrations for the three focus cards: a graph, a claim being checked, a detection box. */
+function FocusArt({ tag }: { tag: 'data' | 'agents' | 'cv' }) {
+  return (
+    <svg className="focus-art" viewBox="0 0 320 120" aria-hidden="true">
+      {tag === 'data' && (
+        <>
+          <path className="ln" d="M60 78 122 36 188 70 258 34M122 36l20 58 46-24 62 26M60 78l82 16" />
+          <path className="ln loose" d="M258 34l-8 62" />
+          {[[60, 78], [122, 36], [142, 94], [258, 34], [250, 96]].map(([x, y]) => <circle key={x} className="nd" cx={x} cy={y} r={7} />)}
+          <circle className="fill" cx={188} cy={70} r={11} />
+        </>
+      )}
+      {tag === 'agents' && (
+        <>
+          <rect className="bx" x={32} y={18} width={186} height={38} rx={12} />
+          <text x={48} y={42}>“Trust me, it’s true.”</text>
+          <rect className="fill" x={178} y={66} width={110} height={38} rx={12} />
+          <text className="inv" x={233} y={90} textAnchor="middle">Says who?</text>
+        </>
+      )}
+      {tag === 'cv' && (
+        <>
+          {[{ x: 62, l: 'photo', ok: false }, { x: 188, l: 'person', ok: true }].map(({ x, l, ok }) => (
+            <g key={l} className={ok ? 'ok' : 'no'}>
+              <path className="cr" d={`M${x} 26v-12h12M${x + 58} 14h12v12M${x + 70} 70v12h-12M${x + 12} 82h-12v-12`} />
+              <circle className="nd" cx={x + 35} cy={38} r={11} />
+              <path className="nd" d={`M${x + 15} 73c2-14 10-19 20-19s18 5 20 19`} />
+              <text x={x + 35} y={104} textAnchor="middle">{l} {ok ? '✓' : '✗'}</text>
+            </g>
+          ))}
+        </>
+      )}
+    </svg>
+  );
+}
+
 export function About() {
   return (
     <section id="about">
@@ -59,8 +95,11 @@ export function About() {
         <SectionHead n="04" kicker="About" title="Human, in the loop" />
         <div className="about">
           <Reveal as="figure" className="portrait">
-            <img src="/assets/prahas.jpg" alt="Portrait of Prahas Hegde in front of the BMW headquarters in Munich" width={390} height={376} loading="lazy" />
-            <figcaption>Outside BMW headquarters, Munich</figcaption>
+            <div className="shot">
+              <img src="/assets/prahas.jpg" alt="Portrait of Prahas Hegde in front of the BMW headquarters in Munich" width={390} height={376} loading="lazy" />
+              <span className="detect mono" aria-hidden="true"><b>human 0.99</b></span>
+            </div>
+            <figcaption>Outside BMW headquarters, Munich. Detection verified manually.</figcaption>
           </Reveal>
           <Reveal className="text">
             <p className="big">{about.lead}</p>
@@ -77,6 +116,19 @@ export function About() {
               </div></div>
             </div>
           </Reveal>
+        </div>
+        <div className="focus">
+          <h3>{about.focusTitle}</h3>
+          <div className="focus-grid">
+            {about.focus.map((f, i) => (
+              <Reveal key={f.tag} className="focus-card" style={dot(f.tag)} delay={i * 0.07}>
+                <FocusArt tag={f.tag} />
+                <h4>{f.title}</h4>
+                <p>{f.text}</p>
+                <button type="button" onClick={() => showWork(f.tag)}>{f.link}<Arrow /></button>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </div>
     </section>

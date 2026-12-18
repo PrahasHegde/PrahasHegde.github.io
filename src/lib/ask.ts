@@ -26,7 +26,7 @@ const chunks: Chunk[] = [
   })),
   ...experience.map((r) => ({ id: r.id, label: `${r.org}`, text: [r.title, r.org, r.when, r.place, ...r.points, ...(r.stack ?? []), 'experience job work internship role'].join(' ') })),
   { id: 'skills', label: 'Skills', text: skills.map((s) => `${s.title} ${s.items.join(' ')}`).join(' ') + ' stack tools languages frameworks technologies' },
-  { id: 'about', label: 'About', text: [about.lead, ...about.paragraphs, about.education.join(' '), about.languages, 'education degree university background goa germany'].join(' ') },
+  { id: 'about', label: 'About', text: [about.lead, ...about.paragraphs, ...about.focus.map((x) => `${x.title} ${x.text}`), about.education.join(' '), about.languages, 'education degree university background goa germany'].join(' ') },
   { id: 'interests', label: 'Off the clock', text: interests.map((i) => `${i.title} ${i.line}`).join(' ') + ' hobbies free time fun outside work' },
   { id: 'contact', label: 'Contact', text: `contact email hire reach ${profile.status} ${glance.map((g) => `${g.k} ${g.v} ${g.s}`).join(' ')}` },
 ].map((c) => ({ ...c, tokens: tokenize(c.text) }));
