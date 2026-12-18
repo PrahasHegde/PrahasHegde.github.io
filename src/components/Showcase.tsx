@@ -5,34 +5,37 @@ import { jump, prefersReducedMotion } from '../lib/ui';
 
 /* ---------------- manifesto: words light up as you scroll ---------------- */
 
-const MANIFESTO = 'Any AI can give you an answer. I build the kind that can show you how it knows.';
-const EMPH = new Set(['how', 'it', 'knows.']);
+// `accentFrom`: index of the first word shown in the accent colour.
+const QUOTES = [
+  { kicker: 'in AI', text: "Models learn what's likely. I engineer for what's true.", accentFrom: 4 },
+  { kicker: 'in life', text: 'Never give up.', accentFrom: Infinity },
+];
 
-function Word({ w, i, n, p }: { w: string; i: number; n: number; p: MotionValue<number> }) {
+function Word({ w, i, n, p, em }: { w: string; i: number; n: number; p: MotionValue<number>; em: boolean }) {
   const start = i / n, end = start + 1.5 / n;
   const opacity = useTransform(p, [start, end], [0.14, 1]);
-  return <motion.span style={{ opacity }} className={EMPH.has(w.toLowerCase()) ? 'em' : undefined}>{w} </motion.span>;
+  return <motion.span style={{ opacity }} className={em ? 'em' : undefined}>{w} </motion.span>;
 }
 
 export function Manifesto() {
   const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.85', 'end 0.45'] });
-  const words = MANIFESTO.split(' ');
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.85', 'end 0.6'] });
+  const total = QUOTES.reduce((n, q) => n + q.text.split(' ').length, 0);
+  let k = 0; // words light up in order, across both quotes
   return (
     <section className="manifesto" aria-label="What I believe">
-      <div className="wrap">
-        <p className="mono m-kicker"><span className="slash">//</span> the thesis</p>
-        <div ref={ref} className="m-text">
-          <span className="sr-only">{MANIFESTO}</span>
-          <span aria-hidden="true">
-            {words.map((w, i) => <Word key={i} w={w} i={i} n={words.length} p={scrollYProgress} />)}
-          </span>
-        </div>
-        <div className="m-second">
-          <p className="mono m-kicker"><span className="slash">//</span> the work ethic</p>
-          <p className="m-line">Never give up.<br />But do read the error message first.</p>
-          <p className="m-note">Most things I build fail a few times before they work. I keep going, I change one thing at a time, and I write down what broke.</p>
-        </div>
+      <div className="wrap" ref={ref}>
+        {QUOTES.map((q) => (
+          <div className="m-quote" key={q.kicker}>
+            <p className="mono m-kicker"><span className="slash">//</span> {q.kicker}</p>
+            <div className="m-text">
+              <span className="sr-only">{q.text}</span>
+              <span aria-hidden="true">
+                {q.text.split(' ').map((w, i) => <Word key={i} w={w} i={k++} n={total} p={scrollYProgress} em={i >= q.accentFrom} />)}
+              </span>
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );
