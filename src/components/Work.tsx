@@ -141,7 +141,7 @@ export function Work() {
   return (
     <section id="work">
       <div className="wrap">
-        <SectionHead n="03" kicker="Selected work" print="Projects" title="Things I've built">
+        <SectionHead n="03" kicker="Selected work" print="Projects" title="Things I’ve built">
           One idea runs through all of it: an AI system should show its evidence. The data it checked, the source it cited, the test it passed.
         </SectionHead>
 

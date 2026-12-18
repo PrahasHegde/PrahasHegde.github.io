@@ -80,7 +80,7 @@
 
 /* background: a single faint teal haze instead of multicolour blobs */
 .aurora i { opacity: 0 !important; }
-.aurora i:nth-child(1) { background: var(--accent); opacity: .07 !important; top: -38vmax; left: 10vmax; }
+.aurora i:nth-child(1) { background: radial-gradient(circle, var(--accent), transparent 68%); opacity: .07 !important; top: -38vmax; left: 10vmax; }
 :root[data-theme="dark"] .aurora i:nth-child(1) { opacity: .09 !important; }
 :root[data-theme="dark"] .hero::before { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transparent 1px); }
 

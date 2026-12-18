@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
-import { motion } from 'framer-motion';
 import { glance, profile } from '../data/content';
 import { mailto, prefersReducedMotion, printCV } from '../lib/ui';
 import { EmbeddingField } from './EmbeddingField';
@@ -7,13 +6,27 @@ import { Download, GitHub, LinkedIn, Mail } from './Icons';
 import { WorkGraph } from './WorkGraph';
 import { AskConsole } from './AskConsole';
 
-const rise = (i: number) => ({
-  initial: { opacity: 0, y: 18 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.7, ease: [0.2, 0.8, 0.2, 1], delay: 0.06 * i },
-});
+/** Staggered entrance (CSS, large screens only, so phones paint straight away). */
+const rise = (i: number) => ({ ['--i' as string]: i });
 
 const PHRASES = ['agents that cite their sources.', 'RAG that respects permissions.', 'evals that catch what models get wrong.', 'knowledge graphs for real factories.'];
+
+/** Its own component, so each change re-renders this line and not the map or the chat. */
+function Rotator() {
+  const [phrase, setPhrase] = useState(0);
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+    const t = setInterval(() => { if (!document.hidden && window.scrollY < window.innerHeight) setPhrase((p) => (p + 1) % PHRASES.length); }, 2800);
+    return () => clearInterval(t);
+  }, []);
+  return (
+    <span className="lk-rot">
+      {PHRASES.map((p, i) => (
+        <span key={p} className={i === phrase ? 'on' : i === (phrase - 1 + PHRASES.length) % PHRASES.length ? 'out' : ''}>{p}</span>
+      ))}
+    </span>
+  );
+}
 
 type Tab = 'map' | 'ask';
 const TABS: { id: Tab; label: string; meta: string }[] = [
@@ -44,56 +57,41 @@ export function Hero() {
     window.addEventListener('portfolio:ask', onAsk);
     return () => window.removeEventListener('portfolio:ask', onAsk);
   }, []);
-  const [phrase, setPhrase] = useState(0);
-  useEffect(() => {
-    if (prefersReducedMotion()) return;
-    const t = setInterval(() => setPhrase((p) => (p + 1) % PHRASES.length), 2800);
-    return () => clearInterval(t);
-  }, []);
   return (
     <>
       <header className="hero" id="top">
         <EmbeddingField />
         <div className="wrap">
           <div className="hero-copy">
-            <motion.div className="status reveal" {...rise(0)}>
-              <span className="av"><img src="/assets/prahas.jpg" alt="" width={30} height={30} /><i aria-hidden="true" /></span>
+            <div className="status rise" style={rise(0)}>
+              <span className="av"><img src="/assets/avatar.webp" alt="" width={30} height={30} /><i aria-hidden="true" /></span>
               {profile.status}
-            </motion.div>
-            <motion.p className="kicker mono reveal" {...rise(1)}>{profile.role} · {profile.city}</motion.p>
-            <motion.h1 className="reveal" {...rise(2)}>{profile.name}</motion.h1>
-            <motion.p className="lede reveal lede-static" {...rise(3)}>
+            </div>
+            <p className="kicker mono rise" style={rise(1)}>{profile.role} · {profile.city}</p>
+            <h1 className="rise" style={rise(2)}>{profile.name}</h1>
+            <p className="lede rise lede-static" style={rise(3)}>
               I build AI systems <em>you can check</em>: agents that cite their sources, RAG that respects permissions, and evals that catch what models get wrong.
-            </motion.p>
-            <motion.div className="lede-kinetic reveal" {...rise(3)} aria-hidden="true">
+            </p>
+            <div className="lede-kinetic rise" style={rise(3)} aria-hidden="true">
               <span className="lk-lead">I build AI systems you can check:</span>
-              <span className="lk-rot">
-                {PHRASES.map((p, i) => (
-                  <span key={p} className={i === phrase ? 'on' : i === (phrase - 1 + PHRASES.length) % PHRASES.length ? 'out' : ''}>{p}</span>
-                ))}
-              </span>
-            </motion.div>
-            <motion.p className="sub reveal" {...rise(4)}>
+              <Rotator />
+            </div>
+            <p className="sub rise" style={rise(4)}>
               AI Intern at BMW Group, building knowledge graphs and LLM systems for production plants. MSc Artificial Intelligence student at THWS.
-            </motion.p>
+            </p>
             <p className="print-only print-contact">
               {profile.status} · {profile.email} · {profile.site} · github.com/PrahasHegde · linkedin.com/in/prahaas-baburai-hegdae-4a2464255 · Munich, Germany
             </p>
-            <motion.div className="actions reveal" {...rise(5)}>
+            <div className="actions rise" style={rise(5)}>
               <a className="btn primary" href={mailto}><Mail />Email me</a>
               <a className="btn" href="#demos">Try the demos</a>
               <button className="btn" type="button" onClick={printCV}><Download />Save CV</button>
               <a className="btn sq" href={profile.github} aria-label="GitHub"><GitHub /></a>
               <a className="btn sq" href={profile.linkedin} aria-label="LinkedIn"><LinkedIn /></a>
-            </motion.div>
+            </div>
           </div>
 
-          <motion.div
-            className="panel-win"
-            initial={{ opacity: 0, y: 24, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.8, ease: [0.2, 0.8, 0.2, 1], delay: 0.25 }}
-          >
+          <div className="panel-win rise" style={rise(3)}>
             <div className="win-bar">
               <span className="dots" aria-hidden="true"><i /><i /><i /></span>
               <div className="tabs" role="tablist" aria-label="Hero panel">
@@ -119,7 +117,7 @@ export function Hero() {
             {/* both panels stay mounted, so switching tabs keeps the conversation */}
             <div className="win-body" role="tabpanel" id="panel-map" aria-labelledby="tab-map" hidden={tab !== 'map'}><WorkGraph /></div>
             <div className="win-body" role="tabpanel" id="panel-ask" aria-labelledby="tab-ask" hidden={tab !== 'ask'}><AskConsole /></div>
-          </motion.div>
+          </div>
         </div>
       </header>
 

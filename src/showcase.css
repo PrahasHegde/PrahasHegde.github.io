@@ -21,6 +21,11 @@
 .lede-kinetic .lk-rot>span.on{opacity:1;transform:none}
 .lede-kinetic .lk-rot>span.out{opacity:0;transform:translateY(-45%)}
 
+@media (min-width:861px) and (prefers-reduced-motion:no-preference){
+  .rise{animation:rise .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*60ms)}
+  @keyframes rise{from{opacity:0;transform:translateY(18px)}}
+}
+
 /* ---------- manifesto ---------- */
 .manifesto{padding:120px 0}
 .manifesto .wrap{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}
@@ -51,10 +56,11 @@ main > section.manifesto,main > section.numbers,main > section.numbers + section
 .t-vs b{color:var(--ink)}
 .t-l{color:var(--ink-2);font-size:14.5px;line-height:1.45;max-width:36ch}
 .t-big .t-l{font-size:16.5px;max-width:40ch}
-.t-bars{display:flex;align-items:flex-end;gap:14px;height:110px;margin-top:auto}
-.t-bars i{display:block;width:64px;height:var(--h);border-radius:10px 10px 4px 4px;background:var(--accent);transform-origin:bottom;animation:grow 1.2s cubic-bezier(.2,.8,.2,1) both}
+.t-bars{display:grid;gap:16px;margin-top:auto;padding-top:24px}
+.t-bars small{display:block;margin-bottom:7px;color:var(--muted);font-size:13.5px}
+.t-bars i{display:block;width:var(--w);height:22px;border-radius:4px 8px 8px 4px;background:var(--accent);transform-origin:left;animation:grow 1.2s cubic-bezier(.2,.8,.2,1) both}
 .t-bars i.muted{background:color-mix(in srgb,var(--muted) 45%,transparent)}
-@keyframes grow{from{transform:scaleY(0)}}
+@keyframes grow{from{transform:scaleX(0)}}
 .t-spark{display:flex;align-items:flex-end;gap:4px;height:46px;margin-top:auto}
 .t-spark i{flex:1;height:var(--h);border-radius:3px 3px 1px 1px;background:linear-gradient(to top,color-mix(in srgb,var(--accent) 35%,transparent),var(--accent))}
 .t-axis{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;text-transform:none}
@@ -171,4 +177,35 @@ main > section#fit{border-top:0;padding-top:0;scroll-margin-top:100px}
   html .card p,html .item p,html .about .text p,html .skill li,html .timeline .body > ul:not(.stack){font-size:9pt;line-height:1.32}
   .embed-field,.lede-kinetic,.manifesto,.numbers,.diagram{display:none!important}
   .lede-static{position:static!important;width:auto;height:auto;clip:auto;white-space:normal;overflow:visible}
+}
+
+/* ---------- touch and small screens: cheaper to paint, easier to tap ---------- */
+#graph .hit{fill:transparent;stroke:none}
+@media (max-width:900px),(hover:none){
+  .aurora i{animation:none}
+  #graph .pulse{animation:none}
+  .btn,.panel-win,.glance .cell,.glance .cell + .cell,.card,.skill,.interest:not(.has-photo){backdrop-filter:none;-webkit-backdrop-filter:none}
+  :root{--glass:var(--surface)}
+  .icon-btn,.hire{height:44px;min-width:44px}
+  .icon-btn{justify-content:center}
+  .tabs button{min-height:40px}
+  .chip,.ask-sugs button{min-height:40px}
+  .cite{min-height:36px}
+  .demo-links .btn{min-height:44px}
+  .demo-links > a:not(.btn),.demo-links > button,.links a,.facts .elsewhere a,.foot a{min-height:44px;display:inline-flex;align-items:center}
+  .links a{background-position:0 calc(100% - 9px)}
+  .copy{min-height:44px}
+  .ask-input input,.cmdk input{font-size:16px} /* below 16px iOS zooms the page on focus */
+  .ask-input button{width:44px;height:44px}
+}
+@media (max-width:640px){
+  #demos{overflow-x:clip} /* the swipe row must not widen the page */
+  .focus-card button{min-height:44px}
+  .portrait{max-width:none}
+  .demo-links{gap:8px 13px}
+  .demo-links .btn svg{display:none}
+  .m-text{font-size:min(8vw,44px)} /* each sentence fits on one line */
+  .portrait figcaption{text-wrap:balance}
+  .demo-links .btn{padding:9px 13px;font-size:14px}
+  .demo-links > a:not(.btn),.demo-links > button{font-size:14px}
 }

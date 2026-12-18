@@ -16,10 +16,10 @@
 
 /* aurora background */
 .aurora{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.aurora i{position:absolute;width:62vmax;height:62vmax;border-radius:50%;filter:blur(90px);opacity:.14;animation:drift 28s ease-in-out infinite alternate}
-.aurora i:nth-child(1){background:#6D4BE0;top:-30vmax;left:-12vmax}
-.aurora i:nth-child(2){background:#2448E0;top:-20vmax;right:-28vmax;animation-duration:34s}
-.aurora i:nth-child(3){background:#0E9F8A;top:40vh;left:30vw;opacity:.07;animation-duration:40s}
+.aurora i{position:absolute;width:62vmax;height:62vmax;border-radius:50%;opacity:.14;animation:drift 28s ease-in-out infinite alternate}
+.aurora i:nth-child(1){background:radial-gradient(circle,#6D4BE0,transparent 68%);top:-30vmax;left:-12vmax}
+.aurora i:nth-child(2){background:radial-gradient(circle,#2448E0,transparent 68%);top:-20vmax;right:-28vmax;animation-duration:34s}
+.aurora i:nth-child(3){background:radial-gradient(circle,#0E9F8A,transparent 68%);top:40vh;left:30vw;opacity:.07;animation-duration:40s}
 :root[data-theme="dark"] .aurora i{opacity:.22}
 :root[data-theme="dark"] .aurora i:nth-child(3){opacity:.10}
 @keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.15)}}

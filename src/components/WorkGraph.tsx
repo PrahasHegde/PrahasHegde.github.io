@@ -49,7 +49,7 @@ const rad = (a: number) => (a * Math.PI) / 180;
 const at = (a: number, r: [number, number]) => [CX + Math.cos(rad(a)) * r[0], CY + Math.sin(rad(a)) * r[1]] as const;
 
 function build() {
-  const reduce = prefersReducedMotion();
+  const reduce = prefersReducedMotion() || window.innerWidth < 760;
   const nodes: GNode[] = [{ id: 'me', label: 'Prahas', kind: 'me', ang: 0, tx: CX, ty: CY, x: CX, y: CY, fx: CX, fy: CY }];
   HUBS.forEach((h) => {
     const [x, y] = at(h.ang, RH);
@@ -108,12 +108,11 @@ export function WorkGraph() {
       .force('collide', forceCollide<GNode>((d) => (d.kind === 'me' ? 60 : d.kind === 'hub' ? 22 : 15)))
       .alpha(0.6);
     simRef.current = sim;
-    if (prefersReducedMotion()) {
+    sim.on('tick', () => setFrame((f) => f + 1));
+    if (prefersReducedMotion() || window.innerWidth < 760) {
       sim.stop();
-      sim.tick(300);
+      sim.tick(120);
       setFrame((f) => f + 1);
-    } else {
-      sim.on('tick', () => setFrame((f) => f + 1));
     }
     const onResize = () => setNarrow(window.innerWidth < 560);
     window.addEventListener('resize', onResize);
@@ -142,7 +141,7 @@ export function WorkGraph() {
     if (prefersReducedMotion()) { n.x = p.x; n.y = p.y; setFrame((f) => f + 1); }
     else sim.alphaTarget(0.25).restart();
   };
-  const onUp = (_e: React.PointerEvent, n: GNode) => {
+  const onUp = (e: React.PointerEvent, n: GNode) => {
     const d = drag.current;
     drag.current = null;
     if (!d) return;
@@ -150,7 +149,7 @@ export function WorkGraph() {
     if (n.kind === 'leaf') { n.fx = null; n.fy = null; } else { n.fx = n.tx; n.fy = n.ty; }
     if (d.moved) { simRef.current?.alpha(0.5).restart(); return; }
     // a click / tap
-    if (touch && lastTap.current !== n.id) { lastTap.current = n.id; setFocus(n.id); return; }
+    if ((touch || e.pointerType === 'touch') && lastTap.current !== n.id) { lastTap.current = n.id; setFocus(n.id); return; }
     lastTap.current = null;
     activate(n);
   };
@@ -176,7 +175,7 @@ export function WorkGraph() {
         ref={svgRef}
         id="graph"
         viewBox={narrow ? "105 55 550 530" : `0 0 ${W} ${H}`} // phones hide the outer labels, so crop in
-        className={`${focus ? 'focus' : ''} ${narrow ? 'narrow' : ''}`}
+        className={`${focus ? 'focused' : ''} ${narrow ? 'narrow' : ''}`}
         role="group"
         aria-label="A map of Prahas's work: five focus areas (agents, retrieval, evals and post-training, computer vision, knowledge graphs and data) connected to the projects and roles behind them."
       >
@@ -210,6 +209,7 @@ export function WorkGraph() {
                 onPointerCancel={() => onCancel(n)}
                 onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(n); } }}
               >
+                {narrow && n.kind !== 'me' && <circle className="hit" r={n.kind === 'hub' ? 30 : 23} />}
                 {n.kind === 'me' && <circle className="pulse" r={44} />}
                 <circle
                   className="dot"

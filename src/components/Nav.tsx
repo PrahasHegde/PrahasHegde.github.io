@@ -11,7 +11,7 @@ const sections = [
   { id: 'about', label: 'About' },
 ];
 
-export function Nav({ onSearch }: { onSearch: () => void }) {
+export function Nav({ onSearch, ready }: { onSearch: () => void; ready: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState('');
   const [menu, setMenu] = useState(false);
@@ -41,7 +41,7 @@ export function Nav({ onSearch }: { onSearch: () => void }) {
       window.removeEventListener('scroll', onScroll);
       io.disconnect();
     };
-  }, []);
+  }, [ready]); // sections mount just after the hero
 
   return (
     <nav className={`nav${scrolled ? ' scrolled' : ''}`} aria-label="Main">

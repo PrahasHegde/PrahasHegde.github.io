@@ -11,7 +11,7 @@ export function Experience() {
   return (
     <section id="experience">
       <div className="wrap">
-        <SectionHead n="02" kicker="Experience" title="Where I've worked">
+        <SectionHead n="02" kicker="Experience" title="Where I’ve worked">
           Hands-on in industry since 2023: LLM systems in BMW plants, real-time ML pipelines, lane detection and customer-support AI.
         </SectionHead>
         <ol className="timeline">
@@ -96,7 +96,7 @@ export function About() {
         <div className="about">
           <Reveal as="figure" className="portrait">
             <div className="shot">
-              <img src="/assets/prahas.jpg" alt="Portrait of Prahas Hegde in front of the BMW headquarters in Munich" width={390} height={376} loading="lazy" />
+              <img src="/assets/prahas.webp" alt="Portrait of Prahas Hegde in front of the BMW headquarters in Munich" width={390} height={376} loading="lazy" />
               <span className="detect mono" aria-hidden="true"><b>human 0.99</b></span>
             </div>
             <figcaption>Outside BMW headquarters, Munich. Detection verified manually.</figcaption>
@@ -171,7 +171,7 @@ export function Interests() {
             const Icon = interestIcon[it.icon];
             return (
               <Reveal key={it.id} className={`interest${it.photo ? ' has-photo' : ''}`} style={{ ...dot(it.hue), gridArea: it.id }} delay={i * 0.07}>
-                {it.photo && <img src={it.photo} alt={it.alt ?? ''} loading="lazy" style={{ objectPosition: it.pos }} />}
+                {it.photo && <img src={it.photo} alt={it.alt ?? ''} loading="lazy" decoding="async" style={{ objectPosition: it.pos }} />}
                 {it.credit && <a className="credit" href={it.credit.href}>{it.credit.text}</a>}
                 <div className="art" aria-hidden="true"><Icon /></div>
                 <div className="body">
@@ -196,9 +196,9 @@ export function Contact() {
       <div className="wrap">
         <div className="contact-grid">
         <div>
-        <span className="mono">07 · Contact</span>
+        <span className="mono"><span className="slash">//</span> 07 · Contact</span>
         <Reveal>
-          <h2>Let's build something you can trust.</h2>
+          <h2>Let’s build something you can trust.</h2>
         </Reveal>
         <p>I'm looking for a full-time role in AI and ML, especially LLM systems, agents, evals and graph ML. Email is the fastest way to reach me.</p>
         <div className="row">

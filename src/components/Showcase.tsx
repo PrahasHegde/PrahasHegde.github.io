@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { motion, useInView, useScroll, useTransform, type MotionValue } from 'framer-motion';
 import { featured, more } from '../data/content';
 import { jump, prefersReducedMotion } from '../lib/ui';
@@ -7,7 +7,7 @@ import { jump, prefersReducedMotion } from '../lib/ui';
 
 // `accentFrom`: index of the first word shown in the accent colour.
 const QUOTES = [
-  { kicker: 'in AI', text: "Models learn what's likely. I engineer for what's true.", accentFrom: 4 },
+  { kicker: 'in AI', text: 'Models learn what’s likely. I engineer for what’s true.', accentFrom: 4 },
   { kicker: 'in life', text: 'Never give up.', accentFrom: Infinity },
 ];
 
@@ -31,7 +31,12 @@ export function Manifesto() {
             <div className="m-text">
               <span className="sr-only">{q.text}</span>
               <span aria-hidden="true">
-                {q.text.split(' ').map((w, i) => <Word key={i} w={w} i={k++} n={total} p={scrollYProgress} em={i >= q.accentFrom} />)}
+                {q.text.split(' ').map((w, i) => (
+                  <Fragment key={i}>
+                    {i === q.accentFrom && <br />}
+                    <Word w={w} i={k++} n={total} p={scrollYProgress} em={i >= q.accentFrom} />
+                  </Fragment>
+                ))}
               </span>
             </div>
           </div>
@@ -83,7 +88,8 @@ export function Numbers() {
             <span className="t-row"><CountUp to={91} suffix="%" /><span className="t-vs">vs <b>43%</b></span></span>
             <span className="t-l">accuracy of large open models <b>with</b> the rule text vs. from memory. Same models, same tasks: the gap is stale knowledge.</span>
             <span className="t-bars" aria-hidden="true">
-              <i style={{ ['--h' as string]: '43%' }} className="muted" /><i style={{ ['--h' as string]: '91%' }} />
+              <span><small>From memory</small><i style={{ ['--w' as string]: '43%' }} className="muted" /></span>
+              <span><small>With the rules</small><i style={{ ['--w' as string]: '91%' }} /></span>
             </span>
           </motion.button>
 

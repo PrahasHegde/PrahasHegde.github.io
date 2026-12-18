@@ -13,14 +13,14 @@ export function Demos() {
   return (
     <section id="demos">
       <div className="wrap">
-        <SectionHead n="01" kicker="Live demos" title="Don't take my word for it">
+        <SectionHead n="01" kicker="Live demos" title="Don’t take my word for it">
           Five apps, deployed and running. Nothing to install: open one and try to break it.
         </SectionHead>
         <div className="demos">
           {demos.map((d, i) => (
             <Reveal key={d.id} className="demo" style={dot(d.hue)} delay={(i % 3) * 0.06}>
               <a className="demo-shot" href={d.href} {...ext} tabIndex={-1} aria-hidden="true">
-                <img src={d.shot} alt="" width={1200} height={750} loading="lazy" />
+                <img src={d.shot} srcSet={`${d.shot.replace('.webp', '-720.webp')} 720w, ${d.shot} 1200w`} sizes={i < 2 ? '(max-width:640px) 86vw, 48vw' : '(max-width:640px) 86vw, (max-width:980px) 48vw, 32vw'} alt="" decoding="async" width={1200} height={750} loading="lazy" />
                 <span className="demo-live"><i />Live</span>
               </a>
               <div className="demo-body">

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { startTransition, useEffect, useState } from 'react';
 import { MotionConfig, motion, useScroll, useSpring } from 'framer-motion';
 import { Nav } from './components/Nav';
 import { Hero } from './components/Hero';
@@ -50,15 +50,22 @@ function useSpotlight() {
 
 export default function App() {
   const [cmdOpen, setCmdOpen] = useState(false);
+  // Paint the hero first, then mount the rest in interruptible slices: a big win on phones.
+  const [rest, setRest] = useState(false);
+  useEffect(() => { startTransition(() => setRest(true)); }, []);
+  useEffect(() => {
+    if (rest && window.location.hash.length > 1) document.getElementById(decodeURIComponent(window.location.hash.slice(1)))?.scrollIntoView({ behavior: 'instant' });
+  }, [rest]);
   useSpotlight();
   return (
     <MotionConfig reducedMotion="user">
       <div className="aurora" aria-hidden="true"><i /><i /><i /></div>
       <a className="skip" href="#work">Skip to work</a>
       <ScrollProgress />
-      <Nav onSearch={() => setCmdOpen(true)} />
+      <Nav ready={rest} onSearch={() => setCmdOpen(true)} />
       <main>
         <Hero />
+        {rest && <>
         <Demos />
         <RoleFit />
         <Experience />
@@ -68,8 +75,9 @@ export default function App() {
         <Manifesto />
         <About />
         <Interests />
+        </>}
       </main>
-      <Contact />
+      {rest && <Contact />}
       <CommandPalette open={cmdOpen} setOpen={setCmdOpen} />
       <Toast />
     </MotionConfig>

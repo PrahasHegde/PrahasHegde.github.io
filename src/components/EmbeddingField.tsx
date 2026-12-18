@@ -45,7 +45,7 @@ export function EmbeddingField() {
     const ctx = canvas.getContext('2d')!;
     const small = window.innerWidth < 760;
     const { pts, links } = makePoints(small ? 90 : 170);
-    const reduce = prefersReducedMotion();
+    const still = small || prefersReducedMotion(); // phones get one frame: same look, no battery drain
     let colors: string[] = [];
     let ink = '#000';
     const readColors = () => {
@@ -54,29 +54,29 @@ export function EmbeddingField() {
       ink = cs.getPropertyValue('--ink').trim() || '#000';
     };
     readColors();
-    const mo = new MutationObserver(readColors);
+    const mo = new MutationObserver(() => { readColors(); if (still) raf = requestAnimationFrame(draw); });
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
     let w = 0, h = 0, dpr = 1;
     const resize = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       w = canvas.clientWidth; h = canvas.clientHeight;
+      if (!w || !h) return;
       canvas.width = w * dpr; canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (still) raf = requestAnimationFrame(draw); // resizing clears the canvas
     };
-    resize();
-    window.addEventListener('resize', resize);
 
     let mx = 0, my = 0, tx = 0, ty = 0;
     const onMove = (e: PointerEvent) => { tx = (e.clientX / window.innerWidth - 0.5) * 0.6; ty = (e.clientY / window.innerHeight - 0.5) * 0.4; };
-    window.addEventListener('pointermove', onMove, { passive: true });
+    if (!still) window.addEventListener('pointermove', onMove, { passive: true });
 
     let angle = 0.6, raf = 0, visible = true, last = performance.now();
     const proj = new Array(pts.length);
 
     const draw = (now: number) => {
       const dt = Math.min(64, now - last); last = now;
-      if (!reduce) angle += dt * 0.00006;
+      if (!still) angle += dt * 0.00006;
       mx += (tx - mx) * 0.04; my += (ty - my) * 0.04;
       ctx.clearRect(0, 0, w, h);
       // centre the cloud to the right on wide screens, behind the panel
@@ -106,13 +106,15 @@ export function EmbeddingField() {
         ctx.beginPath(); ctx.arc(q.x, q.y, 1.6 + q.f * 1.6, 0, Math.PI * 2); ctx.fill();
       }
       ctx.globalAlpha = 1;
-      if (!reduce && visible) raf = requestAnimationFrame(draw);
+      if (!still && visible) raf = requestAnimationFrame(draw);
     };
-    raf = requestAnimationFrame(draw);
+    resize();
+    window.addEventListener('resize', resize);
+    if (!still) raf = requestAnimationFrame(draw);
 
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
-      if (visible && !reduce) { last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); }
+      if (visible && !still) { last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); }
     });
     io.observe(canvas);
 
