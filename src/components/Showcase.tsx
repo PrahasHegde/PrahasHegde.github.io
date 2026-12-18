@@ -108,9 +108,9 @@ export function Numbers() {
 
           <motion.button type="button" className="tile t-half" onClick={() => jump('experience')}
             initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.2 }}>
-            <span className="t-k mono">Internships</span>
+            <span className="t-k mono">Companies</span>
             <CountUp to={4} />
-            <span className="t-l">from customer-support LLMs to knowledge graphs at BMW Group</span>
+            <span className="t-l">where I've built AI, from customer-support LLMs to knowledge graphs at BMW Group</span>
             <span className="t-line" aria-hidden="true"><i /><i /><i /><i className="now" /></span>
           </motion.button>
 

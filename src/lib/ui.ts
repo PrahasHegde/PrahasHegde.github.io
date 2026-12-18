@@ -1,4 +1,4 @@
-import { profile } from '../data/content';
+import { profile, type Tag } from '../data/content';
 
 export const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -25,6 +25,12 @@ export function jump(id: string) {
       }
     }),
   );
+}
+
+/** Scroll to the project list, filtered to one focus area. */
+export function showWork(tag: Tag) {
+  window.dispatchEvent(new CustomEvent('portfolio:filter', { detail: tag }));
+  jump('work');
 }
 
 export function toast(message: string) {

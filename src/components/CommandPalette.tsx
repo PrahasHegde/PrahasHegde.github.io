@@ -18,6 +18,7 @@ export function CommandPalette({ open, setOpen }: { open: boolean; setOpen: (v: 
     { t: 'Email Prahas', g: 'Action', run: go(mailto) },
     { t: 'Copy email address', g: 'Action', run: () => void copyEmail() },
     { t: 'Save CV as PDF', g: 'Action', run: printCV },
+    { t: 'Ask my portfolio', g: 'Action', run: () => { setTimeout(() => window.dispatchEvent(new Event('portfolio:ask')), 0); } },
     { t: 'Switch light / dark theme', g: 'Action', run: toggleTheme },
     ...[['work', 'Selected work'], ['experience', 'Experience'], ['skills', 'Skills'], ['about', 'About'], ['interests', 'Beyond work'], ['contact', 'Contact']]
       .map(([id, t]) => ({ t, g: 'Section', run: () => jump(id) })),

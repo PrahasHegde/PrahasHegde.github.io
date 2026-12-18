@@ -118,11 +118,12 @@ a{color:inherit}
 #graph .pulse{transform-box:fill-box;transform-origin:center;animation:ring 3.6s ease-out infinite}
 @keyframes ring{0%{transform:scale(1);opacity:.55}60%,100%{transform:scale(1.68);opacity:0}}
 #graph .node{touch-action:none}
+@media (hover:none){#graph .node{touch-action:pan-y}} /* a swipe that starts on a dot still scrolls the page */
 #graph.narrow .node.leaf text{opacity:0}
-#graph.narrow .node.leaf.on text{opacity:1}
+#graph.narrow{aspect-ratio:550/530} /* the note below names the tapped dot */
 @media (max-width:560px){
   #graph .node text{font-size:20px}
-  #graph .node.hub text{font-size:22px}
+  #graph .node.hub text{font-size:19px}
   #graph .node.me text{font-size:21px}
 }
 
@@ -285,9 +286,9 @@ main > section + section{border-top:1px solid var(--line)}
 @media print{.progress{display:none}}
 
 /* ---------- interests ---------- */
-.interests{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
-.interest{grid-column:span 2;position:relative;border-radius:18px;overflow:hidden;min-height:260px;display:flex;flex-direction:column;justify-content:flex-end;background:var(--surface);border:1px solid var(--line);isolation:isolate}
-.interest:nth-child(-n+2){grid-column:span 3;min-height:320px}
+.interests{display:grid;gap:16px;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(312px,auto));
+  grid-template-areas:"hiking football football running" "hiking travel blog running"} /* areas are the interest ids; portrait photos get the tall outer cards */
+.interest{position:relative;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;background:var(--surface);border:1px solid var(--line);isolation:isolate}
 .interest .art{position:absolute;inset:0;z-index:-1;background:
   radial-gradient(120% 90% at 85% 10%,color-mix(in srgb,var(--dot) 30%,transparent),transparent 60%),
   radial-gradient(80% 60% at 0% 100%,color-mix(in srgb,var(--dot) 14%,transparent),transparent 70%),var(--surface)}
@@ -295,7 +296,7 @@ main > section + section{border-top:1px solid var(--line)}
 .interest:hover .art svg{transform:rotate(-6deg) scale(1.05)}
 .interest img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
 .interest:hover img{transform:scale(1.04)}
-.interest.has-photo .art{background:linear-gradient(to top,rgba(6,9,16,.88) 0%,rgba(6,9,16,.35) 55%,transparent 80%)}
+.interest.has-photo .art{background:linear-gradient(to top,rgba(6,9,16,.9) 0,rgba(6,9,16,.55) 130px,transparent 250px)}
 .interest.has-photo .art svg{display:none}
 .interest.has-photo .body,.interest.has-photo .body p{color:#fff}
 .interest.has-photo .chip-ic{background:rgba(255,255,255,.16);color:#fff}
@@ -306,15 +307,9 @@ main > section + section{border-top:1px solid var(--line)}
 .interest p{margin:0;color:var(--ink-2);font-size:15.5px;max-width:42ch}
 .interest .links{margin-top:12px}
 .interest.has-photo .links a{color:#fff}
-.interest.has-photo{min-height:340px;border-color:transparent}
-.interest.has-photo:nth-child(-n+2){min-height:420px}
-.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
-.gallery figure{margin:0;border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:var(--bg-2)}
-.gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
-.gallery figure:hover img{transform:scale(1.04)}
-@media (max-width:760px){.gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.gallery figure{aspect-ratio:3/4;border-radius:12px}}
-@media (max-width:980px){.interests{grid-template-columns:1fr 1fr}.interest,.interest:nth-child(-n+2){grid-column:auto;min-height:240px}.interest:first-child{grid-column:1/-1}}
-@media (max-width:560px){.interests{grid-template-columns:1fr}.interest:first-child{grid-column:auto}}
+.interest.has-photo{border-color:transparent}
+@media (max-width:980px){.interests{grid-template-columns:1fr 1fr;grid-template-rows:460px repeat(2,minmax(300px,auto));grid-template-areas:"hiking running" "football football" "travel blog"}}
+@media (max-width:560px){.interests{grid-template-columns:1fr;grid-template-rows:none;grid-auto-rows:minmax(300px,auto);grid-template-areas:"hiking" "football" "travel" "blog" "running"}.interest:first-child,.interest:last-child{min-height:420px}}
 
 /* ---------- command palette ---------- */
 .cmdk{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-start;justify-content:center;padding:12vh 16px 16px;background:rgba(6,9,16,.5);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}

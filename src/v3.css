@@ -61,6 +61,7 @@ body{background:var(--bg)}
 .tabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
 .win-meta{margin-left:auto;color:var(--muted);font-size:11px}
 .win-body{flex:1;min-height:0;display:flex;flex-direction:column}
+.win-body[hidden]{display:none}
 .win-body .graph-wrap{flex:1;display:flex;flex-direction:column;justify-content:center;padding:6px 10px 10px}
 .win-body #graph{max-height:500px}
 .win-body .graph-note{min-height:40px;font-size:13px}

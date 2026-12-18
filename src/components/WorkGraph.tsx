@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { forceCollide, forceSimulation, forceX, forceY, type Simulation, type SimulationNodeDatum } from 'd3-force';
-import { jump, prefersReducedMotion } from '../lib/ui';
-import type { Hue } from '../data/content';
+import { jump, prefersReducedMotion, showWork } from '../lib/ui';
+import type { Hue, Tag } from '../data/content';
 
 type Kind = 'me' | 'hub' | 'leaf';
 type GNode = SimulationNodeDatum & {
@@ -78,8 +78,14 @@ function labelProps(n: GNode) {
 }
 
 const R = (k: Kind) => (k === 'me' ? 44 : k === 'hub' ? 13 : 8);
-const DEFAULT_NOTE = 'A live map of my work. Hover a dot to see how it connects, click to jump to it.';
-const TOUCH_NOTE = 'A live map of my work. Tap a dot to see how it connects, tap again to jump to it.';
+const DEFAULT_NOTE = 'A live map of my work. Hover a dot to see how it connects, click to open it.';
+const TOUCH_NOTE = 'A live map of my work. Tap a dot to see how it connects, tap again to open it.';
+
+/** Projects and roles open their entry; focus areas open the project list filtered to that area. */
+const activate = (n: GNode) => {
+  if (n.target) jump(n.target);
+  else if (n.kind === 'hub') showWork(n.id as Tag);
+};
 
 export function WorkGraph() {
   const { nodes, links, nb } = useMemo(build, []);
@@ -144,14 +150,21 @@ export function WorkGraph() {
     // a click / tap
     if (touch && lastTap.current !== n.id) { lastTap.current = n.id; setFocus(n.id); return; }
     lastTap.current = null;
-    if (n.target) jump(n.target);
+    activate(n);
+  };
+  // the browser took the gesture over (page scroll): drop the drag without treating it as a tap
+  const onCancel = (n: GNode) => {
+    if (!drag.current) return;
+    drag.current = null;
+    if (n.kind === 'leaf') { n.fx = null; n.fy = null; } else { n.fx = n.tx; n.fy = n.ty; }
+    simRef.current?.alphaTarget(0);
   };
 
   const set = focus ? nb[focus] : null;
   const f = focus ? byId[focus] : null;
   const note = f
     ? f.desc ? <><b>{f.label}</b>: {f.desc}</>
-      : f.kind === 'hub' ? <><b>{f.label}</b>: {nb[f.id].size - 2} projects and roles</>
+      : f.kind === 'hub' ? <><b>{f.label}</b>: {nb[f.id].size - 2} projects and roles. {touch ? 'Tap again' : 'Click'} to see the projects.</>
       : touch ? TOUCH_NOTE : DEFAULT_NOTE
     : touch ? TOUCH_NOTE : DEFAULT_NOTE;
 
@@ -160,9 +173,9 @@ export function WorkGraph() {
       <svg
         ref={svgRef}
         id="graph"
-        viewBox={`0 0 ${W} ${H}`}
+        viewBox={narrow ? "105 55 550 530" : `0 0 ${W} ${H}`} // phones hide the outer labels, so crop in
         className={`${focus ? 'focus' : ''} ${narrow ? 'narrow' : ''}`}
-        role="img"
+        role="group"
         aria-label="A map of Prahas's work: five focus areas (agents, retrieval, evals and post-training, computer vision, knowledge graphs and data) connected to the projects and roles behind them."
       >
         <g>
@@ -182,9 +195,9 @@ export function WorkGraph() {
                 key={n.id}
                 className={`node ${n.kind}${on ? ' on' : ''}`}
                 transform={`translate(${n.x},${n.y})`}
-                tabIndex={n.target ? 0 : undefined}
-                role={n.target ? 'link' : undefined}
-                aria-label={n.target ? `${n.label}: ${n.desc}` : undefined}
+                tabIndex={n.kind === 'me' ? undefined : 0}
+                role={n.kind === 'me' ? undefined : 'link'}
+                aria-label={n.target ? `${n.label}: ${n.desc}` : n.kind === 'hub' ? `${n.label}: show projects` : undefined}
                 onPointerEnter={() => !touch && setFocus(n.id)}
                 onPointerLeave={() => !touch && !drag.current && setFocus(null)}
                 onFocus={() => setFocus(n.id)}
@@ -192,7 +205,8 @@ export function WorkGraph() {
                 onPointerDown={(e) => onDown(e, n)}
                 onPointerMove={(e) => onMove(e, n)}
                 onPointerUp={(e) => onUp(e, n)}
-                onKeyDown={(e) => { if ((e.key === 'Enter' || e.key === ' ') && n.target) { e.preventDefault(); jump(n.target); } }}
+                onPointerCancel={() => onCancel(n)}
+                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(n); } }}
               >
                 {n.kind === 'me' && <circle className="pulse" r={44} />}
                 <circle

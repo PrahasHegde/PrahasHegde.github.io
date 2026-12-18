@@ -2,7 +2,7 @@
 // components only handle layout and behaviour.
 import type { ReactNode } from 'react';
 
-export type Tag = 'agents' | 'rag' | 'eval' | 'cv';
+export type Tag = 'agents' | 'rag' | 'eval' | 'cv' | 'data';
 export type Hue = 'agents' | 'rag' | 'eval' | 'cv' | 'data';
 
 export const profile = {
@@ -11,7 +11,7 @@ export const profile = {
   city: 'Munich',
   email: 'hegde.prahas@gmail.com',
   site: 'prahashegde.github.io',
-  status: 'Open to 2027 internships and working student roles',
+  status: 'Open to full-time AI/ML roles',
   github: 'https://github.com/PrahasHegde',
   linkedin: 'https://www.linkedin.com/in/prahaas-baburai-hegdae-4a2464255/',
   kaggle: 'https://www.kaggle.com/prahashegde',
@@ -19,7 +19,7 @@ export const profile = {
 
 export const glance = [
   { k: 'Now', v: 'AI Intern, BMW Group', s: 'Knowledge graphs, LLM and RAG' },
-  { k: 'Looking for', v: '2027 AI/ML internships', s: 'and working student roles' },
+  { k: 'Looking for', v: 'Full-time AI/ML roles', s: 'LLM systems, agents and evals' },
   { k: 'Studying', v: 'MSc Artificial Intelligence', s: 'THWS, since 2025' },
   { k: 'Based in', v: 'Munich, Germany', s: 'English C1 · German A2–B1' },
 ];
@@ -135,7 +135,7 @@ export const tiebreakChart = {
 const gh = (repo: string) => `https://github.com/PrahasHegde/${repo}`;
 
 export const more: Project[] = [
-  { id: 'p-wikipilot', title: 'WikiPilot', kicker: 'Time-travel RAG', when: 'Junction 2026', hue: 'rag', tags: ['rag'],
+  { id: 'p-wikipilot', title: 'WikiPilot', kicker: 'Time-travel RAG', when: 'Junction 2026', hue: 'rag', tags: ['rag', 'data'],
     body: ['Ask Wikipedia a question as it stood on any day since 2003. Vector search, full-text match and system-versioned history fused in one MariaDB query over 862,076 article versions, plus sentence-level blame and edit-war detection.'],
     links: [{ label: 'View code', href: gh('wiki_pilot_junction_2026') }] },
   { id: 'p-moneywise', title: 'MoneyWise', kicker: 'Tool-calling agent', when: 'Junction 2026', hue: 'agents', tags: ['agents'],
@@ -150,10 +150,10 @@ export const more: Project[] = [
   { id: 'p-costrouter', title: 'RAG Cost Router', kicker: 'LLM infra', when: '2026', hue: 'rag', tags: ['rag', 'eval'],
     body: ['Cost-aware RAG inference: semantic response caching, small/large model routing and cost tracking, with P50/P95 latency and cache-hit metrics in Prometheus and Grafana. Ships with Docker.'],
     links: [{ label: 'View code', href: gh('Cost_Router') }] },
-  { id: 'p-lessons', title: 'BMW Lessons Learned', kicker: 'LLM platform', when: 'BMW Group', hue: 'data', tags: ['rag'],
+  { id: 'p-lessons', title: 'BMW Lessons Learned', kicker: 'LLM platform', when: 'BMW Group', hue: 'data', tags: ['rag', 'data'],
     body: ['Turns manufacturing quality-issue records into lessons learned and preventive actions, and searches for fixes across past incidents, a RAG knowledge base and the web.'],
     links: [{ label: 'View code', href: gh('BMW_lesson_learned_LLM_project') }] },
-  { id: 'p-kg', title: 'Knowledge graphs for plants', kicker: 'Knowledge graphs', when: 'BMW Group', hue: 'data', tags: ['rag'],
+  { id: 'p-kg', title: 'Knowledge graphs for plants', kicker: 'Knowledge graphs', when: 'BMW Group', hue: 'data', tags: ['rag', 'data'],
     body: ['Graphs that connect multi-source automotive data into entities and relationships, with LLM and RAG systems on top to answer real questions from production.'],
     note: 'Internal work' },
   { id: 'p-secure', title: 'Secure AI smart lock', kicker: '3D vision', when: 'CAIRO.thws expo', hue: 'cv', tags: ['cv'],
@@ -185,6 +185,7 @@ export const filters: { id: 'all' | Tag; label: string }[] = [
   { id: 'rag', label: 'RAG & retrieval' },
   { id: 'eval', label: 'Evals & post-training' },
   { id: 'cv', label: 'Computer vision' },
+  { id: 'data', label: 'Graphs & data' },
 ];
 
 export type Role = { id: string; when: string; place: string; title: string; org: string; points: string[]; stack?: string[]; current?: boolean };
@@ -216,10 +217,11 @@ export const skills: { title: string; hue: Hue; items: string[] }[] = [
 ];
 
 export const about = {
-  lead: "Most of the world's useful data sits in tables linked by keys. I want to build AI that understands those links, and can prove what it says.",
+  lead: 'I have trust issues with AI. Luckily, that turned out to be a career.',
   paragraphs: [
-    'I grew up in Goa, studied Electronics and Computer Engineering at Goa College of Engineering, and moved to Germany in 2025 for an MSc in Artificial Intelligence at THWS. At BMW I see every day how much signal hides in the relationships between records, and how flat, single-table models miss it.',
-    "That's why I'm drawn to knowledge graphs, retrieval and post-training methods like GRPO that make models more useful and more honest. When I build, I care about the unglamorous parts that make AI trustworthy: deterministic tools for the numbers, citations for the claims, tests for the code and evals for the model.",
+    "I'm from Goa, a place people save up all year to visit. I left it for German winters and an MSc in Artificial Intelligence at THWS. Before that I studied Electronics and Computer Engineering, where I learned that when something doesn't work, it's usually the connections. Now I build knowledge graphs at BMW, and it's still usually the connections.",
+    'A language model is that friend with an answer for everything and a source for nothing. I build the part that asks "says who?": real tools for the maths, citations for the claims, tests for the code. I once quizzed eight models on World Cup tie-break rules. The big ones scored 43% from memory and 91% with the rulebook open. Relatable, but I still wrote it up.',
+    "Away from the keyboard I'm usually up a mountain, out on a run or watching football, where I now know the tie-break rules far too well. My German is A2–B1, which means I can start any conversation and finish about half of them. I'm working on the other half.",
   ],
   education: ['MSc AI, THWS (2025–)', 'BTech ECE, Goa College of Engineering (2024)'],
   languages: 'English (C1), German (A2–B1), Hindi, Marathi, Konkani',
@@ -239,25 +241,17 @@ export const interests: Interest[] = [
   { id: 'hiking', title: 'Hiking', icon: 'mountain', hue: 'cv',
     photo: '/interests/hiking-summit.jpg', pos: '50% 58%', alt: 'Prahas standing on a rocky summit above forested valleys and Alpine peaks',
     line: 'Long trails, early starts and no notifications. The best place I know to think a problem through.' },
-  { id: 'travel', title: 'Travelling', icon: 'globe', hue: 'rag',
-    photo: '/interests/paris-eiffel.jpg', pos: '50% 40%', alt: 'The Eiffel Tower lit up at night, seen down a Paris street',
-    line: 'From Goa to Germany and onward. New cities, new food, and a lot of trains.' },
-  { id: 'running', title: 'Running', icon: 'run', hue: 'eval',
-    photo: '/interests/running-trail.jpg', pos: '58% 55%', alt: 'A trail runner on a grassy mountain path above a wide valley',
-    credit: { text: 'Photo: Wikimedia Commons, public domain', href: 'https://commons.wikimedia.org/wiki/File:Runner-1-.jpg' },
-    line: 'Steady kilometres before the day starts. Consistency beats intensity, in training and in engineering.' },
   { id: 'football', title: 'Football', icon: 'ball', hue: 'data',
     photo: '/interests/football-messi.jpg', pos: '50% 45%', alt: 'Lionel Messi dribbling past AS Roma defenders in a 2015 pre-season match',
     credit: { text: 'Photo: Justine Magny, CC BY-SA 2.0', href: 'https://commons.wikimedia.org/wiki/File:Messi_v_AS_Roma_2015.jpg' },
     line: 'Playing and watching. Team sport taught me most of what I know about passing the ball at the right moment.' },
+  { id: 'travel', title: 'Travelling', icon: 'globe', hue: 'rag',
+    photo: '/interests/mountain-lake.jpg', pos: '50% 50%', alt: 'A turquoise mountain lake seen from a grassy slope, with snowy peaks behind',
+    line: 'From Goa to Germany and onward. New cities, new food, and a lot of trains.' },
   { id: 'blog', title: 'Travel writing', icon: 'pen', hue: 'agents',
     photo: '/interests/alpine-sunset.jpg', pos: '50% 62%', alt: 'Sunset over a ridge of Alpine peaks with streaks of cloud',
     line: 'I write up my trips on my travel blog: the places, the people and the small details worth remembering.' },
-];
-
-// The photo strip under the interest cards.
-export const gallery: { src: string; alt: string; pos?: string }[] = [
-  { src: '/interests/valley-view.jpg', alt: 'Prahas crouching on a mountain viewpoint above a town in a wide Alpine valley', pos: '50% 60%' },
-  { src: '/interests/mountain-lake.jpg', alt: 'A turquoise mountain lake seen from a grassy slope, with snowy peaks behind' },
-  { src: '/interests/alpine-meadow.jpg', alt: 'A green meadow in the foreground with a range of snow-capped mountains', pos: '50% 55%' },
+  { id: 'running', title: 'Running', icon: 'run', hue: 'eval',
+    photo: '/interests/valley-view.jpg', pos: '50% 60%', alt: 'Prahas crouching on a mountain viewpoint above a town in a wide Alpine valley',
+    line: 'Steady kilometres before the day starts. Consistency beats intensity, in training and in engineering.' },
 ];

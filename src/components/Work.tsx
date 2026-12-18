@@ -117,12 +117,15 @@ export function Work() {
       const p = all.find((x) => x.id === id);
       if (p && !matches(p, filter)) setFilter('all');
     };
+    const onFilter = (e: Event) => setFilter((e as CustomEvent<Tag>).detail);
     const showAll = () => setFilter('all');
     window.addEventListener('portfolio:reveal', onReveal);
+    window.addEventListener('portfolio:filter', onFilter);
     window.addEventListener('portfolio:print', showAll);
     window.addEventListener('beforeprint', showAll);
     return () => {
       window.removeEventListener('portfolio:reveal', onReveal);
+      window.removeEventListener('portfolio:filter', onFilter);
       window.removeEventListener('portfolio:print', showAll);
       window.removeEventListener('beforeprint', showAll);
     };

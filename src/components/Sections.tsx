@@ -1,4 +1,4 @@
-import { about, experience, gallery, interests, profile, skills } from '../data/content';
+import { about, experience, interests, profile, skills } from '../data/content';
 import { copyEmail, mailto, printCV } from '../lib/ui';
 import { interestIcon } from './Icons';
 import { Reveal } from './Reveal';
@@ -12,7 +12,7 @@ export function Experience() {
     <section id="experience">
       <div className="wrap">
         <SectionHead n="02" kicker="Experience" title="Where I've worked">
-          Four internships, from LLM systems in BMW plants to real-time ML pipelines, roads and online shops.
+          Hands-on in industry since 2023: LLM systems in BMW plants, real-time ML pipelines, lane detection and customer-support AI.
         </SectionHead>
         <ol className="timeline">
           {experience.map((r) => (
@@ -56,7 +56,7 @@ export function About() {
   return (
     <section id="about">
       <div className="wrap">
-        <SectionHead n="04" kicker="About" title="A bit about me" />
+        <SectionHead n="04" kicker="About" title="Human, in the loop" />
         <div className="about">
           <Reveal as="figure" className="portrait">
             <img src="/assets/prahas.jpg" alt="Portrait of Prahas Hegde in front of the BMW headquarters in Munich" width={390} height={376} loading="lazy" />
@@ -94,7 +94,7 @@ export function Interests() {
           {interests.map((it, i) => {
             const Icon = interestIcon[it.icon];
             return (
-              <Reveal key={it.id} className={`interest${it.photo ? ' has-photo' : ''}`} style={dot(it.hue)} delay={i * 0.07}>
+              <Reveal key={it.id} className={`interest${it.photo ? ' has-photo' : ''}`} style={{ ...dot(it.hue), gridArea: it.id }} delay={i * 0.07}>
                 {it.photo && <img src={it.photo} alt={it.alt ?? ''} loading="lazy" style={{ objectPosition: it.pos }} />}
                 {it.credit && <a className="credit" href={it.credit.href}>{it.credit.text}</a>}
                 <div className="art" aria-hidden="true"><Icon /></div>
@@ -107,13 +107,6 @@ export function Interests() {
               </Reveal>
             );
           })}
-        </div>
-        <div className="gallery" aria-label="Photos from the trail">
-          {gallery.map((g, i) => (
-            <Reveal as="figure" key={g.src} delay={i * 0.08}>
-              <img src={g.src} alt={g.alt} loading="lazy" style={{ objectPosition: g.pos }} />
-            </Reveal>
-          ))}
         </div>
       </div>
     </section>
@@ -129,7 +122,7 @@ export function Contact() {
         <Reveal>
           <h2>Let's build something you can trust.</h2>
         </Reveal>
-        <p>I'm looking for 2027 internships and working student roles in AI and ML, especially LLM systems, agents, evals and graph ML. Email is the fastest way to reach me.</p>
+        <p>I'm looking for a full-time role in AI and ML, especially LLM systems, agents, evals and graph ML. Email is the fastest way to reach me.</p>
         <div className="row">
           <a className="email" href={mailto}>{profile.email}</a>
           <button className="copy" type="button" onClick={async () => { if (await copyEmail()) { setCopied(true); setTimeout(() => setCopied(false), 2000); } }}>

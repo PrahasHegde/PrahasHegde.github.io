@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { motion } from 'framer-motion';
 import { glance, profile } from '../data/content';
 import { mailto, prefersReducedMotion, printCV } from '../lib/ui';
@@ -17,8 +17,35 @@ const STACK = ['PyTorch', 'Hugging Face', 'LoRA', 'GRPO', 'RAG', 'Qdrant', 'FAIS
 
 const PHRASES = ['agents that cite their sources.', 'RAG that respects permissions.', 'evals that catch what models get wrong.', 'knowledge graphs for real factories.'];
 
+type Tab = 'map' | 'ask';
+const TABS: { id: Tab; label: string; meta: string }[] = [
+  { id: 'map', label: 'Map of my work', meta: 'drag the nodes' },
+  { id: 'ask', label: 'Ask my portfolio', meta: 'runs in your browser' },
+];
+
 export function Hero() {
-  const [tab, setTab] = useState<'ask' | 'map'>('ask');
+  const [tab, setTab] = useState<Tab>('map');
+  const tabRefs = useRef<Partial<Record<Tab, HTMLButtonElement | null>>>({});
+  const onTabKey = (e: KeyboardEvent) => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    const next: Tab = tab === 'map' ? 'ask' : 'map';
+    setTab(next);
+    tabRefs.current[next]?.focus();
+  };
+  // the command palette can open the Ask tab
+  useEffect(() => {
+    const onAsk = () => {
+      setTab('ask');
+      requestAnimationFrame(() => {
+        const panel = document.getElementById('panel-ask');
+        panel?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
+        panel?.querySelector('input')?.focus({ preventScroll: true });
+      });
+    };
+    window.addEventListener('portfolio:ask', onAsk);
+    return () => window.removeEventListener('portfolio:ask', onAsk);
+  }, []);
   const [phrase, setPhrase] = useState(0);
   useEffect(() => {
     if (prefersReducedMotion()) return;
@@ -52,7 +79,7 @@ export function Hero() {
               AI Intern at BMW Group, building knowledge graphs and LLM systems for production plants. MSc Artificial Intelligence student at THWS.
             </motion.p>
             <p className="print-only print-contact">
-              {profile.email} · {profile.site} · github.com/PrahasHegde · linkedin.com/in/prahaas-baburai-hegdae-4a2464255 · Munich, Germany
+              {profile.status} · {profile.email} · {profile.site} · github.com/PrahasHegde · linkedin.com/in/prahaas-baburai-hegdae-4a2464255 · Munich, Germany
             </p>
             <motion.div className="actions reveal" {...rise(5)}>
               <a className="btn primary" href={mailto}><Mail />Email me</a>
@@ -71,14 +98,28 @@ export function Hero() {
             <div className="win-bar">
               <span className="dots" aria-hidden="true"><i /><i /><i /></span>
               <div className="tabs" role="tablist" aria-label="Hero panel">
-                <button role="tab" aria-selected={tab === 'ask'} onClick={() => setTab('ask')} type="button">Ask my portfolio</button>
-                <button role="tab" aria-selected={tab === 'map'} onClick={() => setTab('map')} type="button">Map of my work</button>
+                {TABS.map((t) => (
+                  <button
+                    key={t.id}
+                    ref={(el) => { tabRefs.current[t.id] = el; }}
+                    id={`tab-${t.id}`}
+                    role="tab"
+                    type="button"
+                    aria-selected={tab === t.id}
+                    aria-controls={`panel-${t.id}`}
+                    tabIndex={tab === t.id ? 0 : -1}
+                    onClick={() => setTab(t.id)}
+                    onKeyDown={onTabKey}
+                  >
+                    {t.label}
+                  </button>
+                ))}
               </div>
-              <span className="mono win-meta">{tab === 'ask' ? 'runs in your browser' : 'drag the nodes'}</span>
+              <span className="mono win-meta">{TABS.find((t) => t.id === tab)!.meta}</span>
             </div>
-            <div className="win-body" role="tabpanel">
-              {tab === 'ask' ? <AskConsole /> : <WorkGraph />}
-            </div>
+            {/* both panels stay mounted, so switching tabs keeps the conversation */}
+            <div className="win-body" role="tabpanel" id="panel-map" aria-labelledby="tab-map" hidden={tab !== 'map'}><WorkGraph /></div>
+            <div className="win-body" role="tabpanel" id="panel-ask" aria-labelledby="tab-ask" hidden={tab !== 'ask'}><AskConsole /></div>
           </motion.div>
         </div>
       </header>

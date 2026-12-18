@@ -57,8 +57,8 @@ function bm25(q: string[]): Hit[] {
 type Intent = { name: string; keys: string[]; text: string; sources: Source[] };
 const S = (id: string, label: string): Source => ({ id, label });
 const intents: Intent[] = [
-  { name: 'availability', keys: ['available', 'availability', 'hire', 'hiring', 'open to', 'internship', 'working student', 'job', 'start', 'looking for', 'when'],
-    text: `Yes. Prahas is open to 2027 internships and working student roles in AI and ML, especially LLM systems, agents, evals and graph ML. He's based in Munich and is currently an AI Intern at BMW Group. The fastest way to reach him is email: ${profile.email}.`,
+  { name: 'availability', keys: ['available', 'availability', 'hire', 'hiring', 'open to', 'full-time', 'full time', 'permanent', 'internship', 'working student', 'job', 'start', 'looking for', 'when'],
+    text: `Prahas is open to full-time roles in AI and ML, especially LLM systems, agents, evals and graph ML. He's no longer looking for internships or working student positions. He's based in Munich and is currently an AI Intern at BMW Group. For his start date, or anything else, email is fastest: ${profile.email}.`,
     sources: [S('contact', 'Contact'), S('x-bmw', 'BMW Group')] },
   { name: 'agents', keys: ['agent', 'agentic', 'tool calling', 'tool use', 'autonomous', 'coding agent'],
     text: 'Four agent systems. PatchPilot plans a coding task, lets an agent write and test the code, then re-runs pytest itself before it claims success. Pushback checks unfair letters claim by claim against current law, with a citation on every verdict. MoneyWise is a tool-calling finance coach whose numbers always come from deterministic pandas tools, never the model. RivalSense does cited market research.',
@@ -173,7 +173,7 @@ export function ask(question: string): Answer {
 }
 
 export const suggestions = [
-  'Is he available?',
+  'Is he open to full-time roles?',
   'What has he built with agents?',
   "What's his best project?",
   'Tell me about BMW',
