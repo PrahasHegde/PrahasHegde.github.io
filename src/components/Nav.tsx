@@ -14,6 +14,15 @@ const sections = [
 export function Nav({ onSearch }: { onSearch: () => void }) {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState('');
+  const [menu, setMenu] = useState(false);
+  useEffect(() => {
+    if (!menu) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMenu(false);
+    const onDown = (e: PointerEvent) => !(e.target as Element).closest('.nav') && setMenu(false);
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('pointerdown', onDown);
+    return () => { document.removeEventListener('keydown', onKey); document.removeEventListener('pointerdown', onDown); };
+  }, [menu]);
   const isMac = /Mac|iPhone|iPad/.test(navigator.userAgent);
 
   useEffect(() => {
@@ -41,7 +50,7 @@ export function Nav({ onSearch }: { onSearch: () => void }) {
           <b>{profile.name}</b>
           <span className="mono">/ {profile.role}</span>
         </a>
-        <ul>
+        <ul id="nav-links" className={menu ? 'open' : ''} onClick={() => setMenu(false)}>
           {sections.map((s) => (
             <li key={s.id}>
               <a href={`#${s.id}`} className={active === s.id || (s.id === 'about' && active === 'interests') ? 'active' : ''}>
@@ -61,6 +70,9 @@ export function Nav({ onSearch }: { onSearch: () => void }) {
             <Moon className="moon" />
           </button>
           <a className="hire" href="#contact">Hire me</a>
+          <button className="icon-btn menu-btn" type="button" aria-label="Menu" aria-expanded={menu} aria-controls="nav-links" onClick={() => setMenu(!menu)}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden="true"><path d={menu ? 'M6 6l12 12M18 6 6 18' : 'M4 7h16M4 12h16M4 17h16'} /></svg>
+          </button>
         </div>
       </div>
     </nav>

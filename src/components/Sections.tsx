@@ -1,4 +1,4 @@
-import { about, educationText, experience, interests, languagesText, profile, skills } from '../data/content';
+import { about, demos, educationText, experience, glance, interests, languagesText, profile, skills } from '../data/content';
 import { copyEmail, copySummary, mailto, printCV, showWork } from '../lib/ui';
 import { Arrow, GitHub, interestIcon, LinkedIn } from './Icons';
 import { Reveal } from './Reveal';
@@ -108,34 +108,34 @@ export function About() {
               <b>Education:</b> {educationText}.{' '}
               <b>Languages:</b> {languagesText}. <b>Interests:</b> {interests.map((i) => i.title.toLowerCase()).join(', ')}.
             </p>
-            <dl className="facts">
-              <div>
-                <dt className="mono">Education</dt>
-                <dd>
-                  {about.education.map((e) => (
-                    <div className="edu" key={e.degree}>
-                      <b>{e.degree}</b><span className="year">{e.year}</span><span>{e.school}</span>
-                    </div>
-                  ))}
-                </dd>
-              </div>
-              <div>
-                <dt className="mono">Languages</dt>
-                <dd className="langs">
-                  {about.languages.map((l) => <span key={l.name}><b>{l.name}</b>{l.level && ` ${l.level}`}</span>)}
-                </dd>
-              </div>
-              <div>
-                <dt className="mono">Elsewhere</dt>
-                <dd className="elsewhere">
-                  <a href={profile.github}><GitHub />GitHub</a>
-                  <a href={profile.linkedin}><LinkedIn />LinkedIn</a>
-                  <a href={profile.kaggle}>Kaggle<Arrow /></a>
-                </dd>
-              </div>
-            </dl>
           </Reveal>
         </div>
+        <dl className="facts">
+          <div>
+            <dt className="mono">Education</dt>
+            <dd>
+              {about.education.map((e) => (
+                <div className="edu" key={e.degree}>
+                  <b>{e.degree}</b><span className="year">{e.year}</span><span>{e.school}</span>
+                </div>
+              ))}
+            </dd>
+          </div>
+          <div>
+            <dt className="mono">Languages</dt>
+            <dd className="langs">
+              {about.languages.map((l) => <span key={l.name}><b>{l.name}</b>{l.level && ` ${l.level}`}</span>)}
+            </dd>
+          </div>
+          <div>
+            <dt className="mono">Elsewhere</dt>
+            <dd className="elsewhere">
+              <a href={profile.github}><GitHub />GitHub</a>
+              <a href={profile.linkedin}><LinkedIn />LinkedIn</a>
+              <a href={profile.kaggle}>Kaggle<Arrow /></a>
+            </dd>
+          </div>
+        </dl>
         <Reveal className="about-stats">
           {about.stats.map((x) => (
             <div key={x.l}><b>{x.v}</b><span>{x.l}</span><small>{x.s}</small></div>
@@ -194,6 +194,8 @@ export function Contact() {
   return (
     <footer className="contact" id="contact">
       <div className="wrap">
+        <div className="contact-grid">
+        <div>
         <span className="mono">07 · Contact</span>
         <Reveal>
           <h2>Let's build something you can trust.</h2>
@@ -209,6 +211,13 @@ export function Contact() {
           <a className="btn primary" href={profile.linkedin}>Connect on LinkedIn</a>
           <button className="btn" type="button" onClick={printCV}>Save CV as PDF</button>
           <button className="btn" type="button" onClick={() => void copySummary()}>Copy summary for a colleague</button>
+        </div>
+        </div>
+        <dl className="brief">
+          {glance.map((g) => <div key={g.k}><dt>{g.k}</dt><dd>{g.v}</dd></div>)}
+          <div><dt>Languages</dt><dd>{languagesText}</dd></div>
+          <div><dt>See it working</dt><dd><a href="#demos">{demos.length} live demos</a></dd></div>
+        </dl>
         </div>
         <div className="foot">
           <div style={{ display: 'flex', gap: 22, flexWrap: 'wrap' }}>

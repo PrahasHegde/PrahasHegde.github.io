@@ -5,9 +5,8 @@ import { jump, prefersReducedMotion } from '../lib/ui';
 
 /* ---------------- manifesto: words light up as you scroll ---------------- */
 
-const MANIFESTO =
-  'Most AI demos look great until someone asks how do you know? I build the other kind: systems that show the data they checked, the source they cited and the test they passed.';
-const EMPH = new Set(['how', 'do', 'you', 'know?', 'data', 'source', 'test']);
+const MANIFESTO = 'Any AI can give you an answer. I build the kind that can show you how it knows.';
+const EMPH = new Set(['how', 'it', 'knows.']);
 
 function Word({ w, i, n, p }: { w: string; i: number; n: number; p: MotionValue<number> }) {
   const start = i / n, end = start + 1.5 / n;
@@ -28,6 +27,11 @@ export function Manifesto() {
           <span aria-hidden="true">
             {words.map((w, i) => <Word key={i} w={w} i={i} n={words.length} p={scrollYProgress} />)}
           </span>
+        </div>
+        <div className="m-second">
+          <p className="mono m-kicker"><span className="slash">//</span> the work ethic</p>
+          <p className="m-line">Never give up.<br />But do read the error message first.</p>
+          <p className="m-note">Most things I build fail a few times before they work. I keep going, I change one thing at a time, and I write down what broke.</p>
         </div>
       </div>
     </section>
@@ -106,15 +110,7 @@ export function Numbers() {
             <span className="t-l">Gemma-2 2B on ARC, vs. a 25% random baseline</span>
           </motion.button>
 
-          <motion.button type="button" className="tile t-half" onClick={() => jump('experience')}
-            initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.2 }}>
-            <span className="t-k mono">Companies</span>
-            <CountUp to={4} />
-            <span className="t-l">where I've built AI, from customer-support LLMs to knowledge graphs at BMW Group</span>
-            <span className="t-line" aria-hidden="true"><i /><i /><i /><i className="now" /></span>
-          </motion.button>
-
-          <motion.button type="button" className="tile t-half" onClick={() => jump('work')}
+          <motion.button type="button" className="tile t-full" onClick={() => jump('work')}
             initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.25 }}>
             <span className="t-k mono">Projects on this site</span>
             <CountUp to={all.length} />
