@@ -48,14 +48,32 @@ function useSpotlight() {
   }, []);
 }
 
+/** Section links scroll without adding #section to the URL, so the browser never remembers (and reopens) a mid-page address. */
+function useSectionLinks() {
+  useEffect(() => {
+    const on = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      const href = (e.target as Element | null)?.closest?.('a[href^="#"]')?.getAttribute('href');
+      const el = href && document.getElementById(href.slice(1));
+      if (!el) return;
+      e.preventDefault();
+      el.scrollIntoView();
+      // Move keyboard focus along with the scroll, as a native anchor would.
+      el.tabIndex = -1;
+      el.style.outline = 'none';
+      el.focus({ preventScroll: true });
+    };
+    document.addEventListener('click', on);
+    return () => document.removeEventListener('click', on);
+  }, []);
+}
+
 export default function App() {
   const [cmdOpen, setCmdOpen] = useState(false);
   // Paint the hero first, then mount the rest in interruptible slices: a big win on phones.
   const [rest, setRest] = useState(false);
   useEffect(() => { startTransition(() => setRest(true)); }, []);
-  useEffect(() => {
-    if (rest && window.location.hash.length > 1) document.getElementById(decodeURIComponent(window.location.hash.slice(1)))?.scrollIntoView({ behavior: 'instant' });
-  }, [rest]);
+  useSectionLinks();
   useSpotlight();
   return (
     <MotionConfig reducedMotion="user">
