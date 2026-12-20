@@ -282,7 +282,7 @@ main > section + section{border-top:1px solid var(--line)}
 @media (max-width:560px){.facts .edu{grid-template-columns:1fr}.facts .year{order:3}}
 /* the portrait gets its own detection box */
 .portrait .shot{position:relative}
-.detect{position:absolute;left:30%;top:24%;width:38%;height:41%;border:2px solid #5EE0B5;border-radius:6px}
+.detect{position:absolute;left:26%;top:8%;width:46%;height:50%;border:2px solid #5EE0B5;border-radius:6px}
 .detect b{position:absolute;left:-2px;bottom:100%;transform:translateY(50%);background:#5EE0B5;color:#06251B;font-size:11px;font-weight:500;line-height:1;padding:5px 7px;border-radius:5px;text-transform:none;letter-spacing:0;white-space:nowrap}
 .about .text p.big{margin-bottom:26px}
 .about-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:36px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}

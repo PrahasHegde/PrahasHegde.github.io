@@ -96,7 +96,7 @@ export function About() {
         <div className="about">
           <Reveal as="figure" className="portrait">
             <div className="shot">
-              <img src="/assets/prahas.webp" alt="Portrait of Prahas Hegde in front of the BMW headquarters in Munich" width={390} height={376} loading="lazy" />
+              <img src="/assets/prahas.webp" alt="Portrait of Prahas Hegde in front of the BMW headquarters in Munich" width={800} height={800} loading="lazy" />
               <span className="detect mono" aria-hidden="true"><b>human 0.99</b></span>
             </div>
             <figcaption>Outside BMW headquarters, Munich. Detection verified manually.</figcaption>
