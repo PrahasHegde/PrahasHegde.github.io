@@ -14,7 +14,7 @@ export function Demos() {
     <section id="demos">
       <div className="wrap">
         <SectionHead n="01" kicker="Live demos" title="Don’t take my word for it">
-          Six apps, deployed and running. Nothing to install: open one and try to break it. Only Quillo needs a password.
+          Six apps, deployed and running. Nothing to install: open one and try to break it.
         </SectionHead>
         <div className="demos">
           {demos.map((d, i) => (
