@@ -143,6 +143,9 @@ export const more: Project[] = [
   { id: 'p-footballkg', title: 'Football Knowledge Graph', kicker: 'Knowledge graph + agent', when: 'Dec 2026', hue: 'data', tags: ['data', 'agents'],
     body: ["Every men's international since 1872 as one graph: 120,496 nodes, 421,592 edges and 50,099 matches. A tool-calling agent searches entities, writes read-only SQL, finds paths between players and draws its answers on the canvas."],
     links: [{ label: 'Live demo', href: live('footballkg') }, { label: 'View code', href: gh('Football_KG') }] },
+  { id: 'p-quillo', title: 'Quillo', kicker: 'Document RAG', when: 'Dec 2026', hue: 'rag', tags: ['rag', 'data'],
+    body: ['Chat with your own documents and check every answer. Hybrid semantic and keyword search links claims to the exact passage, shown beside the PDF page. Spreadsheet questions become sandboxed SQL over every row, with the query on show.'],
+    links: [{ label: 'Live app (sign-in)', href: live('quillo-rho') }, { label: 'View code', href: gh('Chat_with_Your_Data') }] },
   { id: 'p-wikipilot', title: 'WikiPilot', kicker: 'Time-travel RAG', when: 'Junction 2026', hue: 'rag', tags: ['rag', 'data'],
     body: ['Ask Wikipedia a question as it stood on any day since 2003. Vector search, full-text match and system-versioned history fused in one MariaDB query over 862,076 article versions, plus sentence-level blame and edit-war detection.'],
     links: [{ label: 'View code', href: gh('wiki_pilot_junction_2026') }] },
@@ -188,13 +191,12 @@ export const more: Project[] = [
   { id: 'p-sahi', title: 'Small-object detection', kicker: 'Small objects', when: 'SAHI', hue: 'cv', tags: ['cv'],
     body: ['Slicing-aided hyper inference to find objects that standard detectors miss in high-resolution images.'],
     links: [{ label: 'View code', href: gh('smallObjectDetection-using-SAHI') }] },
-  { id: 'p-pdf', title: 'Chat with your documents', kicker: 'RAG', when: 'Groq · FAISS', hue: 'rag', tags: ['rag'],
-    body: ['Upload PDFs and ask questions in plain language. Hugging Face embeddings and FAISS find the right passages, and an LLM answers from them.'],
-    links: [{ label: 'View code', href: gh('Chat_with_Your_Data') }] },
 ];
 
 // Deployed apps, shown right under the hero. `id` is the project entry each one belongs to.
-export type Demo = { id: string; title: string; hue: Hue; href: string; code: string; shot: string; line: string; tryThis: string };
+export type Demo = { id: string; title: string; hue: Hue; href: string; code: string; shot: string; line: string; tryThis: string;
+  /** Set when visitors can't get in on their own; shown instead of `tryThis`. */
+  signIn?: boolean };
 export const demos: Demo[] = [
   { id: 'p-footballkg', title: 'Football Knowledge Graph', hue: 'data', href: live('footballkg'), code: gh('Football_KG'), shot: '/demos/footballkg.webp',
     line: '150 years of international football as one graph of 120,496 nodes, with an AI agent that answers from it.',
@@ -211,6 +213,9 @@ export const demos: Demo[] = [
   { id: 'p-f1', title: 'APEX: F1 analytics', hue: 'eval', href: live('f1-analytics-indol'), code: gh('F1'), shot: '/demos/f1.webp',
     line: 'Any two drivers, any session since 2023, compared lap by lap down to throttle and brake.',
     tryThis: 'compare two laps' },
+  { id: 'p-quillo', title: 'Quillo', hue: 'rag', href: live('quillo-rho'), code: gh('Chat_with_Your_Data'), shot: '/demos/quillo.webp',
+    line: 'Ask your documents and spreadsheets. Answers link to the exact passage, and the maths is real SQL.',
+    tryThis: 'upload a spreadsheet and open Analytics', signIn: true },
 ];
 
 // "What are you hiring for?": each role points to the evidence for it. `id` is where the proof lives on the page.
@@ -299,7 +304,7 @@ export const about = {
     'I learn by shipping. My football habit became a knowledge graph, F1 became a dashboard, and unfair letters got an AI agent that argues back. If something bothers me for long enough, it tends to end up with a repository.',
   ],
   stats: [
-    { v: '5', l: 'apps live right now', s: 'Go on, try to break one' },
+    { v: '6', l: 'apps live right now', s: 'Go on, try to break one' },
     { v: '120,496', l: 'nodes in my football graph', s: 'It started as a small side project' },
     { v: '30+', l: 'FPS pose tracking on a CPU', s: 'No GPUs were harmed' },
     { v: '684', l: 'model answers graded', s: 'None of them by another AI' },

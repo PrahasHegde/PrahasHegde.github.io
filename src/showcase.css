@@ -117,7 +117,6 @@ main > section.manifesto,main > section.numbers,main > section.numbers + section
 /* ---------- live demos ---------- */
 .demos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
 .demo{grid-column:span 2;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;background:var(--surface);overflow:hidden}
-.demo:nth-child(-n+2){grid-column:span 3}
 .demo-shot{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line);background:var(--bg-2)}
 .demo-shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .demo:hover .demo-shot img{transform:scale(1.025)}
@@ -125,22 +124,22 @@ main > section.manifesto,main > section.numbers,main > section.numbers + section
 .demo-live i{width:7px;height:7px;border-radius:50%;background:#4ADE80}
 .demo-body{display:flex;flex-direction:column;flex:1;padding:20px 22px 22px}
 .demo h3{font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:-.02em;line-height:1.15;margin:0 0 8px}
-.demo:nth-child(-n+2) h3{font-size:26px}
 .demo p{margin:0 0 10px;color:var(--ink-2);font-size:16px;text-wrap:pretty}
 .demo .demo-try{flex:1;margin-bottom:18px;font-size:14.5px;color:var(--muted)}
 .demo-try b{color:var(--ink);font-weight:600}
+.demo-try a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:3px}
+.demo-try a:hover{color:var(--accent);text-decoration-color:var(--accent)}
 .demo-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
 .demo-links .btn{padding:9px 15px;font-size:14.5px}
 .demo-links .btn svg{width:15px;height:15px}
 .demo-links > a:not(.btn),.demo-links > button{padding:6px 0;border:0;background:none;color:var(--ink);font:600 14.5px var(--body);text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:4px;cursor:pointer}
 .demo-links > a:not(.btn):hover,.demo-links > button:hover{text-decoration-color:var(--accent);color:var(--accent)}
-@media (max-width:980px){.demo,.demo:nth-child(-n+2){grid-column:span 3}.demo:first-child{grid-column:1/-1}}
+@media (max-width:980px){.demo{grid-column:span 3}}
 /* phones: swipe sideways; the next card peeks in */
 @media (max-width:640px){
   .demos{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*clamp(16px,4.4vw,24px));padding:0 clamp(16px,4.4vw,24px) 8px;scroll-padding:0 clamp(16px,4.4vw,24px);scrollbar-width:none}
   .demos::-webkit-scrollbar{display:none}
   .demo{flex:0 0 86%;scroll-snap-align:start}
-  .demo:nth-child(-n+2) h3{font-size:22px}
 }
 
 /* ---------- role fit ---------- */
