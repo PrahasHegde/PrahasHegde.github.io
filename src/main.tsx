@@ -9,6 +9,7 @@ import './showcase.css';
 import './work.css';
 import './stage.css';
 import './polish.css';
+import './scenery.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

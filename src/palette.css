@@ -1,88 +1,85 @@
 /* =====================================================================
-   Palette: "Ink & Teal"
-   Warm neutrals + one deep-teal accent. Loaded last; overrides earlier tokens.
+   Palette: "Goa morning, Munich night"
+   Light is sea, sun and clear sky. Dark is a blue alpine night with lamplight.
    To retune the whole site, change the tokens in this file.
    ===================================================================== */
 
 :root,
 :root[data-theme="light"] {
-  --bg: #F7F6F2;          /* warm paper */
-  --bg-2: #EFEDE7;
+  --bg: #F7FAFE;          /* clear morning air */
+  --bg-2: #EAF1FB;
   --surface: #FFFFFF;
-  --ink: #16181D;
-  --ink-2: #3B404B;
-  --muted: #6B7080;
-  --line: #E4E1D9;
-  --line-2: #D2CEC4;
+  --ink: #101C44;         /* deep sea */
+  --ink-2: #34406A;
+  --muted: #59648A;
+  --line: #DCE5F3;
+  --line-2: #C3D0E6;
 
-  --accent: #0F766E;      /* deep teal */
-  --accent-ink: #0B5D57;
-  --accent-soft: #DCEFEB;
+  --accent: #2450D3;      /* open water */
+  --accent-ink: #183BA6;
+  --accent-soft: #E0E9FF;
   --on-accent: #FFFFFF;
-  --live: #15803D;
-  --live-soft: rgba(21, 128, 61, .14);
+  --sun: #FF7A59;
+  --live: #0E7F55;
+  --live-soft: rgba(14, 127, 85, .14);
 
-  /* category colours: muted, one family */
-  --c-agents: #B4542D;    /* terracotta */
-  --c-rag: #0F766E;       /* teal */
-  --c-eval: #B7791F;      /* ochre */
-  --c-cv: #557A2E;        /* sage */
-  --c-data: #3F5F9E;      /* slate blue */
+  --c-agents: #C9472B;    /* sunrise */
+  --c-rag: #2450D3;       /* water */
+  --c-eval: #A8690A;      /* sand */
+  --c-cv: #1B7F68;        /* palm */
+  --c-data: #8B3F92;      /* bougainvillea */
 
   --node-fill: #FFFFFF;
-  --me: #16181D;
-  --me-ink: #F7F6F2;
+  --me: #101C44;
+  --me-ink: #FFFFFF;
 
+  --sky: linear-gradient(#CFE4FF 0%, #E3EBFF 34%, #FBEDF0 62%, #FFE0D0 82%);
   --grad: linear-gradient(var(--accent), var(--accent));
-  --glass: rgba(255, 255, 255, .78);
-  --glass-line: rgba(22, 24, 29, .08);
-  --glow: rgba(15, 118, 110, .08);
-  --shadow: 0 1px 2px rgba(22, 24, 29, .04), 0 10px 30px -18px rgba(22, 24, 29, .18);
+  --glass: rgba(255, 255, 255, .8);
+  --glass-line: rgba(16, 28, 68, .08);
+  --glow: rgba(255, 122, 89, .12);
+  --shadow: 0 1px 2px rgba(16, 28, 68, .04), 0 18px 40px -24px rgba(16, 28, 68, .24);
   color-scheme: light;
 }
 
 :root[data-theme="dark"] {
-  --bg: #0F1012;          /* graphite */
-  --bg-2: #141518;
-  --surface: #18191D;
-  --ink: #ECEBE6;         /* warm white */
-  --ink-2: #C8C6BF;
-  --muted: #8E8C86;
-  --line: rgba(255, 255, 255, .07);
-  --line-2: rgba(255, 255, 255, .13);
+  --bg: #0D1533;          /* blue hour, not black */
+  --bg-2: #121C42;
+  --surface: #17224C;
+  --ink: #F0F3FF;
+  --ink-2: #CAD2EE;
+  --muted: #9BA7D0;
+  --line: rgba(190, 205, 255, .12);
+  --line-2: rgba(190, 205, 255, .22);
 
-  --accent: #5BC2B1;      /* teal, lifted for dark */
-  --accent-ink: #8AD8CB;
-  --accent-soft: rgba(91, 194, 177, .13);
-  --on-accent: #0F1012;
-  --live: #4ADE80;
-  --live-soft: rgba(74, 222, 128, .16);
+  --accent: #FFB68F;      /* lamplight */
+  --accent-ink: #FFD0B5;
+  --accent-soft: rgba(255, 182, 143, .15);
+  --on-accent: #1A1433;
+  --sun: #FFE9C9;
+  --live: #6FE0AE;
+  --live-soft: rgba(111, 224, 174, .16);
 
-  --c-agents: #E2916F;
-  --c-rag: #5BC2B1;
-  --c-eval: #E3B661;
-  --c-cv: #A3C47E;
-  --c-data: #93A9DA;
+  --c-agents: #FF9F86;
+  --c-rag: #93B4FF;
+  --c-eval: #FFD07A;
+  --c-cv: #7DDCBC;
+  --c-data: #DDA6EE;
 
-  --node-fill: #0F1012;
-  --me: #ECEBE6;
-  --me-ink: #0F1012;
+  --node-fill: #0D1533;
+  --me: #F0F3FF;
+  --me-ink: #0D1533;
 
+  --sky: linear-gradient(#0A1029 0%, #141E4C 40%, #2A3372 68%, #5C4B8A 84%);
   --grad: linear-gradient(var(--accent), var(--accent));
-  --glass: rgba(24, 25, 29, .72);
-  --glass-line: rgba(255, 255, 255, .08);
-  --glow: rgba(91, 194, 177, .10);
-  --shadow: 0 1px 0 rgba(255, 255, 255, .03) inset, 0 18px 40px -28px rgba(0, 0, 0, .7);
+  --glass: rgba(23, 34, 76, .78);
+  --glass-line: rgba(190, 205, 255, .14);
+  --glow: rgba(255, 182, 143, .10);
+  --shadow: 0 1px 0 rgba(255, 255, 255, .04) inset, 0 22px 44px -28px rgba(3, 6, 20, .8);
   color-scheme: dark;
 }
 
 ::selection { background: var(--accent); color: var(--on-accent); }
-
-/* background: a single faint teal haze instead of multicolour blobs */
-.aurora i { opacity: 0 !important; }
-.aurora i:nth-child(1) { background: radial-gradient(circle, var(--accent), transparent 68%); opacity: .07 !important; top: -38vmax; left: 10vmax; }
-:root[data-theme="dark"] .aurora i:nth-child(1) { opacity: .09 !important; }
-:root[data-theme="dark"] .hero::before { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transparent 1px); }
 
 /* headline: solid ink, not a fade */
 .hero h1 { background: none; color: var(--ink); -webkit-text-fill-color: currentColor; }
@@ -114,13 +111,6 @@
 /* misc accents */
 .progress { background: var(--accent); }
 .timeline::before { background: var(--line); }
-.contact, :root[data-theme="dark"] .contact { background: #111214; }
-.contact .mono { color: #8AD8CB; }
-.contact .email { border-bottom-color: #5BC2B1; }
-.contact .email:hover { color: #8AD8CB; }
-.contact .btn.primary { background: #5BC2B1; color: #0F1012; }
-.contact .btn.primary:hover { background: #8AD8CB; color: #0F1012; }
-.contact::before { background-image: radial-gradient(rgba(255, 255, 255, .06) 1px, transparent 1px); }
 .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .status { background: var(--surface); }
 

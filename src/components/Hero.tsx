@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { glance, profile } from '../data/content';
 import { mailto, prefersReducedMotion, printCV, jump } from '../lib/ui';
-import { EmbeddingField } from './EmbeddingField';
+import { HeroScenery, PlaceSwitch } from './Scenery';
 import { Download, GitHub, LinkedIn, Mail } from './Icons';
 import { WorkGraph } from './WorkGraph';
 import { AskConsole } from './AskConsole';
@@ -58,9 +58,9 @@ export function Hero() {
     return () => window.removeEventListener('portfolio:ask', onAsk);
   }, []);
   return (
-    <>
+    <div className="horizon">
+      <HeroScenery />
       <header className="hero" id="top">
-        <EmbeddingField />
         <div className="wrap">
           <div className="hero-copy">
             <div className="status rise" style={rise(0)}>
@@ -131,6 +131,7 @@ export function Hero() {
           ))}
         </div>
       </div>
-    </>
+      <PlaceSwitch />
+    </div>
   );
 }

@@ -1,5 +1,5 @@
 /* =====================================================================
-   Showcase layer: embedding field, kinetic headline, manifesto,
+   Showcase layer: kinetic headline, manifesto,
    and architecture diagrams. Uses palette.css tokens.
    ===================================================================== */
 
@@ -7,9 +7,6 @@
 
 /* ---------- hero ---------- */
 .hero{isolation:isolate}
-.embed-field{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;
-  -webkit-mask-image:radial-gradient(ellipse 75% 85% at 68% 48%,#000 35%,transparent 80%);mask-image:radial-gradient(ellipse 75% 85% at 68% 48%,#000 35%,transparent 80%)}
-@media (max-width:760px){.embed-field{opacity:.55;-webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 70%,#000 30%,transparent 80%);mask-image:radial-gradient(ellipse 90% 60% at 50% 70%,#000 30%,transparent 80%)}}
 .hero .wrap{position:relative;z-index:1}
 .hero h1{font-size:clamp(58px,8.2vw,116px);letter-spacing:-.045em}
 
@@ -109,7 +106,7 @@ main > section#fit{border-top:0;padding-top:0;scroll-margin-top:100px}
   html main > section{padding:7pt 0 0!important}
   html .card .top{display:none}
   html .card p,html .item p,html .about .text p,html .skill li,html .timeline .body > ul:not(.stack){font-size:9pt;line-height:1.32}
-  .embed-field,.lede-kinetic,.manifesto,.diagram{display:none!important}
+  .lede-kinetic,.manifesto,.diagram{display:none!important}
   .lede-static{position:static!important;width:auto;height:auto;clip:auto;white-space:normal;overflow:visible}
 }
 

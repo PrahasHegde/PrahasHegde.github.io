@@ -5,10 +5,6 @@
 @media screen{
 /* hero: soft light behind the glass window, and the facts row fits on a laptop screen */
 .hero{padding:30px 0 30px}
-.hero::after{content:"";position:absolute;inset:0 0 0 38%;z-index:-2;pointer-events:none;-webkit-mask-image:linear-gradient(transparent,#000 24%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 24%,#000 70%,transparent);background:
-  radial-gradient(38% 42% at 34% 30%,color-mix(in srgb,var(--c-data) 24%,transparent),transparent 70%),
-  radial-gradient(40% 44% at 78% 26%,color-mix(in srgb,var(--c-agents) 20%,transparent),transparent 70%),
-  radial-gradient(46% 44% at 62% 74%,color-mix(in srgb,var(--c-rag) 26%,transparent),transparent 70%)}
 .hero .lede-kinetic .lk-rot > span{transform:translateY(12px);transition:opacity .18s ease-in,transform .18s ease-in}
 .hero .lede-kinetic .lk-rot > span.on{transform:none;transition:opacity .45s ease-out .2s,transform .45s cubic-bezier(.2,.8,.2,1) .2s}
 .hero .lede-kinetic .lk-rot > span.out{transform:translateY(-10px)}
@@ -23,8 +19,8 @@
 
 /* rhythm: calm tinted bands instead of a hairline between every section */
 main > section + section{border-top:0}
-#experience,#skills{background:var(--bg-2);--muted:#5B6070}
-:root[data-theme="dark"] :is(#experience,#skills){--muted:#9D9B94}
+#experience,#skills{background:var(--bg-2);--muted:#505B80}
+:root[data-theme="dark"] :is(#experience,#skills){--muted:#A5B0D8}
 #about{overflow-x:clip}
 #fit{padding-top:0}
 .sec-head h2{font-size:clamp(36px,4.6vw,62px);line-height:1;letter-spacing:-.036em}
@@ -58,10 +54,6 @@ main > section + section{border-top:0}
   radial-gradient(30% 60% at 60% 90%,color-mix(in srgb,var(--c-eval) 18%,transparent),transparent 72%)}
 .manifesto .wrap{position:relative}
 
-/* contact: the same light, at night */
-.contact::after{content:"";position:absolute;inset:0;pointer-events:none;background:
-  radial-gradient(40% 60% at 92% 12%,rgba(91,194,177,.22),transparent 70%),
-  radial-gradient(36% 50% at 8% 100%,rgba(226,145,111,.14),transparent 70%)}
 .contact .wrap{z-index:1}
 }
 @media screen and (min-width:961px){
@@ -71,7 +63,6 @@ main > section + section{border-top:0}
   .win-body .graph-note{flex:none}
   .hero h1{font-size:clamp(58px,min(8.4vw,15.5svh),124px)}
 }
-@media screen and (max-width:960px){.hero::after{display:none}}
 @media screen and (max-width:860px){.timeline .current .body{margin-top:8px;padding:22px 20px}}
 @media screen and (max-width:640px){
   .skill{padding:22px 18px}
@@ -83,7 +74,7 @@ main > section + section{border-top:0}
 @media screen{
 /* demos: the window glows in the colour of the app inside it */
 .stage-wrap{position:relative}
-.stage-wrap::before{content:"";position:absolute;inset:-6% -3% -9%;border-radius:80px;filter:blur(56px);pointer-events:none;opacity:.5;transition:background-color .6s;background-color:color-mix(in srgb,var(--dot) 55%,transparent);background-image:radial-gradient(50% 60% at 92% 8%,color-mix(in srgb,var(--c-rag) 70%,transparent),transparent),radial-gradient(46% 60% at 6% 96%,color-mix(in srgb,var(--c-eval) 60%,transparent),transparent)}
+.stage-wrap::before{content:"";position:absolute;inset:-6% -3% -9%;border-radius:80px;filter:blur(56px);pointer-events:none;opacity:.5;transition:background-color .6s;background-color:color-mix(in srgb,var(--dot) 55%,transparent);background-image:radial-gradient(50% 60% at 92% 8%,color-mix(in srgb,var(--c-rag) 70%,transparent),transparent),radial-gradient(46% 60% at 6% 96%,color-mix(in srgb,#FF7A59 55%,transparent),transparent)}
 :root[data-theme="dark"] .stage-wrap::before{opacity:.36}
 .stage{position:relative;border-color:color-mix(in srgb,var(--ink) 10%,transparent);box-shadow:0 60px 110px -60px rgba(10,20,20,.55)}
 .stage-screen img{animation:shot-in .6s cubic-bezier(.2,.8,.2,1)}
@@ -107,17 +98,17 @@ main > section + section{border-top:0}
 }
 
 /* the headline result gets a stage of its own */
-.card.flag{border:0;box-shadow:0 50px 90px -60px rgba(6,50,46,.7)}
+.card.flag{border:0;box-shadow:0 50px 90px -60px rgba(20,35,100,.7)}
 .card.flag .card-body{border:1px solid var(--line);border-right:0;border-radius:22px 0 0 22px}
-.card.flag .compare{border:0;color:#E9F6F3;background:radial-gradient(80% 120% at 100% 0%,#17877B,transparent 70%),radial-gradient(60% 90% at 0% 100%,#5A4316,transparent 70%),#08332F}
+.card.flag .compare{border:0;color:#EEF2FF;background:radial-gradient(80% 120% at 100% 0%,#3E63E6,transparent 70%),radial-gradient(70% 90% at 0% 100%,#A34B5C,transparent 72%),#17235A}
 .card.flag .compare h4{color:#fff;font-size:18px}
-.card.flag .compare .note,.card.flag .bar-row .lbl{color:#B5D3CD}
+.card.flag .compare .note,.card.flag .bar-row .lbl{color:#C9D4FA}
 .card.flag .bar-row .lbl{font-size:16px;margin-bottom:10px}
-.card.flag .bar-row .lbl b{font-size:clamp(40px,4.6vw,66px);line-height:.9;letter-spacing:-.05em;color:#B5D3CD}
+.card.flag .bar-row .lbl b{font-size:clamp(40px,4.6vw,66px);line-height:.9;letter-spacing:-.05em;color:#C9D4FA}
 .card.flag .bar-row:last-child .lbl b{color:#fff}
 .card.flag .bar{background:rgba(255,255,255,.13)}
-.card.flag .bar i{background:#D9A441}
-.card.flag .bar.good i{background:#6FE3CF}
+.card.flag .bar i{background:#FF9A7A}
+.card.flag .bar.good i{background:#A9E4FF}
 
 /* hiring panel takes the colour of the chosen role */
 .fit{box-shadow:0 50px 90px -70px color-mix(in srgb,var(--dot) 80%,#000)}
@@ -145,7 +136,7 @@ main > section + section{border-top:0}
 [data-vt="filter"]::view-transition-old(root),[data-vt="filter"]::view-transition-new(root){animation-duration:.25s}
 [data-vt="theme"]::view-transition-old(root),[data-vt="theme"]::view-transition-new(root){animation:none;mix-blend-mode:normal}
 [data-vt="theme"]::view-transition-new(root){animation:spread .7s cubic-bezier(.5,0,.2,1)}
-@keyframes spread{from{clip-path:circle(0 at calc(100% - 170px) 32px)}to{clip-path:circle(150% at calc(100% - 170px) 32px)}}
+@keyframes spread{from{clip-path:circle(0 at var(--fx,90%) var(--fy,40px))}to{clip-path:circle(150% at var(--fx,90%) var(--fy,40px))}}
 @media screen and (min-width:761px){
   .stage-go{inset:auto 0 0;padding:0 0 34px;background:none}
 }
