@@ -11,7 +11,7 @@ export function Experience() {
   return (
     <section id="experience">
       <div className="wrap">
-        <SectionHead n="01" kicker="Experience" title="Where I’ve worked">
+        <SectionHead n="02" kicker="Experience" title="Where I’ve worked">
           Hands-on in industry since 2023: LLM systems in BMW plants, real-time ML pipelines, lane detection and customer-support AI.
         </SectionHead>
         <ol className="timeline">
@@ -36,8 +36,8 @@ export function Skills() {
   return (
     <section id="skills">
       <div className="wrap">
-        <SectionHead n="03" kicker="Skills" title="What I work with">
-          Grouped by what they're for. Each one shows up in the work above.
+        <SectionHead n="04" kicker="Skills" title="What I work with">
+          The tools I work with, grouped by what they’re for.
         </SectionHead>
         <div className="skills">
           {skills.map((s, i) => (
@@ -92,7 +92,7 @@ export function About() {
   return (
     <section id="about">
       <div className="wrap">
-        <SectionHead n="04" kicker="About" print="Education and languages" title="Human, in the loop" />
+        <SectionHead n="05" kicker="About" print="Education and languages" title="Human, in the loop" />
         <div className="about">
           <Reveal as="figure" className="portrait">
             <div className="shot">
@@ -163,7 +163,7 @@ export function Interests() {
   return (
     <section id="interests">
       <div className="wrap">
-        <SectionHead n="05" kicker="Beyond work" title="Off the clock">
+        <SectionHead n="06" kicker="Beyond work" title="Off the clock">
           The things that keep me curious, patient and moving, on and off the trail.
         </SectionHead>
         <div className="interests">
@@ -196,11 +196,11 @@ export function Contact() {
       <div className="wrap">
         <div className="contact-grid">
         <div>
-        <span className="mono"><span className="slash">//</span> 06 · Contact</span>
+        <span className="mono"><span className="slash">//</span> 07 · Contact</span>
         <Reveal>
           <h2>Let’s build something you can trust.</h2>
         </Reveal>
-        <p>I'm looking for a full-time role in AI and ML, especially LLM systems, agents, evals and graph ML. Email is the fastest way to reach me.</p>
+        <p>I'm looking for a full-time role in AI and ML, especially LLM systems, agents, evals and knowledge graphs. Email is the fastest way to reach me.</p>
         <div className="row">
           <a className="email" href={mailto}>{profile.email}</a>
           <button className="copy" type="button" onClick={async () => { if (await copyEmail()) { setCopied(true); setTimeout(() => setCopied(false), 2000); } }}>
@@ -216,7 +216,7 @@ export function Contact() {
         <dl className="brief">
           {glance.map((g) => <div key={g.k}><dt>{g.k}</dt><dd>{g.v}</dd></div>)}
           <div><dt>Languages</dt><dd>{languagesText}</dd></div>
-          <div><dt>See it working</dt><dd><a href="#work" onClick={(e) => { e.preventDefault(); showWork('live'); }}>{demos.length} live demos</a></dd></div>
+          <div><dt>See it working</dt><dd><a href="#demos">{demos.length} live demos</a></dd></div>
         </dl>
         </div>
         <div className="foot">

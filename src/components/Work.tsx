@@ -7,7 +7,7 @@ import { SectionHead } from './SectionHead';
 
 const all = [...featured, ...more];
 const demoOf = (p: Project) => demos.find((d) => d.id === p.id);
-const matches = (p: Project, f: Filter) => f === 'all' || (f === 'live' ? !!demoOf(p) : p.tags.includes(f));
+const matches = (p: Project, f: Filter) => f === 'all' || p.tags.includes(f);
 const ext = { target: '_blank', rel: 'noopener' } as const;
 
 function Links({ p }: { p: Project }) {
@@ -54,10 +54,11 @@ function Compare() {
 function Card({ p, flag }: { p: Project; flag?: boolean }) {
   const [open, setOpen] = useState(false);
   const demo = demoOf(p);
+  const url = demo?.href ?? p.links?.[0]?.href; // printed next to the title in the PDF CV
   const main = (
     <div className="card-body">
       <span className="kick mono">{p.kicker}</span>
-      <h3>{p.title}</h3>
+      <h3>{p.title}{url && <a className="print-url" href={url}>{url.replace('https://', '')}</a>}</h3>
       {p.what && <p className="what">{p.what}</p>}
       <div className={`detail${open ? ' open' : ''}`} id={`${p.id}-detail`}>
         {p.body.map((b, i) => <p key={i}>{b}</p>)}
@@ -141,8 +142,8 @@ export function Work() {
   return (
     <section id="work">
       <div className="wrap">
-        <SectionHead n="02" kicker="Selected work" print="Projects" title="Things I’ve built">
-          {featured.length} projects I’d show you first. {demos.length} of my apps are live, so you can check for yourself.
+        <SectionHead n="03" kicker="Selected work" print="Projects" title="Things I’ve built">
+          The {featured.length} projects I’d show you first, then everything else in one line each.
         </SectionHead>
 
         <div className="filters" role="group" aria-label="Filter projects">

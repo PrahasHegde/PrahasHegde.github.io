@@ -248,18 +248,20 @@ export const more: Project[] = [
 
 // Deployed apps. `id` is the project entry each one belongs to; it gets a Live badge, a screenshot and a tip.
 export type Demo = { id: string; title: string; href: string; shot: string; tryThis: string;
+  /** The app allows other sites to frame it, so it can run inside the page. */
+  embed?: boolean;
   /** Set when visitors can't get in on their own. */
   signIn?: boolean };
 export const demos: Demo[] = [
+  { id: 'p-footballkg', title: 'Football Graph', href: live('footballkg'), shot: '/demos/footballkg.webp', tryThis: 'ask how Pelé and Messi are connected', embed: true },
   { id: 'p-permrag', title: 'Permission RAG', href: live('permission-rag'), shot: '/demos/permrag.webp', tryThis: 'ask about salary bands as Alice from HR, then as Dave the intern' },
-  { id: 'p-footballkg', title: 'Football Knowledge Graph', href: live('footballkg'), shot: '/demos/footballkg.webp', tryThis: 'ask how Pelé and Messi are connected' },
   { id: 'p-pushback', title: 'Pushback', href: live('pushback-junction-2026'), shot: '/demos/pushback.webp', tryThis: 'load one of the six sample letters' },
+  { id: 'p-airtouchpad', title: 'AirTouchpad', href: live('airtouchpad'), shot: '/demos/airtouchpad.webp', tryThis: 'write a sum by hand, or with the mouse if you have no camera', embed: true },
   { id: 'p-patchpilot', title: 'PatchPilot', href: live('patchpilot-mu'), shot: '/demos/patchpilot.webp', tryThis: 'the LRU cache quick start' },
-  { id: 'p-moneywise', title: 'MoneyWise', href: live('money-wise-junction-2026'), shot: '/demos/moneywise.webp', tryThis: 'switch customers, then ask the coach' },
-  { id: 'p-airtouchpad', title: 'AirTouchpad', href: live('airtouchpad'), shot: '/demos/airtouchpad.webp', tryThis: 'write a sum by hand, or with the mouse if you have no camera' },
-  { id: 'p-vidsum', title: 'VidSum', href: live('ai-video-summarizer-nu'), shot: '/demos/vidsum.webp', tryThis: 'paste a talk you never finished' },
+  { id: 'p-moneywise', title: 'MoneyWise', href: live('money-wise-junction-2026'), shot: '/demos/moneywise.webp', tryThis: 'switch customers, then ask the coach', embed: true },
+  { id: 'p-vidsum', title: 'VidSum', href: live('ai-video-summarizer-nu'), shot: '/demos/vidsum.webp', tryThis: 'paste a talk you never finished', embed: true },
   { id: 'p-drowsy', title: 'DrowsyGuard', href: live('driver-drowsiness-detection-system-red'), shot: '/demos/drowsyguard.webp', tryThis: 'start a drive and fake a yawn' },
-  { id: 'p-f1', title: 'APEX: F1 analytics', href: live('f1-analytics-indol'), shot: '/demos/f1.webp', tryThis: 'compare two laps' },
+  { id: 'p-f1', title: 'APEX F1', href: live('f1-analytics-indol'), shot: '/demos/f1.webp', tryThis: 'compare two laps', embed: true },
   { id: 'p-quillo', title: 'Quillo', href: live('quillo-rho'), shot: '/demos/quillo.webp', tryThis: 'upload a spreadsheet and open Analytics', signIn: true },
 ];
 
@@ -304,10 +306,9 @@ export const fits: Fit[] = [
     stack: ['Python, SQL', 'Palantir Foundry', 'DuckDB', 'NetworkX', 'FastAPI', 'React and TypeScript'] },
 ];
 
-export type Filter = 'all' | 'live' | Tag;
+export type Filter = 'all' | Tag;
 export const filters: { id: Filter; label: string }[] = [
   { id: 'all', label: 'All' },
-  { id: 'live', label: 'Live demos' },
   { id: 'agents', label: 'Agents' },
   { id: 'rag', label: 'RAG & retrieval' },
   { id: 'eval', label: 'Evals & post-training' },

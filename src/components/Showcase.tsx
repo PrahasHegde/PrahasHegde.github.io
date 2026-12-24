@@ -5,8 +5,7 @@ import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion
 
 // `accentFrom`: index of the first word shown in the accent colour.
 const QUOTES = [
-  { kicker: 'in AI', text: 'Models learn what’s likely. I engineer for what’s true.', accentFrom: 4 },
-  { kicker: 'in life', text: 'Never give up.', accentFrom: Infinity },
+  { kicker: 'What I believe', text: 'Models learn what’s likely. I engineer for what’s true.', accentFrom: 4 },
 ];
 
 function Word({ w, i, n, p, em }: { w: string; i: number; n: number; p: MotionValue<number>; em: boolean }) {

@@ -28,14 +28,14 @@
 
 /* ---------- manifesto ---------- */
 .manifesto{padding:120px 0}
-.manifesto .wrap{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}
+.manifesto .wrap{display:block}
 .m-quote + .m-quote{padding-left:clamp(28px,4vw,72px);border-left:1px solid var(--line-2)}
 @media (min-width:861px){.m-quote + .m-quote .m-text{max-width:3.8em}} /* two lines, like the first quote */
 @media (max-width:860px){.manifesto{padding:72px 0}.manifesto .wrap{grid-template-columns:1fr;gap:44px}.m-quote + .m-quote{padding:44px 0 0;border-left:0;border-top:1px solid var(--line-2)}}
 main > section.manifesto{border-top:0}
 .m-kicker{color:var(--accent);margin:0 0 22px}
 .m-kicker .slash{opacity:.55}
-.m-text{font-family:var(--display);font-weight:700;font-size:clamp(36px,4.3vw,68px);line-height:1.06;letter-spacing:-.035em;color:var(--ink);text-wrap:balance}
+.m-text{font-family:var(--display);font-weight:700;font-size:clamp(36px,5.6vw,84px);line-height:1.06;letter-spacing:-.035em;color:var(--ink);text-wrap:balance}
 .m-text .em{color:var(--accent)}
 
 /* ---------- architecture diagrams ---------- */

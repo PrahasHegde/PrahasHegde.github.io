@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { glance, profile } from '../data/content';
-import { mailto, prefersReducedMotion, printCV, showWork } from '../lib/ui';
+import { mailto, prefersReducedMotion, printCV, jump } from '../lib/ui';
 import { EmbeddingField } from './EmbeddingField';
 import { Download, GitHub, LinkedIn, Mail } from './Icons';
 import { WorkGraph } from './WorkGraph';
@@ -84,7 +84,7 @@ export function Hero() {
             </p>
             <div className="actions rise" style={rise(5)}>
               <a className="btn primary" href={mailto}><Mail />Email me</a>
-              <button className="btn" type="button" onClick={() => showWork('live')}>Try the demos</button>
+              <button className="btn" type="button" onClick={() => jump('demos')}>Try the demos</button>
               <button className="btn" type="button" onClick={printCV}><Download />Save CV</button>
               <a className="btn sq" href={profile.github} aria-label="GitHub"><GitHub /></a>
               <a className="btn sq" href={profile.linkedin} aria-label="LinkedIn"><LinkedIn /></a>

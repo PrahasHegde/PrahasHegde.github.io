@@ -58,7 +58,7 @@ type Intent = { name: string; keys: string[]; text: string; sources: Source[] };
 const S = (id: string, label: string): Source => ({ id, label });
 const intents: Intent[] = [
   { name: 'availability', keys: ['available', 'availability', 'hire', 'hiring', 'open to', 'full-time', 'full time', 'permanent', 'internship', 'working student', 'job', 'start', 'looking for', 'when'],
-    text: `Prahas is open to full-time roles in AI and ML, especially LLM systems, agents, evals and graph ML. He's no longer looking for internships or working student positions. He's based in Munich and is currently an AI Intern at BMW Group. For his start date, or anything else, email is fastest: ${profile.email}.`,
+    text: `Prahas is open to full-time roles in AI and ML, especially LLM systems, agents, evals and knowledge graphs. He's no longer looking for internships or working student positions. He's based in Munich and is currently an AI Intern at BMW Group. For his start date, or anything else, email is fastest: ${profile.email}.`,
     sources: [S('contact', 'Contact'), S('x-bmw', 'BMW Group')] },
   { name: 'agents', keys: ['agent', 'agentic', 'tool calling', 'tool use', 'autonomous', 'coding agent'],
     text: 'Five agent systems, four of them live. PatchPilot plans a coding task, lets an agent write and test the code, then re-runs pytest itself before it claims success. Pushback checks unfair letters claim by claim against current law, with a citation on every verdict. MoneyWise is a tool-calling finance coach whose numbers always come from deterministic pandas tools, never the model. The Football Knowledge Graph has an agent that searches the graph and writes SQL. RivalSense does cited market research.',
@@ -91,8 +91,8 @@ const intents: Intent[] = [
     text: 'Off the clock he hikes in the Alps, runs, plays and watches football, travels, and writes about his trips on his travel blog.',
     sources: [S('interests', 'Off the clock')] },
   { name: 'live demos', keys: ['demo', 'live', 'try', 'deployed', 'see it working'],
-    text: `${demos.length} apps are live and need no install: ${demos.map((d) => d.title).join(', ')}. ${demos.filter((d) => d.signIn).map((d) => d.title).join(' and ')} is behind a sign-in, so email him for access; the rest are open. Use the Live demos filter in the projects section.`,
-    sources: [S('work', 'Selected work')] },
+    text: `${demos.length} apps are live and need no install: ${demos.map((d) => d.title).join(', ')}. ${demos.filter((d) => d.signIn).map((d) => d.title).join(' and ')} is behind a sign-in, so email him for access; the rest are open. You can run some of them right on this page, in the live demos section.`,
+    sources: [S('demos', 'Live demos')] },
   { name: 'knowledge graphs', keys: ['knowledge graph', 'graph', 'neo4j', 'network'],
     text: "At BMW he builds knowledge graphs that connect multi-source automotive data. In public, his Football Knowledge Graph covers every men's international since 1872 in 120,496 nodes and 421,592 edges, with a tool-calling agent on top. It is live.",
     sources: [S('x-bmw', 'BMW Group'), S('p-footballkg', 'Football Knowledge Graph')] },

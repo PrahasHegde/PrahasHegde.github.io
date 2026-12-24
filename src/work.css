@@ -9,6 +9,7 @@
 .try a{color:var(--ink);text-underline-offset:3px}
 
 @media screen{
+  .print-url{display:none}
   #work{overflow-x:clip}
   .cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start}
   .card,.card.flag{padding:0;overflow:hidden;box-shadow:none;border:1px solid var(--line);background:var(--surface);backdrop-filter:none;-webkit-backdrop-filter:none}
@@ -80,6 +81,7 @@
   .chip{flex:none}
 }
 @media print{
+  .print-url{float:right;height:8pt;font:400 8pt/1 var(--mono);letter-spacing:0;color:#1A36B0}
   @page{margin:11mm 13mm}
   html .card,html .card.flag{padding-bottom:4pt}
   html .stack{margin-bottom:0}

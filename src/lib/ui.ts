@@ -29,7 +29,7 @@ export function jump(id: string) {
   );
 }
 
-/** Scroll to the project list, filtered to one focus area or to live demos. */
+/** Scroll to the project list, filtered to one focus area. */
 export function showWork(tag: Filter) {
   window.dispatchEvent(new CustomEvent('portfolio:filter', { detail: tag }));
   jump('work');
