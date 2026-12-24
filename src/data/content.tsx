@@ -21,7 +21,7 @@ export const glance = [
   { k: 'Now', v: 'AI Intern, BMW Group', s: 'Knowledge graphs, LLM and RAG' },
   { k: 'Looking for', v: 'Full-time AI/ML roles', s: 'LLM systems, agents and evals' },
   { k: 'Studying', v: 'MSc Artificial Intelligence', s: 'THWS, since 2025' },
-  { k: 'Based in', v: 'Munich, Germany', s: 'English C1 · German A2–B1' },
+  { k: 'Based in', v: 'Munich, Germany', s: 'English C1 · German B1' },
 ];
 
 export type Link = { label: string; href: string };
@@ -400,7 +400,7 @@ export const about = {
   ],
   languages: [
     { name: 'English', level: 'C1' },
-    { name: 'German', level: 'A2–B1' },
+    { name: 'German', level: 'B1' },
     { name: 'Hindi' },
     { name: 'Marathi' },
     { name: 'Konkani' },

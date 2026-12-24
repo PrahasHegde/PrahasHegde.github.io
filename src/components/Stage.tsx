@@ -51,7 +51,7 @@ export function Stage() {
   return (
     <section id="demos">
       <div className="wrap">
-        <SectionHead n="01" kicker="Live demos" title="Don’t take my word for it">
+        <SectionHead kicker="Live demos" title="Don’t take my word for it">
           {demos.length} apps I built and deployed. Pick one and use it: the real thing, not a recording.
         </SectionHead>
         <Reveal className="stage">

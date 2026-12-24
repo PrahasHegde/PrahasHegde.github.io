@@ -14,15 +14,6 @@
   --shadow:0 1px 0 rgba(255,255,255,.04) inset,0 20px 50px -30px rgba(0,0,0,.8);
 }
 
-/* aurora background */
-.aurora{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.aurora i{position:absolute;width:62vmax;height:62vmax;border-radius:50%;opacity:.14;animation:drift 28s ease-in-out infinite alternate}
-.aurora i:nth-child(1){background:radial-gradient(circle,#6D4BE0,transparent 68%);top:-30vmax;left:-12vmax}
-.aurora i:nth-child(2){background:radial-gradient(circle,#2448E0,transparent 68%);top:-20vmax;right:-28vmax;animation-duration:34s}
-.aurora i:nth-child(3){background:radial-gradient(circle,#0E9F8A,transparent 68%);top:40vh;left:30vw;opacity:.07;animation-duration:40s}
-:root[data-theme="dark"] .aurora i{opacity:.22}
-:root[data-theme="dark"] .aurora i:nth-child(3){opacity:.10}
-@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.15)}}
 body{background:var(--bg)}
 .hero::before{opacity:.45}
 :root[data-theme="dark"] .hero::before{background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px)}
@@ -142,7 +133,7 @@ body{background:var(--bg)}
   html,body{background:#fff!important;color:#000!important}
   .card,.card.flag,.skill,.compare,.stack li{background:none!important;border:0!important;box-shadow:none!important}
   .card h3,.sec-head h2,.timeline h3,.item h4,.skill h3,.about .text p.big{color:#000!important}
-  .aurora,.panel-win{display:none!important}
+  .panel-win{display:none!important}
   .hero h1,.hero .lede em,.kicker,.sec-head .mono,.metrics b{background:none!important;color:#000!important;-webkit-text-fill-color:#000}
   .card,.skill{backdrop-filter:none;background:none}
   .card::after,.skill::after{display:none}

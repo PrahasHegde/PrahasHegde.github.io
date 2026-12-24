@@ -82,7 +82,7 @@ const intents: Intent[] = [
     text: 'He is doing an MSc in Artificial Intelligence at THWS (since 2025), after a BTech in Electronics and Computer Engineering from Goa College of Engineering (2024).',
     sources: [S('about', 'About')] },
   { name: 'location & languages', keys: ['german', 'speak', 'languages', 'english', 'location', 'based', 'where', 'live', 'munich', 'relocate', 'visa'],
-    text: `He is based in Munich, Germany. He speaks English (C1), German (A2–B1), Hindi, Marathi and Konkani. For anything about relocation or work authorisation, ask him directly at ${profile.email}.`,
+    text: `He is based in Munich, Germany. He speaks English (C1), German (B1), Hindi, Marathi and Konkani. For anything about relocation or work authorisation, ask him directly at ${profile.email}.`,
     sources: [S('about', 'About'), S('contact', 'Contact')] },
   { name: 'computer vision', keys: ['vision', 'computer vision', 'image', 'video', 'detection', 'tracking', 'opencv', 'camera'],
     text: 'Computer vision is his long-running second track: Edge Football Analytics turns match video into tactics on a 4 GB GPU, DrowsyGuard spots tired drivers in the browser, AirTouchpad reads handwriting drawn in the air, LaneVision finds lanes and warns of collisions, and a stereo-vision smart lock rejects photos and screens. He has also worked on explainable pneumonia detection, traffic sign recognition and generative models of faces. DrowsyGuard and AirTouchpad are live.',

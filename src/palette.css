@@ -1,88 +1,91 @@
 /* =====================================================================
-   Palette: "Ink & Teal"
-   Warm neutrals + one deep-teal accent. Loaded last; overrides earlier tokens.
+   Palette: "First light"
+   Cool alpine air, glacier teal and one warm alpenglow accent. Loaded last; overrides earlier tokens.
    To retune the whole site, change the tokens in this file.
    ===================================================================== */
 
 :root,
 :root[data-theme="light"] {
-  --bg: #F7F6F2;          /* warm paper */
-  --bg-2: #EFEDE7;
+  --bg: #F4F7F9;
+  --bg-2: #E9EFF3;
   --surface: #FFFFFF;
-  --ink: #16181D;
-  --ink-2: #3B404B;
-  --muted: #6B7080;
-  --line: #E4E1D9;
-  --line-2: #D2CEC4;
+  --ink: #0E1D29;
+  --ink-2: #33434F;
+  --muted: #5B6B78;
+  --line: #DCE4EA;
+  --line-2: #C0CDD7;
 
-  --accent: #0F766E;      /* deep teal */
-  --accent-ink: #0B5D57;
-  --accent-soft: #DCEFEB;
+  --accent: #0B6A78;
+  --accent-ink: #08525D;
+  --accent-soft: #D8ECEF;
   --on-accent: #FFFFFF;
   --live: #15803D;
   --live-soft: rgba(21, 128, 61, .14);
 
   /* category colours: muted, one family */
   --c-agents: #B4542D;    /* terracotta */
-  --c-rag: #0F766E;       /* teal */
+  --c-rag: #0B6A78;
   --c-eval: #B7791F;      /* ochre */
   --c-cv: #557A2E;        /* sage */
   --c-data: #3F5F9E;      /* slate blue */
 
   --node-fill: #FFFFFF;
-  --me: #16181D;
-  --me-ink: #F7F6F2;
+  --me: #0E1D29;
+  --me-ink: #F4F7F9;
 
   --grad: linear-gradient(var(--accent), var(--accent));
   --glass: rgba(255, 255, 255, .78);
   --glass-line: rgba(22, 24, 29, .08);
   --glow: rgba(15, 118, 110, .08);
   --shadow: 0 1px 2px rgba(22, 24, 29, .04), 0 10px 30px -18px rgba(22, 24, 29, .18);
+  --warm: #B23A08;        /* alpenglow: citations and small highlights */
+  --sky: linear-gradient(#F4F7F9, #D6E7F2 34%, #FBD9C1 58%, #F7B08C 72%);
+  --ridge-far: #A9C3D6; --ridge-near: #0B2A35; --ridge-snow: rgba(255, 255, 255, .85);
+  --deep: #0B2A35; --panel: #0B2A35; --on-deep: #EAF3F6; --on-deep-2: #A9C1CB;
+  --ball-1: #FFD166; --ball-2: #FF7A45; --ball-3: #63E6D8;
   color-scheme: light;
 }
 
 :root[data-theme="dark"] {
-  --bg: #0F1012;          /* graphite */
-  --bg-2: #141518;
-  --surface: #18191D;
-  --ink: #ECEBE6;         /* warm white */
-  --ink-2: #C8C6BF;
-  --muted: #8E8C86;
+  --bg: #0A131A;
+  --bg-2: #0F1B24;
+  --surface: #13212B;
+  --ink: #EAF1F5;
+  --ink-2: #C2D0D9;
+  --muted: #8FA1AE;
   --line: rgba(255, 255, 255, .07);
   --line-2: rgba(255, 255, 255, .13);
 
-  --accent: #5BC2B1;      /* teal, lifted for dark */
-  --accent-ink: #8AD8CB;
-  --accent-soft: rgba(91, 194, 177, .13);
-  --on-accent: #0F1012;
+  --accent: #6CC7D4;
+  --accent-ink: #9ADDE6;
+  --accent-soft: rgba(108, 199, 212, .13);
+  --on-accent: #0A131A;
   --live: #4ADE80;
   --live-soft: rgba(74, 222, 128, .16);
 
   --c-agents: #E2916F;
-  --c-rag: #5BC2B1;
+  --c-rag: #6CC7D4;
   --c-eval: #E3B661;
   --c-cv: #A3C47E;
   --c-data: #93A9DA;
 
-  --node-fill: #0F1012;
-  --me: #ECEBE6;
-  --me-ink: #0F1012;
+  --node-fill: #13212B;
+  --me: #EAF1F5;
+  --me-ink: #0A131A;
 
   --grad: linear-gradient(var(--accent), var(--accent));
   --glass: rgba(24, 25, 29, .72);
   --glass-line: rgba(255, 255, 255, .08);
   --glow: rgba(91, 194, 177, .10);
   --shadow: 0 1px 0 rgba(255, 255, 255, .03) inset, 0 18px 40px -28px rgba(0, 0, 0, .7);
+  --warm: #FF9E73;
+  --sky: linear-gradient(#0A131A, #10293A 34%, #4B3B50 58%, #A8574A 74%);
+  --ridge-far: #3E5A70; --ridge-near: #06141B; --ridge-snow: rgba(214, 232, 243, .6);
+  --deep: #06141B; --panel: #113240; --on-deep: #EAF3F6; --on-deep-2: #A9C1CB;
   color-scheme: dark;
 }
 
 ::selection { background: var(--accent); color: var(--on-accent); }
-
-/* background: a single faint teal haze instead of multicolour blobs */
-.aurora i { opacity: 0 !important; }
-.aurora i:nth-child(1) { background: radial-gradient(circle, var(--accent), transparent 68%); opacity: .07 !important; top: -38vmax; left: 10vmax; }
-:root[data-theme="dark"] .aurora i:nth-child(1) { opacity: .09 !important; }
-:root[data-theme="dark"] .hero::before { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transparent 1px); }
 
 /* headline: solid ink, not a fade */
 .hero h1 { background: none; color: var(--ink); -webkit-text-fill-color: currentColor; }
@@ -115,11 +118,11 @@
 .progress { background: var(--accent); }
 .timeline::before { background: var(--line); }
 .contact, :root[data-theme="dark"] .contact { background: #111214; }
-.contact .mono { color: #8AD8CB; }
-.contact .email { border-bottom-color: #5BC2B1; }
-.contact .email:hover { color: #8AD8CB; }
-.contact .btn.primary { background: #5BC2B1; color: #0F1012; }
-.contact .btn.primary:hover { background: #8AD8CB; color: #0F1012; }
+.contact .mono { color: #9ADDE6; }
+.contact .email { border-bottom-color: #6CC7D4; }
+.contact .email:hover { color: #9ADDE6; }
+.contact .btn.primary { background: #6CC7D4; color: #0A131A; }
+.contact .btn.primary:hover { background: #9ADDE6; color: #0A131A; }
 .contact::before { background-image: radial-gradient(rgba(255, 255, 255, .06) 1px, transparent 1px); }
 .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .status { background: var(--surface); }

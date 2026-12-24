@@ -1,30 +1,21 @@
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { glance, profile } from '../data/content';
 import { mailto, prefersReducedMotion, printCV, jump } from '../lib/ui';
-import { EmbeddingField } from './EmbeddingField';
 import { Download, GitHub, LinkedIn, Mail } from './Icons';
+import { Landscape } from './Landscape';
+import { SectionHead } from './SectionHead';
 import { WorkGraph } from './WorkGraph';
 import { AskConsole } from './AskConsole';
 
 /** Staggered entrance (CSS, large screens only, so phones paint straight away). */
 const rise = (i: number) => ({ ['--i' as string]: i });
 
-const PHRASES = ['agents that cite their sources.', 'RAG that respects permissions.', 'evals that catch what models get wrong.', 'knowledge graphs for real factories.', 'vision models that run in your browser.'];
-
-/** Its own component, so each change re-renders this line and not the map or the chat. */
-function Rotator() {
-  const [phrase, setPhrase] = useState(0);
-  useEffect(() => {
-    if (prefersReducedMotion()) return;
-    const t = setInterval(() => { if (!document.hidden && window.scrollY < window.innerHeight) setPhrase((p) => (p + 1) % PHRASES.length); }, 2800);
-    return () => clearInterval(t);
-  }, []);
+/** A claim in the headline that links to its evidence on this page. */
+function Claim({ n, id, source, children }: { n: number; id: string; source: string; children: ReactNode }) {
   return (
-    <span className="lk-rot">
-      {PHRASES.map((p, i) => (
-        <span key={p} className={i === phrase ? 'on' : i === (phrase - 1 + PHRASES.length) % PHRASES.length ? 'out' : ''}>{p}</span>
-      ))}
-    </span>
+    <a className="claim" href={`#${id}`} onClick={(e) => { e.preventDefault(); jump(id); }}>
+      {children}<sup>{n}</sup><span className="src">{source}</span>
+    </a>
   );
 }
 
@@ -60,22 +51,20 @@ export function Hero() {
   return (
     <>
       <header className="hero" id="top">
-        <EmbeddingField />
+        <Landscape play />
         <div className="wrap">
           <div className="hero-copy">
             <div className="status rise" style={rise(0)}>
               <span className="av"><img src="/assets/avatar.webp" alt="" width={30} height={30} /><i aria-hidden="true" /></span>
               {profile.status}
             </div>
-            <p className="kicker mono rise" style={rise(1)}>{profile.role} · {profile.city}</p>
             <h1 className="rise" style={rise(2)}>{profile.name}</h1>
-            <p className="lede rise lede-static" style={rise(3)}>
-              I build AI systems <em>you can check</em>: agents that cite their sources, RAG that respects permissions, and evals that catch what models get wrong.
+            <p className="lede rise" style={rise(3)}>
+              I build AI systems you can check:{' '}
+              <Claim n={1} id="p-pushback" source="Pushback cites a source for every claim and strips invented ones">agents that cite their sources</Claim>,{' '}
+              <Claim n={2} id="p-permrag" source="Permission-aware RAG, guarded by 193 test cases">RAG that respects permissions</Claim> and{' '}
+              <Claim n={3} id="p-tiebreak" source="Tiebreak: 684 graded answers, no AI judge">evals that catch what models get wrong</Claim>.
             </p>
-            <div className="lede-kinetic rise" style={rise(3)} aria-hidden="true">
-              <span className="lk-lead">I build AI systems you can check:</span>
-              <Rotator />
-            </div>
             <p className="sub rise" style={rise(4)}>
               AI Intern at BMW Group, building knowledge graphs and LLM systems for production plants. MSc Artificial Intelligence student at THWS.
             </p>
@@ -90,8 +79,26 @@ export function Hero() {
               <a className="btn sq" href={profile.linkedin} aria-label="LinkedIn"><LinkedIn /></a>
             </div>
           </div>
+        </div>
+      </header>
 
-          <div className="panel-win rise" style={rise(3)}>
+      <div className="glance" aria-label="At a glance">
+        <div className="wrap">
+          {glance.map((g) => (
+            <div className="cell" key={g.k}>
+              <div className="k mono">{g.k}</div>
+              <div className="v">{g.v}<small>{g.s}</small></div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <section id="explore">
+        <div className="wrap">
+          <SectionHead kicker="Find your way" title="Explore my work, or just ask">
+            Every dot opens a project or role. The chat answers from this page, right in your browser.
+          </SectionHead>
+          <div className="panel-win">
             <div className="win-bar">
               <span className="dots" aria-hidden="true"><i /><i /><i /></span>
               <div className="tabs" role="tablist" aria-label="Hero panel">
@@ -119,18 +126,7 @@ export function Hero() {
             <div className="win-body" role="tabpanel" id="panel-ask" aria-labelledby="tab-ask" hidden={tab !== 'ask'}><AskConsole /></div>
           </div>
         </div>
-      </header>
-
-      <div className="glance" aria-label="At a glance">
-        <div className="wrap">
-          {glance.map((g) => (
-            <div className="cell" key={g.k}>
-              <div className="k mono">{g.k}</div>
-              <div className="v">{g.v}<small>{g.s}</small></div>
-            </div>
-          ))}
-        </div>
-      </div>
+      </section>
     </>
   );
 }

@@ -78,7 +78,6 @@ export default function App() {
   useSpotlight();
   return (
     <MotionConfig reducedMotion="user">
-      <div className="aurora" aria-hidden="true"><i /><i /><i /></div>
       <a className="skip" href="#work">Skip to work</a>
       <ScrollProgress />
       <Nav ready={rest} onSearch={() => setCmdOpen(true)} />
