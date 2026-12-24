@@ -11,7 +11,7 @@ type GNode = SimulationNodeDatum & {
 
 const W = 760, H = 640, CX = W / 2, CY = H / 2;
 const RH: [number, number] = [150, 132];
-const RL: [number, number] = [250, 222];
+const RL: [number, number] = [236, 222];
 
 // Focus areas and their position around the circle (degrees, 0 = right, clockwise).
 const HUBS: { id: Hue; label: string; ang: number }[] = [

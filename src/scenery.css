@@ -1,26 +1,14 @@
 /* =====================================================================
-   Scenery and shape: sunrise over the sea by day, first light by night.
+   Scenery and shape: light on a curved horizon at the top, dusk at the end.
    Loaded last, screen only, so the PDF CV is untouched.
    ===================================================================== */
 @media screen{
-:root[data-theme="light"] .night,:root[data-theme="dark"] .day{display:none}
 
 /* ---------- the opening scene ---------- */
 .horizon{position:relative;isolation:isolate;overflow:hidden;margin-top:-84px;padding:84px 0 0;background:var(--sky)}
 .scenery{position:absolute;inset:0;z-index:-1;pointer-events:none}
-.land{position:absolute;left:0;bottom:-1px;width:100%;height:max(460px,28.75vw)}
-.ground{fill:var(--bg)}
-.orb{position:absolute;left:50%;top:104px;width:clamp(150px,15vw,230px);aspect-ratio:1;margin-left:calc(clamp(150px,15vw,230px)/-2);border-radius:50%;background:linear-gradient(#FFD9AE,#FFAE88 60%,#FF9478);box-shadow:0 0 110px 46px rgba(255,186,150,.42)}
-.w{animation:drift-w linear infinite}
-.w1{fill:#6DB3E4;opacity:.8;--len:-400px;animation-duration:26s}
-.w2{fill:#4C97D6;--len:-533.34px;animation-duration:22s}
-.w3{fill:#2F78C4;--len:-400px;animation-duration:14s}
-.day .ground{animation:drift-w 30s linear infinite;--len:-800px}
-@keyframes drift-w{to{transform:translateX(var(--len))}}
-.boat{transform-box:fill-box;transform-origin:50% 100%;animation:bob 6s ease-in-out infinite}
-@keyframes bob{0%,100%{transform:rotate(-2.5deg)}50%{transform:translateY(5px) rotate(2.5deg)}}
 .horizon{padding-bottom:196px}
-/* night: the edge of the world, with the sun just below it */
+/* the edge of the world; at night the sun is still just below it */
 .limb{position:absolute;inset:auto 0 0;height:100%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent)}
 .limb i{position:absolute;left:50%;top:calc(100% - 128px);width:max(260vw,1500px);aspect-ratio:1;border-radius:50%;transform:translateX(-50%);background:var(--bg);box-shadow:0 -1px 1px #FFE3D2,0 -3px 14px rgba(255,170,130,.85),0 -14px 60px rgba(255,130,95,.38),0 -50px 170px rgba(120,120,235,.26)}
 /* soft round light behind the map; each circle ends before its box does, so no edge shows */
@@ -28,7 +16,12 @@
   radial-gradient(circle 430px at 52% 250px,rgba(255,128,104,.21),rgba(255,128,104,.10) 40%,rgba(255,128,104,.03) 72%,transparent),
   radial-gradient(circle 560px at 96% 640px,rgba(112,130,255,.20),rgba(112,130,255,.09) 42%,rgba(112,130,255,.03) 74%,transparent)}
 .horizon::after{content:"";position:absolute;inset:auto 0 0;height:40px;z-index:-1;background:linear-gradient(transparent,var(--bg))}
-:root[data-theme="light"] .horizon::after{display:none}
+
+/* light: the same horizon a minute later, with the sun coming through */
+:root[data-theme="light"] .limb i{box-shadow:0 -1px 0 #fff,0 -5px 20px rgba(255,176,112,1),0 -22px 72px rgba(255,120,84,.62),0 -64px 180px rgba(120,132,255,.34)}
+:root[data-theme="light"] .scenery::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(circle 460px at 53% 230px,rgba(255,150,112,.30),rgba(255,150,112,.13) 42%,rgba(255,150,112,.03) 74%,transparent),
+  radial-gradient(circle 640px at 98% 560px,rgba(72,112,255,.24),rgba(72,112,255,.10) 44%,rgba(72,112,255,.03) 76%,transparent)}
 
 /* ---------- nav: a floating glass bar ---------- */
 .nav,.nav.scrolled{top:12px;margin-top:12px;background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none}
@@ -103,7 +96,27 @@
 @media screen and (max-width:980px){.card.flag .card-body{border-radius:28px 28px 0 0}}
 @media screen and (max-width:960px){
   :root[data-theme="dark"] .scenery::before{background:radial-gradient(circle 300px at 100% 110px,rgba(255,128,104,.24),rgba(255,128,104,.10) 42%,rgba(255,128,104,.03) 74%,transparent)}
-  .orb{left:auto;right:-34px;top:92px;margin:0;width:150px}
+  :root[data-theme="light"] .scenery::before{background:radial-gradient(circle 320px at 100% 110px,rgba(255,150,112,.36),rgba(255,150,112,.15) 42%,rgba(255,150,112,.03) 74%,transparent)}
+}
+/* ---------- light mode: white, crisp and quiet, with colour only where it means something ---------- */
+@media screen{
+:root[data-theme="light"] :is(.panel-win,.stage,.fit){border-color:rgba(16,24,48,.09);box-shadow:0 0 0 1px rgba(16,24,48,.02),0 2px 4px rgba(16,24,48,.04),0 24px 48px -20px rgba(16,24,48,.16),0 70px 110px -60px rgba(36,72,190,.36)}
+:root[data-theme="light"] :is(.card:not(.flag),.skill,.focus-card,.timeline .current .body,.glance .cell){background:#fff;border-color:rgba(16,24,48,.09);box-shadow:0 1px 2px rgba(16,24,48,.05),0 14px 30px -18px rgba(16,24,48,.17)}
+:root[data-theme="light"] .panel-win{background:rgba(255,255,255,.93)}
+:root[data-theme="light"] .stage-wrap::before{background-color:color-mix(in srgb,#4C74FF 45%,transparent);background-image:none;inset:14% 4% -4%;opacity:.2}
+:root[data-theme="light"] .stage-side{background:#F6F8FB}
+:root[data-theme="light"] .fit-pick{background:#F6F8FB}
+:root[data-theme="light"] .card.flag{box-shadow:0 1px 2px rgba(16,24,48,.05),0 50px 90px -56px rgba(24,48,150,.6)}
+:root[data-theme="light"] .card.flag .card-body{border-color:rgba(16,24,48,.09)}
+:root[data-theme="light"] .card.flag .compare{background:radial-gradient(90% 130% at 100% 0%,#3560F0,transparent 68%),#0F1B45}
+:root[data-theme="light"] .visual{background:radial-gradient(90% 90% at 88% 0%,color-mix(in srgb,var(--dot) 34%,transparent),transparent 74%),color-mix(in srgb,var(--dot) 11%,#fff)}
+:root[data-theme="light"] .manifesto{background:none}
+:root[data-theme="light"] .manifesto::before{opacity:.42}
+:root[data-theme="light"] .portrait .shot::before{opacity:.26}
+:root[data-theme="light"] .btn:not(.primary):not(.contact .btn){background:#fff;border-color:rgba(16,24,48,.16);box-shadow:0 1px 2px rgba(16,24,48,.05)}
+:root[data-theme="light"] .btn:not(.primary):not(.contact .btn):hover{border-color:var(--ink)}
+:root[data-theme="light"] main .btn.primary{background:linear-gradient(#3763EC,#2149CB);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 12px 24px -12px rgba(33,73,203,.75)}
+:root[data-theme="light"] main .btn.primary:hover{background:linear-gradient(#2B55DB,#1A3DB0)}
 }
 @media screen and (max-width:900px){
   .nav ul.open{top:calc(100% + 8px);padding:8px 24px 12px;border:1px solid var(--glass-line);border-radius:28px;background:var(--surface);box-shadow:0 30px 60px -30px rgba(8,14,40,.6)}
@@ -133,5 +146,4 @@
   .brief dd a{display:inline-block;padding:8px 0;margin:-8px 0}
   .trace-toggle{padding:10px 0;margin-top:0}
 }
-@media (prefers-reduced-motion:reduce){.w,.boat,.day .ground{animation:none}}
 @media print{.scenery,.dusk{display:none!important}}

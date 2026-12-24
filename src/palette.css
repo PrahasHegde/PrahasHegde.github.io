@@ -1,19 +1,19 @@
 /* =====================================================================
    Palette: "Sunrise"
-   Light is sea, sun and clear sky. Dark is neutral near-black, lit by the first light on the horizon.
+   Light is clean white with cobalt and coral. Dark is neutral near-black. Both are lit by a sunrise on the horizon.
    To retune the whole site, change the tokens in this file.
    ===================================================================== */
 
 :root,
 :root[data-theme="light"] {
-  --bg: #F7FAFE;          /* clear morning air */
-  --bg-2: #E6EEFA;
+  --bg: #FBFCFE;          /* clean white, a touch cool */
+  --bg-2: #F1F4F9;
   --surface: #FFFFFF;
-  --ink: #101C44;         /* deep sea */
-  --ink-2: #2C3860;
-  --muted: #4E5980;
-  --line: #D0DBEE;
-  --line-2: #B0C0DD;
+  --ink: #0E1530;         /* near-black navy */
+  --ink-2: #333C57;
+  --muted: #596178;
+  --line: #E0E5EE;
+  --line-2: #C3CBDA;
 
   --accent: #2450D3;      /* open water */
   --accent-ink: #183BA6;
@@ -30,10 +30,10 @@
   --c-data: #8B3F92;      /* bougainvillea */
 
   --node-fill: #FFFFFF;
-  --me: #101C44;
+  --me: #0E1530;
   --me-ink: #FFFFFF;
 
-  --sky: linear-gradient(#D6E7FF 0%, #E9F0FF 36%, #FAF1F2 62%, #FFE8DB 84%);
+  --sky: linear-gradient(#F3F7FF 0%, #F8FAFF 45%, #EFF3FF 100%);
   --grad: linear-gradient(var(--accent), var(--accent));
   --glass: rgba(255, 255, 255, .8);
   --glass-line: rgba(16, 28, 68, .08);

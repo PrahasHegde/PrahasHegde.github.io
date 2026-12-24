@@ -19,7 +19,7 @@
 
 /* rhythm: calm tinted bands instead of a hairline between every section */
 main > section + section{border-top:0}
-#experience,#skills{background:var(--bg-2);--muted:#4A557B}
+#experience,#skills{background:var(--bg-2);--muted:#545C73}
 :root[data-theme="dark"] :is(#experience,#skills){--muted:#A9AEBA}
 #about{overflow-x:clip}
 #fit{padding-top:0}
