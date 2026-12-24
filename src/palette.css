@@ -1,6 +1,6 @@
 /* =====================================================================
    Palette: "First light"
-   Light is porcelain and deep petrol with lagoon teal for actions and one gold. Dark is neutral near-black, lit by a sunrise.
+   Light is porcelain and deep petrol with lagoon teal for actions and one gold. Dark is the same design at night: petrol near-black, the same teal and gold.
    To retune the whole site, change the tokens in this file.
    ===================================================================== */
 
@@ -44,39 +44,39 @@
 }
 
 :root[data-theme="dark"] {
-  --bg: #0B0D12;          /* near black, neutral */
-  --bg-2: #101319;
-  --surface: #191D26;
-  --ink: #F4F3F0;
-  --ink-2: #D0D2D9;
-  --muted: #A3A8B4;
-  --line: rgba(255, 255, 255, .11);
-  --line-2: rgba(255, 255, 255, .2);
+  --bg: #051316;          /* petrol, almost black */
+  --bg-2: #091D21;
+  --surface: #0D252A;
+  --ink: #F1F7F6;
+  --ink-2: #CBDCDC;
+  --muted: #9DB5B7;
+  --line: rgba(190, 232, 232, .13);
+  --line-2: rgba(190, 232, 232, .24);
 
-  --accent: #FFA981;      /* first light */
-  --label: #FFA981;
-  --accent-ink: #FFC5A8;
-  --accent-soft: rgba(255, 169, 129, .14);
-  --on-accent: #20120B;
-  --sun: #FF9A73;
+  --accent: #6CD0D3;      /* lagoon, lifted for the dark */
+  --accent-ink: #9BE3E4;
+  --accent-soft: rgba(108, 208, 211, .14);
+  --on-accent: #052227;
+  --sun: #F5A524;         /* the same gold */
+  --label: #FFC765;
   --live: #5FD9A2;
   --live-soft: rgba(95, 217, 162, .15);
 
-  --c-agents: #FF9A80;
-  --c-rag: #8DB2FF;
-  --c-eval: #F2C46D;
-  --c-cv: #74D3B0;
-  --c-data: #CDA2E8;
+  --c-agents: #FF9E7A;
+  --c-rag: #6CD0D3;
+  --c-eval: #FFC765;
+  --c-cv: #A9D67C;
+  --c-data: #A9B5FF;
 
-  --node-fill: #0B0D12;
-  --me: #F4F3F0;
-  --me-ink: #0B0D12;
+  --node-fill: #0D252A;
+  --me: #F1F7F6;
+  --me-ink: #06262D;
 
-  --sky: linear-gradient(#0B0D12 0%, #0D1017 55%, #151620 100%);
+  --sky: linear-gradient(#071A1E, #051316);
   --grad: linear-gradient(var(--accent), var(--accent));
-  --glass: rgba(25, 29, 38, .86);
-  --glass-line: rgba(255, 255, 255, .12);
-  --glow: rgba(255, 169, 129, .08);
+  --glass: rgba(11, 32, 37, .9);
+  --glass-line: rgba(190, 232, 232, .14);
+  --glow: rgba(245, 165, 36, .08);
   --shadow: 0 1px 0 rgba(255, 255, 255, .05) inset, 0 24px 48px -30px rgba(0, 0, 0, .9);
   color-scheme: dark;
 }

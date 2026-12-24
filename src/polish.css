@@ -20,7 +20,7 @@
 /* rhythm: calm tinted bands instead of a hairline between every section */
 main > section + section{border-top:0}
 #experience,#skills{background:var(--bg-2);--muted:#45616A}
-:root[data-theme="dark"] :is(#experience,#skills){--muted:#A9AEBA}
+:root[data-theme="dark"] :is(#experience,#skills){--muted:#A5BCBE}
 #about{overflow-x:clip}
 #fit{padding-top:0}
 .sec-head h2{font-size:clamp(36px,4.6vw,62px);line-height:1;letter-spacing:-.036em}

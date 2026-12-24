@@ -37,7 +37,7 @@ export function Skills() {
   return (
     <section id="skills">
       <div className="wrap">
-        <SectionHead n="04" kicker="Skills" title="What I work with">
+        <SectionHead n="05" kicker="Skills" title="What I work with">
           The tools I work with, grouped by what they’re for.
         </SectionHead>
         <div className="skills">
@@ -93,7 +93,7 @@ export function About() {
   return (
     <section id="about">
       <div className="wrap">
-        <SectionHead n="05" kicker="About" print="Education and languages" title="Human, in the loop" />
+        <SectionHead n="06" kicker="About" print="Education and languages" title="Human, in the loop" />
         <div className="about">
           <Reveal as="figure" className="portrait">
             <div className="shot">
@@ -137,11 +137,6 @@ export function About() {
             </dd>
           </div>
         </dl>
-        <Reveal className="about-stats">
-          {about.stats.map((x) => (
-            <div key={x.l}><b>{x.v}</b><span>{x.l}</span><small>{x.s}</small></div>
-          ))}
-        </Reveal>
         <div className="focus">
           <h3>{about.focusTitle}</h3>
           <div className="focus-grid">
@@ -164,7 +159,7 @@ export function Interests() {
   return (
     <section id="interests">
       <div className="wrap">
-        <SectionHead n="06" kicker="Beyond work" title="Off the clock">
+        <SectionHead n="07" kicker="Beyond work" title="Off the clock">
           The things that keep me curious, patient and moving, on and off the trail.
         </SectionHead>
         <div className="interests">
@@ -198,7 +193,7 @@ export function Contact() {
       <div className="wrap">
         <div className="contact-grid">
         <div>
-        <span className="mono"><span className="slash">//</span> 07 · Contact</span>
+        <span className="mono"><span className="slash">//</span> 08 · Contact</span>
         <Reveal>
           <h2>Let’s build something you can trust.</h2>
         </Reveal>

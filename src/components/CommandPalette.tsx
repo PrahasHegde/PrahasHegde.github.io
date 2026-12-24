@@ -21,7 +21,7 @@ export function CommandPalette({ open, setOpen }: { open: boolean; setOpen: (v: 
     { t: 'Save CV as PDF', g: 'Action', run: printCV },
     { t: 'Ask my portfolio', g: 'Action', run: () => { setTimeout(() => window.dispatchEvent(new Event('portfolio:ask')), 0); } },
     { t: 'Switch light / dark theme', g: 'Action', run: toggleTheme },
-    ...[['demos', 'Live demos'], ['experience', 'Experience'], ['work', 'Selected work'], ['fit', 'What are you hiring for?'], ['skills', 'Skills'], ['about', 'About'], ['interests', 'Beyond work'], ['contact', 'Contact']]
+    ...[['demos', 'Live demos'], ['experience', 'Experience'], ['work', 'Selected work'], ['fit', 'What are you hiring for?'], ['numbers', 'By the numbers'], ['skills', 'Skills'], ['about', 'About'], ['interests', 'Beyond work'], ['contact', 'Contact']]
       .map(([id, t]) => ({ t, g: 'Section', run: () => jump(id) })),
     { t: 'GitHub', g: 'Link', run: go(profile.github) },
     { t: 'LinkedIn', g: 'Link', run: go(profile.linkedin) },

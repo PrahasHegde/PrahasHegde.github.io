@@ -7,6 +7,7 @@ import { About, Contact, Experience, Interests, Skills } from './components/Sect
 import { CommandPalette } from './components/CommandPalette';
 import { Manifesto } from './components/Showcase';
 import { Stage } from './components/Stage';
+import { Numbers } from './components/Numbers';
 import { RoleFit } from './components/Recruiter';
 
 function Toast() {
@@ -88,6 +89,7 @@ export default function App() {
         <Experience />
         <Work />
         <RoleFit />
+        <Numbers />
         <Skills />
         <Manifesto />
         <About />

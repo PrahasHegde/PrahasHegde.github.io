@@ -10,6 +10,7 @@ import './work.css';
 import './stage.css';
 import './polish.css';
 import './scenery.css';
+import './numbers.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
