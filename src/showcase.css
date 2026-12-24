@@ -7,8 +7,19 @@
 
 /* ---------- hero ---------- */
 .hero{isolation:isolate}
+.embed-field{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;
+  -webkit-mask-image:radial-gradient(ellipse 75% 85% at 68% 48%,#000 35%,transparent 80%);mask-image:radial-gradient(ellipse 75% 85% at 68% 48%,#000 35%,transparent 80%)}
+@media (max-width:760px){.embed-field{opacity:.55;-webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 70%,#000 30%,transparent 80%);mask-image:radial-gradient(ellipse 90% 60% at 50% 70%,#000 30%,transparent 80%)}}
 .hero .wrap{position:relative;z-index:1}
 .hero h1{font-size:clamp(58px,8.2vw,116px);letter-spacing:-.045em}
+
+.lede-static{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.lede-kinetic{margin:0 0 16px;font-size:clamp(21px,2.3vw,26px);line-height:1.3;font-weight:500;letter-spacing:-.01em;max-width:32ch}
+.lede-kinetic .lk-lead{display:block;color:var(--ink)}
+.lede-kinetic .lk-rot{display:block;position:relative;min-height:2.7em;color:var(--accent);font-family:var(--display);font-weight:700;font-size:1.12em;letter-spacing:-.02em}
+.lede-kinetic .lk-rot>span{position:absolute;left:0;top:0;right:0;opacity:0;transform:translateY(55%);transition:opacity .5s cubic-bezier(.2,.8,.2,1),transform .5s cubic-bezier(.2,.8,.2,1)}
+.lede-kinetic .lk-rot>span.on{opacity:1;transform:none}
+.lede-kinetic .lk-rot>span.out{opacity:0;transform:translateY(-45%)}
 
 @media (min-width:861px) and (prefers-reduced-motion:no-preference){
   .rise{animation:rise .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*60ms)}
@@ -98,7 +109,8 @@ main > section#fit{border-top:0;padding-top:0;scroll-margin-top:100px}
   html main > section{padding:7pt 0 0!important}
   html .card .top{display:none}
   html .card p,html .item p,html .about .text p,html .skill li,html .timeline .body > ul:not(.stack){font-size:9pt;line-height:1.32}
-  .landscape,.race,.contours,#explore,.manifesto,.diagram{display:none!important}
+  .embed-field,.lede-kinetic,.manifesto,.diagram{display:none!important}
+  .lede-static{position:static!important;width:auto;height:auto;clip:auto;white-space:normal;overflow:visible}
 }
 
 /* ---------- touch and small screens: cheaper to paint, easier to tap ---------- */

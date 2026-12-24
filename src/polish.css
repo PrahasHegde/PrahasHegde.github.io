@@ -1,0 +1,78 @@
+/* =====================================================================
+   Polish: depth, rhythm and small motion on top of the existing design.
+   Loaded last, screen only, so the PDF CV is untouched.
+   ===================================================================== */
+@media screen{
+/* hero: soft light behind the glass window, and the facts row fits on a laptop screen */
+.hero{padding:30px 0 30px}
+.hero::after{content:"";position:absolute;inset:0 0 0 38%;z-index:-2;pointer-events:none;-webkit-mask-image:linear-gradient(transparent,#000 24%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 24%,#000 70%,transparent);background:
+  radial-gradient(38% 42% at 34% 30%,color-mix(in srgb,var(--c-data) 24%,transparent),transparent 70%),
+  radial-gradient(40% 44% at 78% 26%,color-mix(in srgb,var(--c-agents) 20%,transparent),transparent 70%),
+  radial-gradient(46% 44% at 62% 74%,color-mix(in srgb,var(--c-rag) 26%,transparent),transparent 70%)}
+.hero .lede-kinetic .lk-rot > span{transform:translateY(12px);transition:opacity .18s ease-in,transform .18s ease-in}
+.hero .lede-kinetic .lk-rot > span.on{transform:none;transition:opacity .45s ease-out .2s,transform .45s cubic-bezier(.2,.8,.2,1) .2s}
+.hero .lede-kinetic .lk-rot > span.out{transform:translateY(-10px)}
+.panel-win{border-radius:24px;box-shadow:var(--shadow),0 50px 100px -50px color-mix(in srgb,var(--accent) 45%,transparent)}
+.glance .cell{transition:transform .25s,border-color .25s}
+
+/* map: links take the colour of their field, and light up when you explore */
+#graph .link{stroke:color-mix(in srgb,var(--hue) 46%,var(--line-2))}
+#graph .link.on{stroke:var(--hue);stroke-width:2.4;stroke-dasharray:7 6;animation:run .7s linear infinite}
+#graph .halo{opacity:.16}
+@keyframes run{to{stroke-dashoffset:-13}}
+
+/* rhythm: calm tinted bands instead of a hairline between every section */
+main > section + section{border-top:0}
+#experience,#skills{background:var(--bg-2)}
+#fit{padding-top:0}
+.sec-head h2{font-size:clamp(36px,4.6vw,62px);line-height:1;letter-spacing:-.036em}
+.sec-head{margin-bottom:48px}
+
+/* experience: the current role gets its own card */
+.timeline .current .body{padding:28px 32px 30px;margin-top:-22px;border:1px solid var(--line-2);border-radius:20px;background:var(--surface);box-shadow:var(--shadow)}
+.timeline .current h3{font-size:30px}
+.timeline .current .org{font-size:18px}
+.timeline > li::after{background:var(--bg-2)}
+
+/* cards */
+.card,.card.flag,.stage,.fit,.focus-card{border-radius:22px}
+.card{transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s}
+.skill{border-radius:20px;border-color:transparent;padding:26px 24px 20px;background:var(--surface);overflow:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.skill::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--dot)}
+.skill h3{font-size:20px}
+.skill h3::before{display:none}
+.focus-card{transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+@media (hover:hover){
+  .card:hover,.skill:hover,.focus-card:hover{transform:translateY(-4px);box-shadow:0 26px 50px -30px color-mix(in srgb,var(--ink) 55%,transparent)}
+  .glance .cell:hover{transform:translateY(-3px);border-color:var(--line-2)}
+  .interest img{transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+  .interest:hover img{transform:scale(1.045)}
+}
+
+/* belief: a pool of light behind the line */
+.manifesto{position:relative;overflow:hidden;padding:150px 0}
+.manifesto::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(44% 80% at 82% 50%,color-mix(in srgb,var(--c-rag) 22%,transparent),transparent 72%),
+  radial-gradient(30% 60% at 60% 90%,color-mix(in srgb,var(--c-eval) 18%,transparent),transparent 72%)}
+.manifesto .wrap{position:relative}
+
+/* contact: the same light, at night */
+.contact::after{content:"";position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(40% 60% at 92% 12%,rgba(91,194,177,.22),transparent 70%),
+  radial-gradient(36% 50% at 8% 100%,rgba(226,145,111,.14),transparent 70%)}
+.contact .wrap{z-index:1}
+}
+@media screen and (min-width:961px){
+  .hero .panel-win{height:clamp(500px,calc(100svh - 300px),620px)}
+  .win-body .graph-wrap{min-height:0}
+  .win-body #graph{flex:1;min-height:0;aspect-ratio:auto} /* shrinks with the window instead of being cut off */
+  .win-body .graph-note{flex:none}
+  .hero h1{font-size:clamp(58px,min(8.4vw,15.5svh),124px)}
+}
+@media screen and (max-width:960px){.hero::after{display:none}}
+@media screen and (max-width:860px){.timeline .current .body{margin-top:8px;padding:22px 20px}}
+@media screen and (max-width:640px){
+  .skill{padding:22px 18px}
+  .manifesto{padding:96px 0}
+  .card:hover{transform:none}
+}

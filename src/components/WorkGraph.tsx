@@ -69,7 +69,8 @@ function build() {
 function labelProps(n: GNode) {
   if (n.kind === 'me') return { dy: 6, textAnchor: 'middle' as const };
   const c = Math.cos(rad(n.ang)), s = Math.sin(rad(n.ang));
-  if (n.kind === 'hub') return { dy: s > 0.3 ? 33 : -21, textAnchor: 'middle' as const };
+  if (n.kind === 'hub') return { dx: n.id === 'eval' ? -26 : 0, dy: s > 0.3 ? 33 : -21, // nudged clear of the Gemma dot
+    textAnchor: 'middle' as const };
   if (c > 0.1) return { dx: 13, dy: 4.5, textAnchor: 'start' as const };
   if (c < -0.1) return { dx: -13, dy: 4.5, textAnchor: 'end' as const };
   return { dy: s > 0 ? 28 : -15, textAnchor: 'middle' as const };
@@ -179,7 +180,7 @@ export function WorkGraph() {
           {links.map(([a, b]) => {
             const s = byId[a], t = byId[b];
             const on = focus === a || focus === b;
-            return <line key={a + b} className={`link${on ? ' on' : ''}`} x1={s.x} y1={s.y} x2={t.x} y2={t.y} />;
+            return <line key={a + b} className={`link${on ? ' on' : ''}`} style={{ ['--hue' as string]: `var(--c-${s.g ?? t.g})` }} x1={s.x} y1={s.y} x2={t.x} y2={t.y} />;
           })}
         </g>
         <g>
@@ -206,6 +207,7 @@ export function WorkGraph() {
                 onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(n); } }}
               >
                 {narrow && n.kind !== 'me' && <circle className="hit" r={n.kind === 'hub' ? 30 : 23} />}
+                {n.kind === 'hub' && <circle className="halo" r={26} style={{ fill: color }} />}
                 {n.kind === 'me' && <circle className="pulse" r={44} />}
                 <circle
                   className="dot"

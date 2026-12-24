@@ -9,7 +9,7 @@ All text lives in [`src/data/content.tsx`](src/data/content.tsx): profile, proje
 Components in `src/components/` only handle layout and behaviour.
 
 - **Add a project:** add an entry to `featured` (big cards) or `more` (grid). `tags` controls which filters show it.
-- **Add it to the map:** add a leaf to `LEAVES` in `src/components/WorkGraph.tsx` with an angle between its neighbours.
+- **Add it to the hero map:** add a leaf to `LEAVES` in `src/components/WorkGraph.tsx` with an angle between its neighbours.
 - **Interest photos:** put an image in `public/interests/` (e.g. `hiking.jpg`) and set `photo: '/interests/hiking.jpg'` on that interest.
   Landscape images around 1200×900 px work best. Without a photo the card shows an illustration.
 - **Travel blog link:** set `link: { label: 'Read the blog', href: 'https://…' }` on the `blog` interest.
@@ -22,10 +22,10 @@ Components in `src/components/` only handle layout and behaviour.
 - With a filter on, every match that has a screenshot or a drawing (`Scenes.tsx`, `Diagrams.tsx`) becomes a card; the rest stay as lines.
 - The first `MORE_SHOWN` entries of `more` are visible by default and printed in the PDF CV; the rest sit behind a button.
 - **Copy summary for a colleague** (contact section): a plain-text candidate summary for an email or ATS.
-- **Loss landscape** (hero): `src/lib/terrain.ts` holds the height function and really runs SGD, Momentum and Adam on it. The footer and contour panels draw the same landscape.
-- **Map of my work** (Explore section): an interactive, draggable map. Click a project or role to open it,
+- `src/polish.css` holds the final layer of depth, spacing and hover effects; it is screen only, so it never affects the PDF.
+- **Map of my work** (hero, default tab): an interactive, draggable map. Click a project or role to open it,
   or a focus area to filter the project list.
-- **Ask my portfolio** (Explore section, beside the map; a tab on small screens): a retrieval engine over the site's own content that runs in the browser
+- **Ask my portfolio** (hero, second tab): a retrieval engine over the site's own content that runs in the browser
   (`src/lib/ask.ts`). Curated answers for common recruiter questions, BM25 for everything else, citations
   that jump to the source section, a visible retrieval trace, and an explicit refusal when the site doesn't
   mention something. No LLM, nothing invented. To add an answer, add an entry to `intents`.

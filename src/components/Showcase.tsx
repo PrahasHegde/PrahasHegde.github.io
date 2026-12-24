@@ -1,6 +1,5 @@
 import { Fragment, useRef } from 'react';
 import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion';
-import { Contours } from './Contours';
 
 /* ---------------- manifesto: words light up as you scroll ---------------- */
 
@@ -22,11 +21,10 @@ export function Manifesto() {
   let k = 0; // words light up in order, across both quotes
   return (
     <section className="manifesto" aria-label="What I believe">
-      <Contours />
       <div className="wrap" ref={ref}>
         {QUOTES.map((q) => (
           <div className="m-quote" key={q.kicker}>
-            <p className="kick-label">{q.kicker}</p>
+            <p className="mono m-kicker"><span className="slash">//</span> {q.kicker}</p>
             <div className="m-text">
               <span className="sr-only">{q.text}</span>
               <span aria-hidden="true">

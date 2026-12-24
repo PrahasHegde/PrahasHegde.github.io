@@ -144,7 +144,7 @@ export function Work() {
   return (
     <section id="work">
       <div className="wrap">
-        <SectionHead kicker="Selected work" print="Projects" title="Things I’ve built">
+        <SectionHead n="03" kicker="Selected work" print="Projects" title="Things I’ve built">
           The {featured.length} projects I’d show you first, then everything else in one line each. Pick a field to see more.
         </SectionHead>
 

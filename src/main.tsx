@@ -8,7 +8,7 @@ import './palette.css';
 import './showcase.css';
 import './work.css';
 import './stage.css';
-import './alpine.css';
+import './polish.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

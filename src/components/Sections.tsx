@@ -3,8 +3,6 @@ import { copyEmail, copySummary, mailto, printCV, showWork } from '../lib/ui';
 import { Arrow, GitHub, interestIcon, LinkedIn } from './Icons';
 import { Reveal } from './Reveal';
 import { SectionHead } from './SectionHead';
-import { Contours } from './Contours';
-import { Landscape } from './Landscape';
 import { useState } from 'react';
 
 const dot = (hue: string) => ({ ['--dot' as string]: `var(--c-${hue})` });
@@ -13,13 +11,12 @@ export function Experience() {
   return (
     <section id="experience">
       <div className="wrap">
-        <SectionHead kicker="Experience" title="Where I’ve worked">
+        <SectionHead n="02" kicker="Experience" title="Where I’ve worked">
           Hands-on in industry since 2023: LLM systems in BMW plants, real-time ML pipelines, lane detection and customer-support AI.
         </SectionHead>
         <ol className="timeline">
           {experience.map((r) => (
             <Reveal as="li" key={r.id} id={r.id} className={r.current ? 'current' : ''}>
-              {r.current && <Contours />}
               <div className="when"><span className="mono">{r.when}</span><span className="place">{r.place}</span></div>
               <div className="body">
                 <h3>{r.title}</h3>
@@ -39,7 +36,7 @@ export function Skills() {
   return (
     <section id="skills">
       <div className="wrap">
-        <SectionHead kicker="Skills" title="What I work with">
+        <SectionHead n="04" kicker="Skills" title="What I work with">
           The tools I work with, grouped by what they’re for.
         </SectionHead>
         <div className="skills">
@@ -95,7 +92,7 @@ export function About() {
   return (
     <section id="about">
       <div className="wrap">
-        <SectionHead kicker="About" print="Education and languages" title="Human, in the loop" />
+        <SectionHead n="05" kicker="About" print="Education and languages" title="Human, in the loop" />
         <div className="about">
           <Reveal as="figure" className="portrait">
             <div className="shot">
@@ -166,7 +163,7 @@ export function Interests() {
   return (
     <section id="interests">
       <div className="wrap">
-        <SectionHead kicker="Beyond work" title="Off the clock">
+        <SectionHead n="06" kicker="Beyond work" title="Off the clock">
           The things that keep me curious, patient and moving, on and off the trail.
         </SectionHead>
         <div className="interests">
@@ -196,11 +193,10 @@ export function Contact() {
   const [copied, setCopied] = useState(false);
   return (
     <footer className="contact" id="contact">
-      <Landscape />
       <div className="wrap">
         <div className="contact-grid">
         <div>
-        <span className="kick-label">Contact</span>
+        <span className="mono"><span className="slash">//</span> 07 · Contact</span>
         <Reveal>
           <h2>Let’s build something you can trust.</h2>
         </Reveal>
