@@ -1,5 +1,5 @@
 import { useState, type KeyboardEvent } from 'react';
-import { demos, fits, profile } from '../data/content';
+import { demos, DEMOS_LARGE, fits, profile } from '../data/content';
 import { jump, mailtoAbout } from '../lib/ui';
 import { Arrow, Mail } from './Icons';
 import { Reveal } from './Reveal';
@@ -14,11 +14,11 @@ export function Demos() {
     <section id="demos">
       <div className="wrap">
         <SectionHead n="01" kicker="Live demos" title="Don’t take my word for it">
-          Six apps, deployed and running. Nothing to install: open one and try to break it.
+          {demos.length} apps, deployed and running. Nothing to install: open one and try to break it.
         </SectionHead>
         <div className="demos">
           {demos.map((d, i) => (
-            <Reveal key={d.id} className="demo" style={dot(d.hue)} delay={(i % 3) * 0.06}>
+            <Reveal key={d.id} className={`demo${i >= DEMOS_LARGE ? ' mini' : ''}`} style={dot(d.hue)} delay={(i % 3) * 0.06}>
               <a className="demo-shot" href={d.href} {...ext} tabIndex={-1} aria-hidden="true">
                 <img src={d.shot} srcSet={`${d.shot.replace('.webp', '-720.webp')} 720w, ${d.shot} 1200w`} sizes="(max-width:640px) 86vw, (max-width:980px) 48vw, 32vw" alt="" decoding="async" width={1200} height={750} loading="lazy" />
                 <span className="demo-live"><i />{d.signIn ? 'Live · sign-in' : 'Live'}</span>

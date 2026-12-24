@@ -1,7 +1,7 @@
 // A tiny, honest retrieval engine over this site's own content.
 // No LLM: curated answers for common questions, BM25 retrieval for everything else,
 // and every answer carries the sections it came from.
-import { about, educationText, experience, featured, glance, interests, languagesText, more, profile, skills } from '../data/content';
+import { about, demos, educationText, experience, featured, glance, interests, languagesText, more, profile, skills } from '../data/content';
 import type { ReactNode } from 'react';
 
 export type Source = { id: string; label: string };
@@ -64,11 +64,11 @@ const intents: Intent[] = [
     text: 'Five agent systems, four of them live. PatchPilot plans a coding task, lets an agent write and test the code, then re-runs pytest itself before it claims success. Pushback checks unfair letters claim by claim against current law, with a citation on every verdict. MoneyWise is a tool-calling finance coach whose numbers always come from deterministic pandas tools, never the model. The Football Knowledge Graph has an agent that searches the graph and writes SQL. RivalSense does cited market research.',
     sources: [S('p-patchpilot', 'PatchPilot'), S('p-pushback', 'Pushback'), S('p-moneywise', 'MoneyWise'), S('p-footballkg', 'Football Knowledge Graph'), S('p-rivalsense', 'RivalSense')] },
   { name: 'rag', keys: ['rag', 'retrieval', 'vector', 'search', 'embedding', 'knowledge base', 'qdrant', 'faiss'],
-    text: "RAG is his core. Permission-aware RAG filters retrieval by the caller's identity before anything reaches the LLM, with a hash-chained audit log. Quillo chats with your own documents, links claims to the source passage and answers spreadsheet questions with SQL. WikiPilot answers questions from Wikipedia as it stood on any date, fusing vector, full-text and time-travel SQL over 862,076 article versions. At BMW he builds LLM and RAG systems for production plants, and the RAG Cost Router adds semantic caching and model routing.",
+    text: "RAG is his core. Permission-aware RAG filters retrieval by the caller's identity before anything reaches the LLM, with a hash-chained audit log, and you can try it live. Quillo chats with your own documents, links claims to the source passage and answers spreadsheet questions with SQL. WikiPilot answers questions from Wikipedia as it stood on any date, fusing vector, full-text and time-travel SQL over 862,076 article versions. At BMW he builds LLM and RAG systems for production plants, and the RAG Cost Router halves the cost of always using the large model, at a measured 8-point loss in accuracy.",
     sources: [S('p-permrag', 'Permission-aware RAG'), S('p-quillo', 'Quillo'), S('p-wikipilot', 'WikiPilot'), S('x-bmw', 'BMW Group'), S('p-costrouter', 'Cost Router')] },
   { name: 'evals', keys: ['eval', 'evaluation', 'benchmark', 'tiebreak', 'grpo', 'post-training', 'fine-tun', 'finetun', 'rlhf', 'reinforcement', 'lora', 'training'],
-    text: 'Tiebreak is an eval he designed: 19 hand-derived tasks with a deterministic grader, run on 8 open-weight models. Large models scored 43% from memory and 91% with the rule text, and 93% of wrong answers matched the outdated rules exactly. For post-training, his team used GRPO and LoRA on Gemma-2 2B and reached 55% accuracy against a 25% random baseline.',
-    sources: [S('p-tiebreak', 'Tiebreak'), S('p-grpo', 'Gemma GRPO')] },
+    text: 'Tiebreak is an eval he designed: 19 hand-derived tasks with a deterministic grader, run on 8 open-weight models. Large models scored 43% from memory and 91% with the rule text, and 93% of wrong answers matched the outdated rules exactly. For post-training, his team used GRPO and LoRA on Gemma-2 2B and reached 55% accuracy against a 25% random baseline. Social Pulse benchmarks a transformer ensemble on 12,284 tweets with confidence intervals and a contamination check.',
+    sources: [S('p-tiebreak', 'Tiebreak'), S('p-grpo', 'Gemma GRPO'), S('p-pulse', 'Social Pulse')] },
   { name: 'best project', keys: ['best', 'proud', 'favourite', 'favorite', 'standout', 'impressive', 'strongest', 'flagship', 'top project'],
     text: "Start with Tiebreak. He found that every frontier open model applies FIFA's outdated tie-break rules, proved it with a deterministic grader instead of an LLM judge, and diagnosed exactly which wrong procedure each model followed. It shows the habit that runs through all his work: measure it, don't assume it.",
     sources: [S('p-tiebreak', 'Tiebreak')] },
@@ -85,13 +85,13 @@ const intents: Intent[] = [
     text: `He is based in Munich, Germany. He speaks English (C1), German (A2–B1), Hindi, Marathi and Konkani. For anything about relocation or work authorisation, ask him directly at ${profile.email}.`,
     sources: [S('about', 'About'), S('contact', 'Contact')] },
   { name: 'computer vision', keys: ['vision', 'computer vision', 'image', 'video', 'detection', 'tracking', 'opencv', 'camera'],
-    text: 'Computer vision is his long-running second track: a stereo-vision smart lock that rejects photos and screens, real-time drowsiness detection, pose tracking at 30+ FPS on a CPU, lane detection for autonomous driving, football player tracking and small-object detection with SAHI.',
-    sources: [S('p-secure', 'Secure AI lock'), S('p-drowsy', 'Drowsiness'), S('p-trainer', 'AI trainer'), S('p-lane', 'Lane detection')] },
+    text: 'Computer vision is his long-running second track: Edge Football Analytics turns match video into tactics on a 4 GB GPU, DrowsyGuard spots tired drivers in the browser, AirTouchpad reads handwriting drawn in the air, LaneVision finds lanes and warns of collisions, and a stereo-vision smart lock rejects photos and screens. DrowsyGuard and AirTouchpad are live.',
+    sources: [S('p-football', 'Football Analytics'), S('p-drowsy', 'DrowsyGuard'), S('p-airtouchpad', 'AirTouchpad'), S('p-lane', 'LaneVision'), S('p-secure', 'Secure AI lock')] },
   { name: 'interests', keys: ['hobby', 'hobbies', 'fun', 'free time', 'outside work', 'interest', 'hike', 'hiking', 'run', 'running', 'travel', 'football', 'blog', 'weekend'],
     text: 'Off the clock he hikes in the Alps, runs, plays and watches football, travels, and writes about his trips on his travel blog.',
     sources: [S('interests', 'Off the clock')] },
   { name: 'live demos', keys: ['demo', 'live', 'try', 'deployed', 'see it working'],
-    text: 'Six apps are live and need no install: the Football Knowledge Graph, Pushback, PatchPilot, MoneyWise, APEX (F1 analytics) and Quillo, a document chat with cited answers. Quillo is behind a sign-in, so email him for access; the rest are open. The links are in the live demos section.',
+    text: `${demos.length} apps are live and need no install: ${demos.map((d) => d.title).join(', ')}. ${demos.filter((d) => d.signIn).map((d) => d.title).join(' and ')} is behind a sign-in, so email him for access; the rest are open. The links are in the live demos section.`,
     sources: [S('demos', 'Live demos')] },
   { name: 'knowledge graphs', keys: ['knowledge graph', 'graph', 'neo4j', 'network'],
     text: "At BMW he builds knowledge graphs that connect multi-source automotive data. In public, his Football Knowledge Graph covers every men's international since 1872 in 120,496 nodes and 421,592 edges, with a tool-calling agent on top. It is live.",

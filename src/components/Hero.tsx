@@ -9,7 +9,7 @@ import { AskConsole } from './AskConsole';
 /** Staggered entrance (CSS, large screens only, so phones paint straight away). */
 const rise = (i: number) => ({ ['--i' as string]: i });
 
-const PHRASES = ['agents that cite their sources.', 'RAG that respects permissions.', 'evals that catch what models get wrong.', 'knowledge graphs for real factories.'];
+const PHRASES = ['agents that cite their sources.', 'RAG that respects permissions.', 'evals that catch what models get wrong.', 'knowledge graphs for real factories.', 'vision models that run in your browser.'];
 
 /** Its own component, so each change re-renders this line and not the map or the chat. */
 function Rotator() {

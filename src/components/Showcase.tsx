@@ -104,11 +104,11 @@ export function Numbers() {
             <span className="t-axis mono" aria-hidden="true"><span>2003</span><span>cumulative edits</span><span>2026</span></span>
           </motion.button>
 
-          <motion.button type="button" className="tile" onClick={() => jump('p-tiebreak')}
+          <motion.button type="button" className="tile" onClick={() => jump('p-permrag')}
             initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.1 }}>
-            <span className="t-k mono">Graded responses</span>
-            <CountUp to={684} />
-            <span className="t-l">across 8 open-weight models, by a deterministic grader. No LLM judge.</span>
+            <span className="t-k mono">Permission RAG · tests</span>
+            <CountUp to={193} />
+            <span className="t-l">test cases on every push. One of them: no unauthorized text reaches a prompt.</span>
             <span className="t-dots" aria-hidden="true">{Array.from({ length: 72 }, (_, i) => <i key={i} />)}</span>
           </motion.button>
 

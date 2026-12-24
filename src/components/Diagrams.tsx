@@ -78,6 +78,35 @@ const diagrams: Record<string, ReactNode> = {
       <text className="dg-note" x="436" y="102" textAnchor="middle">audit log</text>
     </Frame>
   ),
+  'p-costrouter': (
+    <Frame label="RAG Cost Router: a question checks the cache, then a small model answers and a verifier checks it; only weak answers go to the large model">
+      <Flow d="M76 44H98" /><Flow d="M166 44H188" /><Flow d="M264 44H286" /><Flow d="M362 44H418" />
+      <Node x={42} y={44} w={66} label="question" />
+      <Node x={133} y={44} w={66} label="cache" />
+      <Node x={227} y={44} w={74} label="small LLM" />
+      <Node x={325} y={44} w={74} label="verifier" kind="accent" />
+      <path className="dg-edge dash" d="M325 58V84" markerEnd="url(#dg-arrow)" />
+      <path className="dg-edge" d="M362 98H446V62" markerEnd="url(#dg-arrow)" />
+      <Node x={325} y={98} w={74} label="large LLM" />
+      <text className="dg-note" x="278" y="78" textAnchor="middle">not good enough</text>
+      <g className="dg-ok" transform="translate(446,44)"><circle r="14" /><path d="M-6 0l4 4 8-8" /></g>
+    </Frame>
+  ),
+  'p-football': (
+    <Frame label="Edge Football Analytics: video to detection, tracking and a homography that maps players onto a top-down pitch">
+      <Flow d="M68 60H90" /><Flow d="M156 60H178" /><Flow d="M252 60H274" /><Flow d="M358 60H376" />
+      <Node x={38} y={60} w={58} label="video" />
+      <Node x={123} y={60} w={64} label="YOLO26" />
+      <Node x={215} y={60} w={72} label="BoT-SORT" />
+      <Node x={316} y={60} w={82} label="homography" kind="accent" />
+      <g className="dg-pitch" transform="translate(380,30)">
+        <rect width="92" height="60" rx="4" /><path d="M46 0V60M0 18H12V42H0M92 18H80V42H92" /><circle cx="46" cy="30" r="9" />
+        {[[20, 14], [30, 40], [38, 24], [58, 46]].map(([x, y]) => <circle key={x} className="a" cx={x} cy={y} r={3} />)}
+        {[[52, 12], [66, 30], [72, 50], [26, 28]].map(([x, y]) => <circle key={x} className="b" cx={x} cy={y} r={3} />)}
+      </g>
+      <text className="dg-note" x="426" y="104" textAnchor="middle">105 × 68 m</text>
+    </Frame>
+  ),
   'p-grpo': (
     <Frame label="GRPO: the policy samples a group of answers, rewards score format, reasoning and correctness, and the policy is updated">
       <Node x={52} y={60} w={86} label="Gemma 2B" kind="accent" />
