@@ -2,11 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import { useInView } from 'framer-motion';
 import { demos, featured, filters, more, MORE_SHOWN, profile, tiebreakChart, type Filter, type Project } from '../data/content';
 import { Arrow } from './Icons';
-import { Diagram } from './Diagrams';
+import { Diagram, hasDiagram } from './Diagrams';
 import { SectionHead } from './SectionHead';
 
 const all = [...featured, ...more];
 const demoOf = (p: Project) => demos.find((d) => d.id === p.id);
+const hasVisual = (p: Project) => !!demoOf(p) || hasDiagram(p.id);
 const matches = (p: Project, f: Filter) => f === 'all' || p.tags.includes(f);
 const ext = { target: '_blank', rel: 'noopener' } as const;
 
@@ -50,7 +51,7 @@ function Compare() {
   );
 }
 
-/** A featured project: one picture, one sentence. The detail opens on request and always prints in the CV. */
+/** A project card: one picture, one sentence. The detail opens on request and always prints in the CV. */
 function Card({ p, flag }: { p: Project; flag?: boolean }) {
   const [open, setOpen] = useState(false);
   const demo = demoOf(p);
@@ -59,7 +60,7 @@ function Card({ p, flag }: { p: Project; flag?: boolean }) {
     <div className="card-body">
       <span className="kick mono">{p.kicker}</span>
       <h3>{p.title}{url && <a className="print-url" href={url}>{url.replace('https://', '')}</a>}</h3>
-      {p.what && <p className="what">{p.what}</p>}
+      <p className="what">{p.what ?? `${p.line}.`}</p>
       <div className={`detail${open ? ' open' : ''}`} id={`${p.id}-detail`}>
         {p.body.map((b, i) => <p key={i}>{b}</p>)}
         {p.metrics && <div className="metrics">{p.metrics.map((m) => <div key={m.v}><b>{m.v}</b><span>{m.l}</span></div>)}</div>}
@@ -135,15 +136,16 @@ export function Work() {
     };
   }, [filter]);
 
-  const cards = featured.filter((p) => matches(p, filter));
+  // "All" stays short: the featured cards, then a list. A filter goes deep: every match with a picture gets a card.
+  const cards = filter === 'all' ? featured : all.filter((p) => matches(p, filter) && (featured.includes(p) || hasVisual(p)));
   const collapsed = filter === 'all' && !expanded;
-  const rows = collapsed ? more.slice(0, MORE_SHOWN) : more.filter((p) => matches(p, filter));
+  const rows = collapsed ? more.slice(0, MORE_SHOWN) : more.filter((p) => matches(p, filter) && !cards.includes(p));
 
   return (
     <section id="work">
       <div className="wrap">
         <SectionHead n="03" kicker="Selected work" print="Projects" title="Things I’ve built">
-          The {featured.length} projects I’d show you first, then everything else in one line each.
+          The {featured.length} projects I’d show you first, then everything else in one line each. Pick a field to see more.
         </SectionHead>
 
         <div className="filters" role="group" aria-label="Filter projects">
@@ -158,7 +160,7 @@ export function Work() {
 
         {rows.length > 0 && (
           <div className="more">
-            <h3>More projects</h3>
+            <h3>{filter === 'all' ? 'More projects' : 'Also in this area'}</h3>
             <div className="rows">
               {rows.map((p) => <Row key={p.id} p={p} open={openRow === p.id} onToggle={() => setOpenRow(openRow === p.id ? null : p.id)} />)}
             </div>

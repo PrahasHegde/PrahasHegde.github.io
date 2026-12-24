@@ -91,3 +91,57 @@
   .item h4 button{all:unset}
   .item .detail,.item .detail > div{display:inline}
 }
+/* Drawn scenes for projects without a screenshot (Scenes.tsx) */
+@media screen{
+  .visual .diagram.scene{padding:0}
+  .scene svg{width:100%;height:100%}
+  .scene text{font:500 14px var(--mono);fill:var(--muted)}
+  .scene text.on{fill:var(--ink);font-weight:600}
+  .scene .sc-quote text{font:500 18px var(--body);fill:var(--ink)}
+  .scene path{fill:none}
+  .sc-panel{fill:var(--surface);stroke:var(--line-2)}
+  .sc-out{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+  .sc-line,.sc-wire{stroke:var(--line-2);stroke-width:2;stroke-linecap:round}
+  .sc-wire.on{stroke:var(--accent)}
+  .scene ellipse+.sc-line{stroke:var(--ink-2);stroke-width:3}
+  .sc-text{stroke:var(--line-2);stroke-width:4;stroke-linecap:round}
+  .sc-text.on,.sc-arc,.sc-bone.hot{stroke:var(--accent)}
+  .sc-dot{fill:var(--muted)}
+  .sc-joint{fill:var(--accent);stroke:var(--surface);stroke-width:2}
+  .sc-box rect{fill:none}
+  .sc-box path{stroke:var(--accent);stroke-width:3}
+  .sc-box .tag{fill:var(--accent)}
+  .scene .sc-box text{font-size:12px;font-weight:600;fill:var(--surface)}
+  .sc-box.b path{stroke:var(--c-eval)}
+  .sc-box.b .tag{fill:var(--c-eval)}
+  .sc-pitch rect{fill:color-mix(in srgb,var(--live) 12%,transparent)}
+  .sc-pitch *{stroke:color-mix(in srgb,var(--live) 45%,var(--line-2));stroke-width:1.5;fill:none}
+  .scene .sc-zone{fill:color-mix(in srgb,var(--c-cv) 16%,transparent)}
+  .sc-pass{stroke:var(--c-cv);stroke-width:2.5;stroke-dasharray:7 6}
+  .sc-a{fill:var(--c-cv)} .sc-b{fill:var(--c-eval)}
+  .sc-trail{stroke-width:4;stroke-linecap:round;opacity:.35}
+  .sc-trail.a{stroke:var(--c-cv)} .sc-trail.b{stroke:var(--c-eval)}
+  .sc-ball{fill:#fff;stroke:#111;stroke-width:1.5}
+  .sc-depth{fill:var(--c-cv);fill-opacity:.2}
+  .sc-flat{fill:var(--bg-2);stroke:var(--line-2)}
+  .sc-face,.sc-latent{fill:var(--c-cv);fill-opacity:.22}
+  .sc-yes circle{fill:#15803D} .sc-no circle{fill:#B91C1C}
+  .sc-yes path,.sc-no path{stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+  .scene .sc-hill{fill:color-mix(in srgb,var(--muted) 22%,transparent)}
+  .scene .sc-ground{fill:color-mix(in srgb,var(--live) 9%,transparent)}
+  .scene .sc-road{fill:color-mix(in srgb,var(--muted) 32%,var(--bg-2))}
+  .scene .sc-lane{fill:color-mix(in srgb,var(--live) 40%,transparent)}
+  .sc-edge{stroke:var(--live);stroke-width:4}
+  .sc-dash{stroke:var(--surface);stroke-width:4;stroke-dasharray:16 14}
+  .scene .sc-car path{fill:var(--ink-2)} .scene .sc-car .glass{fill:var(--bg-2)}
+  .sc-film{fill:#0C1016;stroke:var(--line-2)}
+  .scene .sc-lung{fill:#2A3441} .sc-rib{stroke:#A9B7C6;stroke-width:5;stroke-linecap:round;opacity:.5}
+  .sc-spine{stroke:#C6D1DC;stroke-width:9;stroke-dasharray:9 4;opacity:.65}
+  .sc-pole{stroke:var(--muted);stroke-width:8}
+  .sc-sign{fill:#fff;stroke:#C81E1E;stroke-width:13}
+  .scene .sc-50{font:700 50px var(--body);fill:#111}
+  .sc-track{fill:var(--line)} .sc-fill{fill:var(--accent)} .sc-fill.dim{fill:var(--muted);opacity:.6}
+  .sc-bone{stroke:var(--line-2);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+  .sc-arc{stroke-width:3} .sc-bell{stroke:var(--ink-2);stroke-width:7;stroke-linecap:round}
+  .sc-pos{fill:color-mix(in srgb,var(--live) 26%,transparent)} .sc-neg{fill:color-mix(in srgb,#DC2626 24%,transparent)}
+}

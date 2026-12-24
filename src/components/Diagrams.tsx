@@ -1,6 +1,7 @@
 // Small animated architecture diagrams for the featured project cards.
 // Each one shows how the system actually works, in the project's own terms.
 import type { ReactNode } from 'react';
+import { hasScene, sceneOf } from './Scenes';
 
 const Node = ({ x, y, w = 74, label, kind = '' }: { x: number; y: number; w?: number; label: string; kind?: string }) => (
   <g className={`dg-node ${kind}`} transform={`translate(${x},${y})`}>
@@ -92,21 +93,6 @@ const diagrams: Record<string, ReactNode> = {
       <g className="dg-ok" transform="translate(446,44)"><circle r="14" /><path d="M-6 0l4 4 8-8" /></g>
     </Frame>
   ),
-  'p-football': (
-    <Frame label="Edge Football Analytics: video to detection, tracking and a homography that maps players onto a top-down pitch">
-      <Flow d="M68 60H90" /><Flow d="M156 60H178" /><Flow d="M252 60H274" /><Flow d="M358 60H376" />
-      <Node x={38} y={60} w={58} label="video" />
-      <Node x={123} y={60} w={64} label="YOLO26" />
-      <Node x={215} y={60} w={72} label="BoT-SORT" />
-      <Node x={316} y={60} w={82} label="homography" kind="accent" />
-      <g className="dg-pitch" transform="translate(380,30)">
-        <rect width="92" height="60" rx="4" /><path d="M46 0V60M0 18H12V42H0M92 18H80V42H92" /><circle cx="46" cy="30" r="9" />
-        {[[20, 14], [30, 40], [38, 24], [58, 46]].map(([x, y]) => <circle key={x} className="a" cx={x} cy={y} r={3} />)}
-        {[[52, 12], [66, 30], [72, 50], [26, 28]].map(([x, y]) => <circle key={x} className="b" cx={x} cy={y} r={3} />)}
-      </g>
-      <text className="dg-note" x="426" y="104" textAnchor="middle">105 × 68 m</text>
-    </Frame>
-  ),
   'p-grpo': (
     <Frame label="GRPO: the policy samples a group of answers, rewards score format, reasoning and correctness, and the policy is updated">
       <Node x={52} y={60} w={86} label="Gemma 2B" kind="accent" />
@@ -129,6 +115,7 @@ const diagrams: Record<string, ReactNode> = {
   ),
 };
 
+export const hasDiagram = (id: string) => id in diagrams || hasScene(id);
 export function Diagram({ id }: { id: string }) {
-  return diagrams[id] ?? null;
+  return diagrams[id] ?? sceneOf(id);
 }
