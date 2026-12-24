@@ -1,6 +1,6 @@
 /* =====================================================================
    Showcase layer: embedding field, kinetic headline, manifesto,
-   numbers bento and architecture diagrams. Uses palette.css tokens.
+   and architecture diagrams. Uses palette.css tokens.
    ===================================================================== */
 
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
@@ -32,52 +32,11 @@
 .m-quote + .m-quote{padding-left:clamp(28px,4vw,72px);border-left:1px solid var(--line-2)}
 @media (min-width:861px){.m-quote + .m-quote .m-text{max-width:3.8em}} /* two lines, like the first quote */
 @media (max-width:860px){.manifesto{padding:72px 0}.manifesto .wrap{grid-template-columns:1fr;gap:44px}.m-quote + .m-quote{padding:44px 0 0;border-left:0;border-top:1px solid var(--line-2)}}
-main > section.manifesto,main > section.numbers,main > section.numbers + section{border-top:0}
+main > section.manifesto{border-top:0}
 .m-kicker{color:var(--accent);margin:0 0 22px}
 .m-kicker .slash{opacity:.55}
 .m-text{font-family:var(--display);font-weight:700;font-size:clamp(36px,4.3vw,68px);line-height:1.06;letter-spacing:-.035em;color:var(--ink);text-wrap:balance}
 .m-text .em{color:var(--accent)}
-
-/* ---------- numbers bento ---------- */
-.numbers{padding:48px 0 40px}
-.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(190px,auto);gap:14px}
-.tile{all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;gap:8px;padding:22px 22px 20px;border-radius:20px;background:var(--glass);border:1px solid var(--glass-line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:var(--shadow);cursor:pointer;overflow:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .2s}
-.tile:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
-.tile:focus-visible{outline:2.5px solid var(--accent);outline-offset:3px}
-.tile::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),var(--glow),transparent 45%)}
-.tile:hover::after{opacity:1}
-.t-big{grid-column:span 2;grid-row:span 2;padding:30px}
-.t-wide{grid-column:span 2}
-.t-k{color:var(--muted);font-size:11.5px}
-.num{font-family:var(--display);font-weight:800;font-size:clamp(40px,4.4vw,58px);line-height:1;letter-spacing:-.04em;color:var(--ink);font-variant-numeric:tabular-nums}
-.t-big .num{font-size:clamp(72px,9vw,128px);color:var(--accent)}
-.t-row{display:flex;align-items:flex-end;gap:16px}
-.t-vs{font-family:var(--display);font-size:22px;color:var(--muted);padding-bottom:14px}
-.t-vs b{color:var(--ink)}
-.t-l{color:var(--ink-2);font-size:14.5px;line-height:1.45;max-width:36ch}
-.t-big .t-l{font-size:16.5px;max-width:40ch}
-.t-bars{display:grid;gap:16px;margin-top:auto;padding-top:24px}
-.t-bars small{display:block;margin-bottom:7px;color:var(--muted);font-size:13.5px}
-.t-bars i{display:block;width:var(--w);height:22px;border-radius:4px 8px 8px 4px;background:var(--accent);transform-origin:left;animation:grow 1.2s cubic-bezier(.2,.8,.2,1) both}
-.t-bars i.muted{background:color-mix(in srgb,var(--muted) 45%,transparent)}
-@keyframes grow{from{transform:scaleX(0)}}
-.t-spark{display:flex;align-items:flex-end;gap:4px;height:46px;margin-top:auto}
-.t-spark i{flex:1;height:var(--h);border-radius:3px 3px 1px 1px;background:linear-gradient(to top,color-mix(in srgb,var(--accent) 35%,transparent),var(--accent))}
-.t-axis{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;text-transform:none}
-.t-dots{display:grid;grid-template-columns:repeat(18,1fr);gap:4px;margin-top:auto}
-.t-dots i{aspect-ratio:1;border-radius:50%;background:color-mix(in srgb,var(--accent) 55%,transparent)}
-.t-dots i:nth-child(3n){background:color-mix(in srgb,var(--accent) 25%,transparent)}
-.t-ring{width:46px;height:46px;margin-bottom:6px;transform:rotate(-90deg)}
-.t-ring circle{fill:none;stroke-width:4;stroke:var(--line)}
-.t-ring .base{stroke:color-mix(in srgb,var(--muted) 55%,transparent)}
-.t-ring .val{stroke:var(--accent);stroke-linecap:round}
-.t-seg{display:flex;gap:3px;height:10px;margin-top:auto;border-radius:6px;overflow:hidden}
-.t-seg i{display:block;height:100%}
-.t-legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--muted)}
-.t-legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
-@media (max-width:980px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.t-big{grid-row:span 1}}
-.t-full{grid-column:1/-1}
-@media (max-width:560px){.bento{gap:10px}.t-big,.t-wide{grid-column:1/-1}.t-dots{display:none!important}}
 
 /* ---------- architecture diagrams ---------- */
 .diagram{margin:2px 0 18px;padding:10px 6px;border-radius:14px;border:1px solid var(--glass-line);
@@ -118,45 +77,6 @@ main > section.manifesto,main > section.numbers,main > section.numbers + section
 }
 
 /* ---------- print ---------- */
-/* ---------- live demos ---------- */
-.demos{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
-.demo{grid-column:span 4;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;background:var(--surface);overflow:hidden}
-.demo-shot{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line);background:var(--bg-2)}
-.demo-shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.demo:hover .demo-shot img{transform:scale(1.025)}
-.demo-live{position:absolute;right:12px;bottom:12px;display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;font-size:12.5px;font-weight:600;line-height:1}
-.demo-live i{width:7px;height:7px;border-radius:50%;background:#4ADE80}
-.demo-body{display:flex;flex-direction:column;flex:1;padding:20px 22px 22px}
-.demo h3{font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:-.02em;line-height:1.15;margin:0 0 8px}
-.demo p{margin:0 0 10px;color:var(--ink-2);font-size:16px;text-wrap:pretty}
-.demo .demo-try{flex:1;margin-bottom:18px;font-size:14.5px;color:var(--muted)}
-.demo-try b{color:var(--ink);font-weight:600}
-.demo-try a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:3px}
-.demo-try a:hover{color:var(--accent);text-decoration-color:var(--accent)}
-.demo-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
-.demo-links .btn{padding:9px 15px;font-size:14.5px}
-.demo-links .btn svg{width:15px;height:15px}
-.demo-links > a:not(.btn),.demo-links > button{padding:6px 0;border:0;background:none;color:var(--ink);font:600 14.5px var(--body);text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:4px;cursor:pointer}
-.demo-links > a:not(.btn):hover,.demo-links > button:hover{text-decoration-color:var(--accent);color:var(--accent)}
-@media (min-width:981px){
-  .demo.mini{grid-column:span 3}
-  .demo.mini .demo-body{padding:16px 18px 18px}
-  .demo.mini h3{font-size:19px}
-  .demo.mini p{font-size:15px}
-  .demo.mini .demo-try{font-size:14px;margin-bottom:14px}
-  .demo.mini .demo-links{gap:6px 12px}
-  .demo.mini .demo-links .btn{padding:8px 12px;font-size:14px}
-  .demo.mini .demo-links .btn svg{display:none}
-  .demo.mini .demo-links > a:not(.btn),.demo.mini .demo-links > button{font-size:14px}
-}
-@media (max-width:980px){.demo{grid-column:span 6}}
-/* phones: swipe sideways; the next card peeks in */
-@media (max-width:640px){
-  .demos{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*clamp(16px,4.4vw,24px));padding:0 clamp(16px,4.4vw,24px) 8px;scroll-padding:0 clamp(16px,4.4vw,24px);scrollbar-width:none}
-  .demos::-webkit-scrollbar{display:none}
-  .demo{flex:0 0 86%;scroll-snap-align:start}
-}
-
 /* ---------- role fit ---------- */
 main > section#fit{border-top:0;padding-top:0;scroll-margin-top:100px}
 .fit{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);border:1px solid var(--line);border-radius:22px;background:var(--surface);overflow:hidden}
@@ -182,14 +102,14 @@ main > section#fit{border-top:0;padding-top:0;scroll-margin-top:100px}
 .show-all{margin-top:28px}
 
 @media print{
-  #demos,#fit,.show-all,.item.extra,.no-print{display:none!important}
+  #fit,.show-all,.item.extra,.no-print{display:none!important}
   .sec-head h2 .print-only{display:inline}
   html .hero{padding:0!important}
   html .hero h1{font-size:24pt}
   html main > section{padding:7pt 0 0!important}
   html .card .top{display:none}
   html .card p,html .item p,html .about .text p,html .skill li,html .timeline .body > ul:not(.stack){font-size:9pt;line-height:1.32}
-  .embed-field,.lede-kinetic,.manifesto,.numbers,.diagram{display:none!important}
+  .embed-field,.lede-kinetic,.manifesto,.diagram{display:none!important}
   .lede-static{position:static!important;width:auto;height:auto;clip:auto;white-space:normal;overflow:visible}
 }
 
@@ -205,21 +125,15 @@ main > section#fit{border-top:0;padding-top:0;scroll-margin-top:100px}
   .tabs button{min-height:40px}
   .chip,.ask-sugs button{min-height:40px}
   .cite{min-height:36px}
-  .demo-links .btn{min-height:44px}
-  .demo-links > a:not(.btn),.demo-links > button,.links a,.facts .elsewhere a,.foot a{min-height:44px;display:inline-flex;align-items:center}
+  .links a,.facts .elsewhere a,.foot a{min-height:44px;display:inline-flex;align-items:center}
   .links a{background-position:0 calc(100% - 9px)}
   .copy{min-height:44px}
   .ask-input input,.cmdk input{font-size:16px} /* below 16px iOS zooms the page on focus */
   .ask-input button{width:44px;height:44px}
 }
 @media (max-width:640px){
-  #demos{overflow-x:clip} /* the swipe row must not widen the page */
   .focus-card button{min-height:44px}
   .portrait{max-width:none}
-  .demo-links{gap:8px 13px}
-  .demo-links .btn svg{display:none}
   .m-text{font-size:min(8vw,44px)} /* each sentence fits on one line */
   .portrait figcaption{text-wrap:balance}
-  .demo-links .btn{padding:9px 13px;font-size:14px}
-  .demo-links > a:not(.btn),.demo-links > button{font-size:14px}
 }

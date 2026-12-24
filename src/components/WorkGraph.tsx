@@ -22,31 +22,23 @@ const HUBS: { id: Hue; label: string; ang: number }[] = [
   { id: 'cv', label: 'Computer vision', ang: 121 },
 ];
 
-// Projects and roles: which focus areas they connect to, and where they sit.
+// The main projects and roles (not all of them): which focus areas they connect to, and where they sit.
 const LEAVES: { id: string; label: string; hubs: Hue[]; ang: number; target: string; desc: string }[] = [
-  { id: 'f1', label: 'F1 analytics', hubs: ['data'], ang: 169, target: 'p-f1', desc: 'Live race analytics for any session since 2023' },
-  { id: 'kg', label: 'Plant graphs', hubs: ['data'], ang: 180, target: 'p-kg', desc: 'Connecting multi-source automotive data' },
-  { id: 'footballkg', label: 'Football graph', hubs: ['data', 'agents'], ang: 192, target: 'p-footballkg', desc: 'Live: 120,496 nodes of football history, with an AI agent' },
+  { id: 'footballkg', label: 'Football graph', hubs: ['data', 'agents'], ang: 182, target: 'p-footballkg', desc: 'Live: 120,496 nodes of football history, with an AI agent' },
   { id: 'bmw', label: 'BMW Group', hubs: ['data', 'rag'], ang: 206, target: 'x-bmw', desc: 'AI Intern: knowledge graphs, LLM and RAG for plants' },
-  { id: 'lessons', label: 'Lessons Learned', hubs: ['data', 'rag'], ang: 222, target: 'p-lessons', desc: 'LLM platform for manufacturing quality issues' },
-  { id: 'wiki', label: 'WikiPilot', hubs: ['rag', 'data'], ang: 238, target: 'p-wikipilot', desc: 'Time-travel RAG over 862,076 Wikipedia versions' },
-  { id: 'career', label: 'CareerForge', hubs: ['rag'], ang: 255, target: 'p-careerforge', desc: 'RAG resume matching with a skill-gap graph' },
-  { id: 'prag', label: 'Permission RAG', hubs: ['rag'], ang: 272, target: 'p-permrag', desc: 'Live: retrieval filtered by identity, with a tamper-evident audit log' },
-  { id: 'quillo', label: 'Quillo', hubs: ['rag', 'data'], ang: 288, target: 'p-quillo', desc: 'Cited answers from your documents, SQL for your spreadsheets' },
-  { id: 'router', label: 'Cost Router', hubs: ['rag'], ang: 302, target: 'p-costrouter', desc: 'Half the cost of the large model, with the trade-off measured' },
-  { id: 'vidsum', label: 'VidSum', hubs: ['rag'], ang: 314, target: 'p-vidsum', desc: 'Live: video summaries where every point links to its moment' },
-  { id: 'push', label: 'Pushback', hubs: ['agents', 'rag'], ang: 326, target: 'p-pushback', desc: 'Checks unfair letters claim by claim against current law' },
-  { id: 'money', label: 'MoneyWise', hubs: ['agents'], ang: 342, target: 'p-moneywise', desc: 'Tool-calling agent over your own transactions' },
+  { id: 'wiki', label: 'WikiPilot', hubs: ['rag', 'data'], ang: 236, target: 'p-wikipilot', desc: 'Time-travel RAG over 862,076 Wikipedia versions' },
+  { id: 'prag', label: 'Permission RAG', hubs: ['rag'], ang: 267, target: 'p-permrag', desc: 'Live: retrieval filtered by identity, with a tamper-evident audit log' },
+  { id: 'router', label: 'Cost Router', hubs: ['rag'], ang: 296, target: 'p-costrouter', desc: 'Half the cost of the large model, with the trade-off measured' },
+  { id: 'push', label: 'Pushback', hubs: ['agents', 'rag'], ang: 319, target: 'p-pushback', desc: 'Checks unfair letters claim by claim against current law' },
+  { id: 'money', label: 'MoneyWise', hubs: ['agents'], ang: 341, target: 'p-moneywise', desc: 'Tool-calling agent over your own transactions' },
   { id: 'patch', label: 'PatchPilot', hubs: ['agents', 'eval'], ang: 3, target: 'p-patchpilot', desc: 'Planner + coder agents, verified by independent pytest runs' },
-  { id: 'grpo', label: 'Gemma GRPO', hubs: ['eval'], ang: 21, target: 'p-grpo', desc: 'Post-training a 2B model to reason: 55% vs 25% baseline' },
-  { id: 'tiebreak', label: 'Tiebreak eval', hubs: ['eval'], ang: 39, target: 'p-tiebreak', desc: '8 models, 684 graded answers: 43% from memory, 91% with the rules' },
-  { id: 'pulse', label: 'Social Pulse', hubs: ['eval'], ang: 56, target: 'p-pulse', desc: 'Transformer ensemble, benchmarked on 12,284 tweets' },
-  { id: 'air', label: 'AirTouchpad', hubs: ['cv'], ang: 72, target: 'p-airtouchpad', desc: 'Live: handwriting in the air, read by CNNs in your browser' },
-  { id: 'secure', label: 'Secure AI lock', hubs: ['cv'], ang: 88, target: 'p-secure', desc: 'Stereo-vision anti-spoofing smart lock' },
-  { id: 'drowsy', label: 'DrowsyGuard', hubs: ['cv'], ang: 103, target: 'p-drowsy', desc: 'Live: driver fatigue detection in the browser' },
-  { id: 'trainer', label: 'AI trainer', hubs: ['cv'], ang: 121, target: 'p-trainer', desc: 'Pose tracking at 30+ FPS on CPU' },
-  { id: 'lane', label: 'LaneVision', hubs: ['cv'], ang: 139, target: 'p-lane', desc: 'Lanes, traffic and collision warnings from ordinary video' },
-  { id: 'football', label: 'Football vision', hubs: ['cv'], ang: 157, target: 'p-football', desc: 'Player tracking and tactical analysis from match video' },
+  { id: 'grpo', label: 'Gemma GRPO', hubs: ['eval'], ang: 23, target: 'p-grpo', desc: 'Post-training a 2B model to reason: 55% vs 25% baseline' },
+  { id: 'tiebreak', label: 'Tiebreak eval', hubs: ['eval'], ang: 43, target: 'p-tiebreak', desc: '8 models, 684 graded answers: 43% from memory, 91% with the rules' },
+  { id: 'pulse', label: 'Social Pulse', hubs: ['eval'], ang: 63, target: 'p-pulse', desc: 'Transformer ensemble, benchmarked on 12,284 tweets' },
+  { id: 'air', label: 'AirTouchpad', hubs: ['cv'], ang: 87, target: 'p-airtouchpad', desc: 'Live: handwriting in the air, read by CNNs in your browser' },
+  { id: 'secure', label: 'Secure AI lock', hubs: ['cv'], ang: 110, target: 'p-secure', desc: 'Stereo-vision anti-spoofing smart lock' },
+  { id: 'drowsy', label: 'DrowsyGuard', hubs: ['cv'], ang: 134, target: 'p-drowsy', desc: 'Live: driver fatigue detection in the browser' },
+  { id: 'football', label: 'Football vision', hubs: ['cv'], ang: 158, target: 'p-football', desc: 'Player tracking and tactical analysis from match video' },
 ];
 
 const rad = (a: number) => (a * Math.PI) / 180;
@@ -169,7 +161,7 @@ export function WorkGraph() {
   const f = focus ? byId[focus] : null;
   const note = f
     ? f.desc ? <><b>{f.label}</b>: {f.desc}</>
-      : f.kind === 'hub' ? <><b>{f.label}</b>: {nb[f.id].size - 2} projects and roles. {touch ? 'Tap again' : 'Click'} to see the projects.</>
+      : f.kind === 'hub' ? <><b>{f.label}</b>: {touch ? 'tap again' : 'click'} to see every project in this area.</>
       : touch ? TOUCH_NOTE : DEFAULT_NOTE
     : touch ? TOUCH_NOTE : DEFAULT_NOTE;
 

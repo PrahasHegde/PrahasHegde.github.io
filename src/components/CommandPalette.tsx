@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { experience, featured, more, profile } from '../data/content';
-import { copyEmail, copySummary, jump, mailto, printCV, toggleTheme } from '../lib/ui';
+import { copyEmail, copySummary, jump, mailto, printCV, showWork, toggleTheme } from '../lib/ui';
 
 type Cmd = { t: string; g: string; k?: string; run: () => void };
 
@@ -21,8 +21,9 @@ export function CommandPalette({ open, setOpen }: { open: boolean; setOpen: (v: 
     { t: 'Save CV as PDF', g: 'Action', run: printCV },
     { t: 'Ask my portfolio', g: 'Action', run: () => { setTimeout(() => window.dispatchEvent(new Event('portfolio:ask')), 0); } },
     { t: 'Switch light / dark theme', g: 'Action', run: toggleTheme },
-    ...[['demos', 'Live demos'], ['fit', 'What are you hiring for?'], ['experience', 'Experience'], ['work', 'Selected work'], ['skills', 'Skills'], ['about', 'About'], ['interests', 'Beyond work'], ['contact', 'Contact']]
+    ...[['experience', 'Experience'], ['work', 'Selected work'], ['fit', 'What are you hiring for?'], ['skills', 'Skills'], ['about', 'About'], ['interests', 'Beyond work'], ['contact', 'Contact']]
       .map(([id, t]) => ({ t, g: 'Section', run: () => jump(id) })),
+    { t: 'Live demos', g: 'Section', run: () => showWork('live') },
     { t: 'GitHub', g: 'Link', run: go(profile.github) },
     { t: 'LinkedIn', g: 'Link', run: go(profile.linkedin) },
     { t: 'Kaggle', g: 'Link', run: go(profile.kaggle) },

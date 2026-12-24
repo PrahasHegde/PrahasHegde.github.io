@@ -1,0 +1,91 @@
+/* =====================================================================
+   Projects: a few picture-led cards, then one line per project.
+   Loaded last.
+   ===================================================================== */
+.live{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;line-height:1;white-space:nowrap}
+.live i{width:7px;height:7px;border-radius:50%;background:#22C55E}
+.try{color:var(--muted)}
+.try b{color:var(--ink);font-weight:600}
+.try a{color:var(--ink);text-underline-offset:3px}
+
+@media screen{
+  #work{overflow-x:clip}
+  .cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start}
+  .card,.card.flag{padding:0;overflow:hidden;box-shadow:none;border:1px solid var(--line);background:var(--surface);backdrop-filter:none;-webkit-backdrop-filter:none}
+  .card::after{display:none}
+  .card-body{display:flex;flex-direction:column;padding:22px 24px 24px}
+  .card .kick{color:var(--muted);font-size:11px;margin-bottom:8px}
+  .card h3{font-size:23px;margin:0 0 8px}
+  .card .what{font-family:var(--body);font-weight:400;font-size:16px;line-height:1.5;min-height:3em;margin:0 0 18px}
+  .card p{font-size:15.5px}
+  .card.flag{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0;align-items:stretch}
+  .card.flag .card-body{padding:40px;justify-content:center}
+  .card.flag h3{font-size:clamp(30px,3.2vw,40px)}
+  .card.flag .what{font-size:19px;min-height:0;max-width:34ch}
+  .card.flag .compare{align-self:stretch;display:flex;flex-direction:column;justify-content:center;border:0;border-left:1px solid var(--line);border-radius:0;padding:40px;background:var(--bg-2)}
+  .card.flag .bar-row:last-child{margin:0}
+
+  .visual{position:relative;aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line);background:var(--bg-2)}
+  .visual a{display:block;height:100%}
+  .visual img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+  .card:hover .visual img{transform:scale(1.02)}
+  .visual .live{position:absolute;left:14px;bottom:14px;padding:6px 10px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff}
+  .visual .diagram{height:100%;margin:0;padding:12px;border:0;border-radius:0;display:grid;align-items:center}
+
+  .detail{display:none}
+  .card .detail.open{display:block}
+  .card-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+  .card-foot .links{margin:0}
+  .toggle{margin-left:auto;padding:4px 0;border:0;background:none;color:var(--muted);font:500 14.5px var(--body);cursor:pointer}
+  .toggle:hover{color:var(--ink)}
+
+  .more{margin-top:72px}
+  .more h3{margin-bottom:18px}
+  .rows{border-bottom:1px solid var(--line)}
+  .item{display:grid;grid-template-columns:minmax(0,18em) minmax(0,1fr) 5em 12px;align-items:center;gap:0 24px;padding:0;position:relative}
+  .item h4{margin:0;font-size:17px}
+  .item h4 button{all:unset;display:block;padding:17px 0;cursor:pointer}
+  .item h4 button::after{content:"";position:absolute;left:0;right:0;top:0;height:56px}
+  .item h4 button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .item:hover h4,.item.open h4{color:var(--accent)}
+  .item .line{color:var(--muted);font-size:15.5px}
+  .item .live{color:var(--ink-2)}
+  .chev{width:8px;height:8px;border-right:1.6px solid var(--muted);border-bottom:1.6px solid var(--muted);transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+  .item.open .chev{transform:translateY(2px) rotate(-135deg)}
+  .item.open .detail{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:start;padding:4px 0 32px}
+  .item .detail p{max-width:66ch}
+  .item .detail img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+}
+@media screen and (max-width:980px){
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card.flag{grid-template-columns:1fr}
+  .card.flag .card-body,.card.flag .compare{padding:28px}
+  .card.flag .compare{border-left:0;border-top:1px solid var(--line)}
+}
+@media screen and (max-width:760px){
+  .cards{grid-template-columns:1fr;gap:18px}
+  .card .what{min-height:0}
+  .card .diagram{display:grid}
+  .toggle{min-height:44px}
+  .card-body,.card.flag .card-body,.card.flag .compare{padding:20px}
+  .card-foot,.card-foot .links{gap:0 12px}
+  .card-foot a,.toggle{font-size:14px}
+  .item{grid-template-columns:minmax(0,1fr) auto 12px;gap:0 14px;padding:15px 0}
+  .item h4 button{padding:0}
+  .item h4 button::after{height:100%;max-height:76px}
+  .item .line{grid-row:2;grid-column:1/-1;font-size:14.5px;margin-top:3px}
+  .item.open .detail{grid-template-columns:1fr;gap:18px;padding:14px 0 12px}
+  .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*clamp(16px,4.4vw,24px));padding-inline:clamp(16px,4.4vw,24px)}
+  .filters::-webkit-scrollbar{display:none}
+  .chip{flex:none}
+}
+@media print{
+  @page{margin:11mm 13mm}
+  html .card,html .card.flag{padding-bottom:4pt}
+  html .stack{margin-bottom:0}
+  html .metrics{margin:0}
+  html .item p,html .skill li{line-height:1.28}
+  .kick,.item .line,.state,.chev,.toggle,.visual,.card-foot,.try,.item .detail img{display:none!important}
+  .item h4 button{all:unset}
+  .item .detail,.item .detail > div{display:inline}
+}

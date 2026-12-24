@@ -6,6 +6,7 @@ import './styles.css';
 import './v3.css';
 import './palette.css';
 import './showcase.css';
+import './work.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

@@ -5,8 +5,8 @@ import { Hero } from './components/Hero';
 import { Work } from './components/Work';
 import { About, Contact, Experience, Interests, Skills } from './components/Sections';
 import { CommandPalette } from './components/CommandPalette';
-import { Manifesto, Numbers } from './components/Showcase';
-import { Demos, RoleFit } from './components/Recruiter';
+import { Manifesto } from './components/Showcase';
+import { RoleFit } from './components/Recruiter';
 
 function Toast() {
   const [msg, setMsg] = useState('');
@@ -35,7 +35,7 @@ function ScrollProgress() {
 function useSpotlight() {
   useEffect(() => {
     if (!window.matchMedia('(hover: hover)').matches) return;
-    const SEL = '.card, .skill, .interest, .panel-win, .glance .cell, .tile';
+    const SEL = '.card, .skill, .interest, .panel-win, .glance .cell';
     const on = (e: PointerEvent) => {
       const el = (e.target as Element | null)?.closest?.(SEL) as HTMLElement | null;
       if (!el) return;
@@ -84,11 +84,9 @@ export default function App() {
       <main>
         <Hero />
         {rest && <>
-        <Demos />
-        <RoleFit />
         <Experience />
-        <Numbers />
         <Work />
+        <RoleFit />
         <Skills />
         <Manifesto />
         <About />

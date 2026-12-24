@@ -16,7 +16,9 @@ Components in `src/components/` only handle layout and behaviour.
 
 ## Features
 
-- **Live demos** (`demos`) and **What are you hiring for?** (`fits`), both in `content.tsx`. Screenshots live in `public/demos/` as `name.webp` (1200×750) plus `name-720.webp` (720×450) for phones. The first `DEMOS_LARGE` get a big card, the rest a compact one.
+- **Projects:** `featured` are the large cards; `more` is the one-line list (`line` is its summary, the rest opens on click).
+- **Live demos** (`demos`) add a Live badge, screenshot and tip to a project. Screenshots live in `public/demos/` as `name.webp` (1200×750) plus `name-720.webp` (720×450).
+- **What are you hiring for?** (`fits`): proof for each role.
 - The first `MORE_SHOWN` entries of `more` are visible by default and printed in the PDF CV; the rest sit behind a button.
 - **Copy summary for a colleague** (contact section): a plain-text candidate summary for an email or ATS.
 - **Map of my work** (hero, default tab): an interactive, draggable map. Click a project or role to open it,

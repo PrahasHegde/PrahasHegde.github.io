@@ -1,4 +1,4 @@
-import { educationText, glance, languagesText, profile, type Tag } from '../data/content';
+import { educationText, glance, languagesText, profile, type Filter } from '../data/content';
 
 export const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -29,8 +29,8 @@ export function jump(id: string) {
   );
 }
 
-/** Scroll to the project list, filtered to one focus area. */
-export function showWork(tag: Tag) {
+/** Scroll to the project list, filtered to one focus area or to live demos. */
+export function showWork(tag: Filter) {
   window.dispatchEvent(new CustomEvent('portfolio:filter', { detail: tag }));
   jump('work');
 }

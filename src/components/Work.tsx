@@ -1,38 +1,34 @@
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, LayoutGroup, motion, useInView } from 'framer-motion';
-import { featured, filters, more, MORE_SHOWN, tiebreakChart, type Project, type Tag } from '../data/content';
+import { useInView } from 'framer-motion';
+import { demos, featured, filters, more, MORE_SHOWN, profile, tiebreakChart, type Filter, type Project } from '../data/content';
 import { Arrow } from './Icons';
 import { Diagram } from './Diagrams';
 import { SectionHead } from './SectionHead';
-import { Reveal } from './Reveal';
 
-type Filter = 'all' | Tag;
 const all = [...featured, ...more];
-const matches = (p: Project, f: Filter) => f === 'all' || p.tags.includes(f);
-const ease = [0.2, 0.8, 0.2, 1] as const;
+const demoOf = (p: Project) => demos.find((d) => d.id === p.id);
+const matches = (p: Project, f: Filter) => f === 'all' || (f === 'live' ? !!demoOf(p) : p.tags.includes(f));
+const ext = { target: '_blank', rel: 'noopener' } as const;
 
-function Top({ p }: { p: Project }) {
-  return (
-    <div className="top mono">
-      <span className="tag-dot" style={{ ['--dot' as string]: `var(--c-${p.hue})` }}>{p.kicker}</span>
-      <span>{p.when}</span>
-    </div>
-  );
-}
-
-function Links({ p, arrow }: { p: Project; arrow?: boolean }) {
+function Links({ p }: { p: Project }) {
   if (!p.links?.length) return p.note ? <div className="note">{p.note}</div> : null;
   return (
     <div className="links">
-      {p.links.map((l) => (
-        <a key={l.href} href={l.href}>{l.label}{arrow && <Arrow />}</a>
-      ))}
+      {p.links.map((l) => <a key={l.href} href={l.href} {...ext} aria-label={`${l.label}: ${p.title} (new tab)`}>{l.label}<Arrow /></a>)}
     </div>
   );
 }
 
-function Stack({ items }: { items?: string[] }) {
-  return items?.length ? <ul className="stack">{items.map((s) => <li key={s}>{s}</li>)}</ul> : null;
+function TryThis({ p }: { p: Project }) {
+  const d = demoOf(p);
+  if (!d) return null;
+  return d.signIn
+    ? <p className="try"><b>Private workspace:</b> <a href={`mailto:${profile.email}?subject=${encodeURIComponent(`Access to ${d.title}`)}`}>email me for access</a>, then {d.tryThis}.</p>
+    : <p className="try"><b>Try this:</b> {d.tryThis}.</p>;
+}
+
+function Shot({ src, sizes }: { src: string; sizes: string }) {
+  return <img src={src} srcSet={`${src.replace('.webp', '-720.webp')} 720w, ${src} 1200w`} sizes={sizes} alt="" decoding="async" width={1200} height={750} loading="lazy" />;
 }
 
 function Compare() {
@@ -50,77 +46,81 @@ function Compare() {
           </div>
         </div>
       ))}
-      <p className="cmp-foot">{tiebreakChart.foot}</p>
     </div>
   );
 }
 
+/** A featured project: one picture, one sentence. The detail opens on request and always prints in the CV. */
 function Card({ p, flag }: { p: Project; flag?: boolean }) {
+  const [open, setOpen] = useState(false);
+  const demo = demoOf(p);
   const main = (
-    <>
-      <Top p={p} />
-      {!flag && <Diagram id={p.id} />}
+    <div className="card-body">
+      <span className="kick mono">{p.kicker}</span>
       <h3>{p.title}</h3>
       {p.what && <p className="what">{p.what}</p>}
-      {p.body.map((b, i) => <p key={i} className={!p.metrics && i === p.body.length - 1 ? 'grow' : undefined}>{b}</p>)}
-      {p.metrics && (
-        <div className="metrics grow">
-          {p.metrics.map((m) => <div key={m.v}><b>{m.v}</b><span>{m.l}</span></div>)}
-        </div>
-      )}
-      <Stack items={p.stack} />
-      <Links p={p} arrow />
-    </>
+      <div className={`detail${open ? ' open' : ''}`} id={`${p.id}-detail`}>
+        {p.body.map((b, i) => <p key={i}>{b}</p>)}
+        {p.metrics && <div className="metrics">{p.metrics.map((m) => <div key={m.v}><b>{m.v}</b><span>{m.l}</span></div>)}</div>}
+        <TryThis p={p} />
+        {p.stack && <ul className="stack">{p.stack.map((s) => <li key={s}>{s}</li>)}</ul>}
+      </div>
+      <div className="card-foot">
+        <Links p={p} />
+        <button type="button" className="toggle" aria-expanded={open} aria-controls={`${p.id}-detail`} aria-label={`How it works: ${p.title}`} onClick={() => setOpen(!open)}>
+          {open ? 'Less' : 'How it works'}
+        </button>
+      </div>
+    </div>
   );
   return (
-    <motion.article
-      layout
-      id={p.id}
-      className={`card reveal${flag ? ' flag' : ''}`}
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.97 }}
-      viewport={{ once: true, margin: '0px 0px -8% 0px' }}
-      transition={{ duration: 0.5, ease }}
-    >
-      {flag ? <><div>{main}</div><Compare /></> : main}
-    </motion.article>
+    <article id={p.id} className={`card${flag ? ' flag' : ''}`}>
+      {flag ? <>{main}<Compare /></> : (
+        <>
+          <div className="visual">
+            {demo ? <a href={demo.href} {...ext} tabIndex={-1} aria-hidden="true"><Shot src={demo.shot} sizes="(max-width:640px) 92vw, (max-width:980px) 46vw, 30vw" /><span className="live"><i />Live</span></a> : <Diagram id={p.id} />}
+          </div>
+          {main}
+        </>
+      )}
+    </article>
   );
 }
 
-function Item({ p }: { p: Project }) {
-  const extra = more.indexOf(p) >= MORE_SHOWN; // left out of the PDF CV
+/** Everything else: one line each, opens in place. */
+function Row({ p, open, onToggle }: { p: Project; open: boolean; onToggle: () => void }) {
+  const demo = demoOf(p);
   return (
-    <motion.div
-      layout
-      id={p.id}
-      className={`item reveal${extra ? ' extra' : ''}`}
-      initial={{ opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0 }}
-      viewport={{ once: true, margin: '0px 0px -6% 0px' }}
-      transition={{ duration: 0.45, ease }}
-    >
-      <Top p={p} />
-      <h4>{p.title}</h4>
-      {p.body.map((b, i) => <p key={i}>{b}</p>)}
-      <Links p={p} />
-    </motion.div>
+    <div id={p.id} className={`item${open ? ' open' : ''}${more.indexOf(p) >= MORE_SHOWN ? ' extra' : ''}`}>
+      <h4><button type="button" aria-expanded={open} aria-controls={`${p.id}-detail`} onClick={onToggle}>{p.title}</button></h4>
+      <span className="line">{p.line ?? p.what}</span>
+      <span className="state">{demo && <span className="live"><i />{demo.signIn ? 'Sign-in' : 'Live'}</span>}</span>
+      <span className="chev" aria-hidden="true" />
+      <div className="detail" id={`${p.id}-detail`}>
+        <div>
+          {p.body.map((b, i) => <p key={i}>{b}</p>)}
+          <TryThis p={p} />
+          <Links p={p} />
+        </div>
+        {open && demo && <Shot src={demo.shot} sizes="(max-width:760px) 88vw, 340px" />}
+      </div>
+    </div>
   );
 }
 
 export function Work() {
   const [filter, setFilter] = useState<Filter>('all');
   const [expanded, setExpanded] = useState(false);
+  const [openRow, setOpenRow] = useState<string | null>(null);
 
   useEffect(() => {
     const onReveal = (e: Event) => {
-      const id = (e as CustomEvent<string>).detail;
-      const p = all.find((x) => x.id === id);
-      if (p && !matches(p, filter)) setFilter('all');
-      if (p && more.indexOf(p) >= MORE_SHOWN) setExpanded(true);
+      const p = all.find((x) => x.id === (e as CustomEvent<string>).detail);
+      if (!p) return;
+      if (!matches(p, filter)) setFilter('all');
+      if (more.includes(p)) { setExpanded(true); setOpenRow(p.id); }
     };
-    const onFilter = (e: Event) => setFilter((e as CustomEvent<Tag>).detail);
+    const onFilter = (e: Event) => setFilter((e as CustomEvent<Filter>).detail);
     const showAll = () => setFilter('all');
     window.addEventListener('portfolio:reveal', onReveal);
     window.addEventListener('portfolio:filter', onFilter);
@@ -134,46 +134,36 @@ export function Work() {
     };
   }, [filter]);
 
-  const shownFeatured = featured.filter((p) => matches(p, filter));
+  const cards = featured.filter((p) => matches(p, filter));
   const collapsed = filter === 'all' && !expanded;
-  const shownMore = collapsed ? more.slice(0, MORE_SHOWN) : more.filter((p) => matches(p, filter));
+  const rows = collapsed ? more.slice(0, MORE_SHOWN) : more.filter((p) => matches(p, filter));
 
   return (
     <section id="work">
       <div className="wrap">
-        <SectionHead n="03" kicker="Selected work" print="Projects" title="Things I’ve built">
-          One idea runs through all of it: an AI system should show its evidence. The data it checked, the source it cited, the test it passed.
+        <SectionHead n="02" kicker="Selected work" print="Projects" title="Things I’ve built">
+          {featured.length} projects I’d show you first. {demos.length} of my apps are live, so you can check for yourself.
         </SectionHead>
 
         <div className="filters" role="group" aria-label="Filter projects">
           {filters.map((f) => (
-            <button key={f.id} className="chip" type="button" aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}>
-              {f.label}
-              <span className="n">{all.filter((p) => matches(p, f.id)).length}</span>
-            </button>
+            <button key={f.id} className="chip" type="button" aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}>{f.label}</button>
           ))}
         </div>
 
-        <LayoutGroup>
-          <motion.div layout className="cards">
-            <AnimatePresence mode="popLayout">
-              {shownFeatured.map((p) => <Card key={p.id} p={p} flag={p.id === 'p-tiebreak'} />)}
-            </AnimatePresence>
-          </motion.div>
+        <div className="cards">
+          {cards.map((p) => <Card key={p.id} p={p} flag={p.id === 'p-tiebreak'} />)}
+        </div>
 
-          <motion.div layout className="more">
-            <Reveal as="h3">More projects</Reveal>
-            <div className="grid-more">
-              <AnimatePresence mode="popLayout">
-                {shownMore.map((p) => <Item key={p.id} p={p} />)}
-              </AnimatePresence>
+        {rows.length > 0 && (
+          <div className="more">
+            <h3>More projects</h3>
+            <div className="rows">
+              {rows.map((p) => <Row key={p.id} p={p} open={openRow === p.id} onToggle={() => setOpenRow(openRow === p.id ? null : p.id)} />)}
             </div>
-            {collapsed && (
-              <button className="btn show-all" type="button" onClick={() => setExpanded(true)}>Show {more.length - MORE_SHOWN} more projects</button>
-            )}
-            {!shownMore.length && <p className="empty">No smaller projects in this category. The highlights above cover it.</p>}
-          </motion.div>
-        </LayoutGroup>
+            {collapsed && <button className="btn show-all" type="button" onClick={() => setExpanded(true)}>Show {more.length - MORE_SHOWN} more</button>}
+          </div>
+        )}
       </div>
     </section>
   );
