@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { glance, profile } from '../data/content';
 import { mailto, prefersReducedMotion, printCV, jump } from '../lib/ui';
-import { HeroScenery, PlaceSwitch } from './Scenery';
+import { HeroScenery } from './Scenery';
 import { Download, GitHub, LinkedIn, Mail } from './Icons';
 import { WorkGraph } from './WorkGraph';
 import { AskConsole } from './AskConsole';
@@ -131,7 +131,6 @@ export function Hero() {
           ))}
         </div>
       </div>
-      <PlaceSwitch />
     </div>
   );
 }

@@ -1,19 +1,19 @@
 /* =====================================================================
-   Palette: "Goa morning, Munich night"
-   Light is sea, sun and clear sky. Dark is a blue alpine night with lamplight.
+   Palette: "Sunrise"
+   Light is sea, sun and clear sky. Dark is neutral near-black, lit by the first light on the horizon.
    To retune the whole site, change the tokens in this file.
    ===================================================================== */
 
 :root,
 :root[data-theme="light"] {
   --bg: #F7FAFE;          /* clear morning air */
-  --bg-2: #EAF1FB;
+  --bg-2: #E6EEFA;
   --surface: #FFFFFF;
   --ink: #101C44;         /* deep sea */
-  --ink-2: #34406A;
-  --muted: #59648A;
-  --line: #DCE5F3;
-  --line-2: #C3D0E6;
+  --ink-2: #2C3860;
+  --muted: #4E5980;
+  --line: #D0DBEE;
+  --line-2: #B0C0DD;
 
   --accent: #2450D3;      /* open water */
   --accent-ink: #183BA6;
@@ -33,7 +33,7 @@
   --me: #101C44;
   --me-ink: #FFFFFF;
 
-  --sky: linear-gradient(#CFE4FF 0%, #E3EBFF 34%, #FBEDF0 62%, #FFE0D0 82%);
+  --sky: linear-gradient(#D6E7FF 0%, #E9F0FF 36%, #FAF1F2 62%, #FFE8DB 84%);
   --grad: linear-gradient(var(--accent), var(--accent));
   --glass: rgba(255, 255, 255, .8);
   --glass-line: rgba(16, 28, 68, .08);
@@ -43,39 +43,39 @@
 }
 
 :root[data-theme="dark"] {
-  --bg: #0D1533;          /* blue hour, not black */
-  --bg-2: #121C42;
-  --surface: #17224C;
-  --ink: #F0F3FF;
-  --ink-2: #CAD2EE;
-  --muted: #9BA7D0;
-  --line: rgba(190, 205, 255, .12);
-  --line-2: rgba(190, 205, 255, .22);
+  --bg: #0B0D12;          /* near black, neutral */
+  --bg-2: #101319;
+  --surface: #191D26;
+  --ink: #F4F3F0;
+  --ink-2: #D0D2D9;
+  --muted: #A3A8B4;
+  --line: rgba(255, 255, 255, .11);
+  --line-2: rgba(255, 255, 255, .2);
 
-  --accent: #FFB68F;      /* lamplight */
-  --accent-ink: #FFD0B5;
-  --accent-soft: rgba(255, 182, 143, .15);
-  --on-accent: #1A1433;
-  --sun: #FFE9C9;
-  --live: #6FE0AE;
-  --live-soft: rgba(111, 224, 174, .16);
+  --accent: #FFA981;      /* first light */
+  --accent-ink: #FFC5A8;
+  --accent-soft: rgba(255, 169, 129, .14);
+  --on-accent: #20120B;
+  --sun: #FF9A73;
+  --live: #5FD9A2;
+  --live-soft: rgba(95, 217, 162, .15);
 
-  --c-agents: #FF9F86;
-  --c-rag: #93B4FF;
-  --c-eval: #FFD07A;
-  --c-cv: #7DDCBC;
-  --c-data: #DDA6EE;
+  --c-agents: #FF9A80;
+  --c-rag: #8DB2FF;
+  --c-eval: #F2C46D;
+  --c-cv: #74D3B0;
+  --c-data: #CDA2E8;
 
-  --node-fill: #0D1533;
-  --me: #F0F3FF;
-  --me-ink: #0D1533;
+  --node-fill: #0B0D12;
+  --me: #F4F3F0;
+  --me-ink: #0B0D12;
 
-  --sky: linear-gradient(#0A1029 0%, #141E4C 40%, #2A3372 68%, #5C4B8A 84%);
+  --sky: linear-gradient(#0B0D12 0%, #0D1017 55%, #151620 100%);
   --grad: linear-gradient(var(--accent), var(--accent));
-  --glass: rgba(23, 34, 76, .78);
-  --glass-line: rgba(190, 205, 255, .14);
-  --glow: rgba(255, 182, 143, .10);
-  --shadow: 0 1px 0 rgba(255, 255, 255, .04) inset, 0 22px 44px -28px rgba(3, 6, 20, .8);
+  --glass: rgba(25, 29, 38, .86);
+  --glass-line: rgba(255, 255, 255, .12);
+  --glow: rgba(255, 169, 129, .08);
+  --shadow: 0 1px 0 rgba(255, 255, 255, .05) inset, 0 24px 48px -30px rgba(0, 0, 0, .9);
   color-scheme: dark;
 }
 

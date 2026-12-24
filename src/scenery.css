@@ -1,5 +1,5 @@
 /* =====================================================================
-   Scenery and shape: Goa by day, Munich by night, dusk at the end.
+   Scenery and shape: sunrise over the sea by day, first light by night.
    Loaded last, screen only, so the PDF CV is untouched.
    ===================================================================== */
 @media screen{
@@ -10,11 +10,7 @@
 .scenery{position:absolute;inset:0;z-index:-1;pointer-events:none}
 .land{position:absolute;left:0;bottom:-1px;width:100%;height:max(460px,28.75vw)}
 .ground{fill:var(--bg)}
-.stars{position:absolute;inset:0;width:100%;height:100%;fill:#fff;opacity:.75}
-.stars .tw{animation:twinkle 4.5s ease-in-out infinite}
-@keyframes twinkle{50%{opacity:.15}}
-.orb{position:absolute;left:47%;top:150px;width:clamp(180px,22vw,340px);aspect-ratio:1;margin-left:calc(clamp(180px,22vw,340px)/-2);border-radius:50%;background:linear-gradient(#FFC48F,#FF8A66 62%,#FF6F61);box-shadow:0 0 120px 40px rgba(255,150,110,.38)}
-:root[data-theme="dark"] .orb{width:clamp(96px,11vw,170px);margin-left:-90px;top:120px;background:radial-gradient(circle at 62% 38%,#FFF7E6 0 30%,#F5E3C4 78%);box-shadow:0 0 110px 34px rgba(255,233,201,.22)}
+.orb{position:absolute;left:50%;top:104px;width:clamp(150px,15vw,230px);aspect-ratio:1;margin-left:calc(clamp(150px,15vw,230px)/-2);border-radius:50%;background:linear-gradient(#FFD9AE,#FFAE88 60%,#FF9478);box-shadow:0 0 110px 46px rgba(255,186,150,.42)}
 .w{animation:drift-w linear infinite}
 .w1{fill:#6DB3E4;opacity:.8;--len:-400px;animation-duration:26s}
 .w2{fill:#4C97D6;--len:-533.34px;animation-duration:22s}
@@ -23,18 +19,16 @@
 @keyframes drift-w{to{transform:translateX(var(--len))}}
 .boat{transform-box:fill-box;transform-origin:50% 100%;animation:bob 6s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:rotate(-2.5deg)}50%{transform:translateY(5px) rotate(2.5deg)}}
-.snow{fill:#E6ECFF;opacity:.85}
-.ridge{fill:#1F2B5E}
-.town{fill:#131C44}
-.lit{fill:#FFC98F}
-
-/* "Fly to Munich" */
-.fly{padding:78px 0 62px}
-.fly button{display:inline-flex;align-items:center;gap:14px;padding:6px 6px 6px 18px;border:1px solid var(--glass-line);border-radius:999px;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--ink);font:500 14px var(--body);cursor:pointer;box-shadow:var(--shadow);transition:transform .25s}
-.fly .go{display:inline-flex;align-items:center;gap:8px;padding:9px 16px 9px 12px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600;white-space:nowrap}
-.fly svg{width:16px;height:16px;fill:currentColor;transform:rotate(60deg);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.fly button:hover{transform:translateY(-2px)}
-.fly button:hover svg{transform:translate(3px,-2px) rotate(48deg)}
+.horizon{padding-bottom:196px}
+/* night: the edge of the world, with the sun just below it */
+.limb{position:absolute;inset:auto 0 0;height:100%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent)}
+.limb i{position:absolute;left:50%;top:calc(100% - 128px);width:max(260vw,1500px);aspect-ratio:1;border-radius:50%;transform:translateX(-50%);background:var(--bg);box-shadow:0 -1px 1px #FFE3D2,0 -3px 14px rgba(255,170,130,.85),0 -14px 60px rgba(255,130,95,.38),0 -50px 170px rgba(120,120,235,.26)}
+/* soft round light behind the map; each circle ends before its box does, so no edge shows */
+:root[data-theme="dark"] .scenery::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(circle 430px at 52% 250px,rgba(255,128,104,.21),rgba(255,128,104,.10) 40%,rgba(255,128,104,.03) 72%,transparent),
+  radial-gradient(circle 560px at 96% 640px,rgba(112,130,255,.20),rgba(112,130,255,.09) 42%,rgba(112,130,255,.03) 74%,transparent)}
+.horizon::after{content:"";position:absolute;inset:auto 0 0;height:40px;z-index:-1;background:linear-gradient(transparent,var(--bg))}
+:root[data-theme="light"] .horizon::after{display:none}
 
 /* ---------- nav: a floating glass bar ---------- */
 .nav,.nav.scrolled{top:12px;margin-top:12px;background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none}
@@ -48,7 +42,14 @@
 /* ---------- hero ---------- */
 .hero{overflow:visible;padding:34px 0 26px}
 .hero::before{display:none}
-.hero .sub{color:var(--ink-2)}
+.hero .sub{color:var(--ink-2);text-wrap:pretty}
+.mono{font-size:13px}
+.glance .cell small{color:var(--ink-2)}
+#graph{aspect-ratio:760/516}
+#graph .node text{font-size:16.5px;font-weight:500;fill:var(--ink-2);stroke:var(--surface)}
+#graph .node.hub text{font-size:18px}
+#graph .node.me text{stroke:none}
+.graph-note,.win-body .graph-note{font-size:14px;color:var(--ink-2)}
 .hero .status{background:var(--glass)}
 .btn.primary:hover{transform:translateY(-2px)}
 .panel-win{border-radius:30px;box-shadow:0 50px 90px -50px rgba(16,28,68,.55)}
@@ -62,25 +63,25 @@
 .stage-list button{border-radius:14px}
 #experience,#skills{border-radius:clamp(28px,5vw,72px)}
 .manifesto{margin:0;background:linear-gradient(var(--bg),color-mix(in srgb,var(--sun) 15%,var(--bg)) 55%,var(--bg))}
+/* the headline result, at night: graphite instead of blue */
+:root[data-theme="dark"] :is(.brief dt,.contact p,.foot){color:#B4B8C3}
+:root[data-theme="dark"] .foot a{color:#DADCE2}
+:root[data-theme="dark"] .manifesto{background:none}
+:root[data-theme="dark"] .card.flag .compare{background:radial-gradient(80% 120% at 100% 0%,rgba(141,178,255,.20),transparent 70%),radial-gradient(70% 90% at 0% 100%,rgba(255,150,112,.16),transparent 72%),#12151C;border:1px solid var(--line);border-left:0}
+:root[data-theme="dark"] .card.flag .compare .note,:root[data-theme="dark"] .card.flag .bar-row .lbl{color:#C3C7D1}
 .manifesto::before{opacity:.5;-webkit-mask-image:linear-gradient(transparent,#000 35%,#000 65%,transparent);mask-image:linear-gradient(transparent,#000 35%,#000 65%,transparent)}
 
-/* ---------- the page ends at dusk ---------- */
-.contact,:root[data-theme="dark"] .contact{border:0;border-radius:clamp(28px,5vw,72px) clamp(28px,5vw,72px) 0 0;padding:112px 0 34px;color:#fff;isolation:isolate;background:linear-gradient(#16215A 0%,#33337F 38%,#6C4488 calc(100% - 330px),#D0687A calc(100% - 190px),#FF9C72 calc(100% - 110px))}
+/* ---------- the page ends quietly: deep colour, a low warm light ---------- */
+.contact,:root[data-theme="dark"] .contact{border:0;border-radius:clamp(28px,5vw,72px) clamp(28px,5vw,72px) 0 0;padding:112px 0 36px;color:#fff;isolation:isolate;background:radial-gradient(70% 70% at 90% 0%,rgba(74,116,245,.42),transparent 70%),#101C44}
+:root[data-theme="dark"] .contact{background:radial-gradient(70% 60% at 88% 0%,rgba(255,150,112,.15),transparent 70%),#12151C;border-top:1px solid var(--line)}
 .contact::before,.contact::after{display:none}
-.dusk{position:absolute;left:0;bottom:-1px;width:100%;height:max(330px,20.7vw);z-index:-1}
-.dusk .low-sun{fill:#FFD9A6}
-.dusk .route{fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:.1 10;opacity:.75}
-.dusk .plane{fill:#fff}
-.dusk .back{fill:#5B3B77}
-.dusk .front{fill:#141C48}
-.dusk .lit{fill:#FFC98F}
-.contact-grid{margin-bottom:300px}
+.contact-grid{margin-bottom:84px}
 .contact .mono,.contact .mono .slash{color:#FFC9AC}
 .contact p{color:#D9DEF8}
 .brief dt{color:#C6CDF0}
 .brief > div,.brief > div:last-child{border-color:rgba(255,255,255,.18)}
 .copy{color:#fff;border-color:rgba(255,255,255,.34)}
-.foot{border-top:0;color:#B4BEE6}
+.foot{border-top-color:rgba(255,255,255,.16);color:#BCC4DE}
 .foot a{color:#DCE2FA}
 .contact .email{border-bottom-color:#FF9C7C}
 .contact .email:hover{color:#FFD6C2}
@@ -93,25 +94,19 @@
 @media screen and (min-width:961px){.hero .panel-win{height:clamp(480px,calc(100svh - 350px),600px)}}
 @media screen and (max-width:980px){.card.flag .card-body{border-radius:28px 28px 0 0}}
 @media screen and (max-width:960px){
-  .orb,:root[data-theme="dark"] .orb{left:auto;right:-40px;top:96px;margin:0;width:190px}
-  :root[data-theme="dark"] .orb{right:28px;top:110px;width:84px}
+  :root[data-theme="dark"] .scenery::before{background:radial-gradient(circle 300px at 100% 110px,rgba(255,128,104,.24),rgba(255,128,104,.10) 42%,rgba(255,128,104,.03) 74%,transparent)}
+  .orb{left:auto;right:-34px;top:92px;margin:0;width:150px}
 }
 @media screen and (max-width:900px){
   .nav ul.open{top:calc(100% + 8px);padding:8px 24px 12px;border:1px solid var(--glass-line);border-radius:28px;background:var(--surface);box-shadow:0 30px 60px -30px rgba(8,14,40,.6)}
 }
 @media screen and (max-width:560px){
+  #graph .node text{font-size:20px}#graph .node.hub text{font-size:19px}#graph .node.me text{font-size:21px}
   .nav .wrap{height:56px;padding:0 9px 0 18px}
-  .stars{height:640px;opacity:.4}
-  .fly{padding:122px 0 40px}
-  .fly .here{font-size:13px;text-align:left;line-height:1.3}
-  .contact-grid{margin-bottom:0}
-  .contact,:root[data-theme="dark"] .contact{padding-bottom:26px;background:linear-gradient(#16215A 0%,#33337F 38%,#6C4488 calc(100% - 330px),#D0687A calc(100% - 220px),#FF9C72 calc(100% - 128px),#141C48 calc(100% - 128px))}
-  .dusk{height:47vw;bottom:127px} /* small enough that the palms and the towers both fit */
-  .foot{margin-top:calc(47vw + 70px);padding-top:0;min-height:100px;align-content:center}
+  .contact-grid{margin-bottom:52px}
 }
 @media screen and (max-width:350px){
   .nav .wrap{padding:0 7px 0 14px;gap:8px}.nav-tools{gap:5px}.brand b{font-size:16px}.nav .icon-btn{min-width:34px;padding:0 8px}.hire{padding:0 11px;font-size:13px;white-space:nowrap}
-  .fly .here{font-size:12px}.fly .go{padding:9px 12px 9px 9px}.fly button{gap:8px;padding-left:14px}
 }
-@media (prefers-reduced-motion:reduce){.w,.boat,.day .ground,.stars .tw{animation:none}}
-@media print{.scenery,.fly,.dusk{display:none!important}}
+@media (prefers-reduced-motion:reduce){.w,.boat,.day .ground{animation:none}}
+@media print{.scenery{display:none!important}}

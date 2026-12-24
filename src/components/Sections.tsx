@@ -2,7 +2,6 @@ import { about, demos, educationText, experience, glance, interests, languagesTe
 import { copyEmail, copySummary, mailto, printCV, showWork } from '../lib/ui';
 import { Arrow, GitHub, interestIcon, LinkedIn } from './Icons';
 import { Reveal } from './Reveal';
-import { FooterScenery } from './Scenery';
 import { SectionHead } from './SectionHead';
 import { useState } from 'react';
 
@@ -194,7 +193,6 @@ export function Contact() {
   const [copied, setCopied] = useState(false);
   return (
     <footer className="contact" id="contact">
-      <FooterScenery />
       <div className="wrap">
         <div className="contact-grid">
         <div>

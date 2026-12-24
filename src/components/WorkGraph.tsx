@@ -11,7 +11,7 @@ type GNode = SimulationNodeDatum & {
 
 const W = 760, H = 640, CX = W / 2, CY = H / 2;
 const RH: [number, number] = [150, 132];
-const RL: [number, number] = [245, 235];
+const RL: [number, number] = [250, 222];
 
 // Focus areas and their position around the circle (degrees, 0 = right, clockwise).
 const HUBS: { id: Hue; label: string; ang: number }[] = [
@@ -69,7 +69,7 @@ function build() {
 function labelProps(n: GNode) {
   if (n.kind === 'me') return { dy: 6, textAnchor: 'middle' as const };
   const c = Math.cos(rad(n.ang)), s = Math.sin(rad(n.ang));
-  if (n.kind === 'hub') return { dx: n.id === 'eval' ? -26 : 0, dy: s > 0.3 ? 33 : -21, // nudged clear of the Gemma dot
+  if (n.kind === 'hub') return { dx: n.id === 'eval' ? -26 : n.id === 'cv' ? 24 : 0, dy: s > 0.3 ? 33 : -21, // nudged clear of the Gemma and DrowsyGuard dots
     textAnchor: 'middle' as const };
   if (c > 0.1) return { dx: 13, dy: 4.5, textAnchor: 'start' as const };
   if (c < -0.1) return { dx: -13, dy: 4.5, textAnchor: 'end' as const };
@@ -171,7 +171,7 @@ export function WorkGraph() {
       <svg
         ref={svgRef}
         id="graph"
-        viewBox={narrow ? "105 55 550 530" : `0 0 ${W} ${H}`} // phones hide the outer labels, so crop in
+        viewBox={narrow ? "105 55 550 530" : `0 62 ${W} 516`} // no empty margins, so the labels stay readable
         className={`${focus ? 'focused' : ''} ${narrow ? 'narrow' : ''}`}
         role="group"
         aria-label="A map of Prahas's work: five focus areas (agents, retrieval, evals and post-training, computer vision, knowledge graphs and data) connected to the projects and roles behind them."

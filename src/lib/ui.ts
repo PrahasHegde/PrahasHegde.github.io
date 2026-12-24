@@ -94,9 +94,9 @@ export function withTransition(change: () => void, kind = 'filter') {
   doc.startViewTransition(change).finished.then(clear, clear);
 }
 
-/** The new theme spreads out from whatever was clicked, or from the button in the top right corner. */
+/** The new theme spreads out from the button in the top right corner. */
 export function toggleTheme() {
-  const from = (document.activeElement?.closest('.fly button, .theme-btn') ?? document.querySelector('.theme-btn'))?.getBoundingClientRect();
+  const from = document.querySelector('.theme-btn')?.getBoundingClientRect();
   if (from) {
     document.documentElement.style.setProperty('--fx', `${from.left + from.width / 2}px`);
     document.documentElement.style.setProperty('--fy', `${from.top + from.height / 2}px`);
