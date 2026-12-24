@@ -84,9 +84,20 @@ export function currentTheme(): 'light' | 'dark' {
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
 
+/** Animates a visual change where the browser can, and just makes it where it can't or motion is reduced. `kind` picks the CSS. */
+export function withTransition(change: () => void, kind = 'filter') {
+  const doc = document as Document & { startViewTransition?: (cb: () => void) => { finished: Promise<void> } };
+  if (!doc.startViewTransition || prefersReducedMotion()) { change(); return; }
+  const root = document.documentElement;
+  root.dataset.vt = kind;
+  const clear = () => { if (root.dataset.vt === kind) delete root.dataset.vt; };
+  doc.startViewTransition(change).finished.then(clear, clear);
+}
+
+/** The new theme spreads out from the button in the top right corner. */
 export function toggleTheme() {
   const next = currentTheme() === 'dark' ? 'light' : 'dark';
-  document.documentElement.setAttribute('data-theme', next);
+  withTransition(() => document.documentElement.setAttribute('data-theme', next), 'theme');
   try {
     localStorage.setItem('theme', next);
   } catch {

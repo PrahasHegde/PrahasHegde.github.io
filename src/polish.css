@@ -23,7 +23,9 @@
 
 /* rhythm: calm tinted bands instead of a hairline between every section */
 main > section + section{border-top:0}
-#experience,#skills{background:var(--bg-2)}
+#experience,#skills{background:var(--bg-2);--muted:#5B6070}
+:root[data-theme="dark"] :is(#experience,#skills){--muted:#9D9B94}
+#about{overflow-x:clip}
 #fit{padding-top:0}
 .sec-head h2{font-size:clamp(36px,4.6vw,62px);line-height:1;letter-spacing:-.036em}
 .sec-head{margin-bottom:48px}
@@ -76,3 +78,81 @@ main > section + section{border-top:0}
   .manifesto{padding:96px 0}
   .card:hover{transform:none}
 }
+
+/* ---------- showpiece layer: colour, light and motion ---------- */
+@media screen{
+/* demos: the window glows in the colour of the app inside it */
+.stage-wrap{position:relative}
+.stage-wrap::before{content:"";position:absolute;inset:-6% -3% -9%;border-radius:80px;filter:blur(56px);pointer-events:none;opacity:.5;transition:background-color .6s;background-color:color-mix(in srgb,var(--dot) 55%,transparent);background-image:radial-gradient(50% 60% at 92% 8%,color-mix(in srgb,var(--c-rag) 70%,transparent),transparent),radial-gradient(46% 60% at 6% 96%,color-mix(in srgb,var(--c-eval) 60%,transparent),transparent)}
+:root[data-theme="dark"] .stage-wrap::before{opacity:.36}
+.stage{position:relative;border-color:color-mix(in srgb,var(--ink) 10%,transparent);box-shadow:0 60px 110px -60px rgba(10,20,20,.55)}
+.stage-screen img{animation:shot-in .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes shot-in{from{opacity:0;transform:scale(1.025)}}
+.stage-go .btn{border-radius:999px;padding:16px 30px}
+
+/* project cards: screenshots stand on a field of the project's own colour */
+.visual{border-bottom:0;background:
+  radial-gradient(90% 90% at 88% 0%,color-mix(in srgb,var(--dot) 44%,transparent),transparent 72%),
+  color-mix(in srgb,var(--dot) 17%,var(--surface))}
+.visual.framed a{height:auto;position:absolute;inset:26px 26px -8px}
+.visual.framed img{object-position:left top;border-radius:12px 12px 0 0;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 9%,transparent),0 26px 50px -18px color-mix(in srgb,var(--dot) 60%,rgba(0,0,0,.6))}
+.visual.framed .live{left:12px;bottom:22px}
+.visual .diagram{background:none}
+.visual .diagram.scene svg{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.card .kick{color:color-mix(in srgb,var(--dot) 82%,var(--ink))}
+@media (hover:hover){
+  .card:hover .visual.framed img{object-position:left top;transform:translateY(-8px)}
+  .card:hover .visual .scene svg{transform:scale(1.03)}
+  .card:hover{border-color:color-mix(in srgb,var(--dot) 40%,var(--line))}
+}
+
+/* the headline result gets a stage of its own */
+.card.flag{border:0;box-shadow:0 50px 90px -60px rgba(6,50,46,.7)}
+.card.flag .card-body{border:1px solid var(--line);border-right:0;border-radius:22px 0 0 22px}
+.card.flag .compare{border:0;color:#E9F6F3;background:radial-gradient(80% 120% at 100% 0%,#17877B,transparent 70%),radial-gradient(60% 90% at 0% 100%,#5A4316,transparent 70%),#08332F}
+.card.flag .compare h4{color:#fff;font-size:18px}
+.card.flag .compare .note,.card.flag .bar-row .lbl{color:#B5D3CD}
+.card.flag .bar-row .lbl{font-size:16px;margin-bottom:10px}
+.card.flag .bar-row .lbl b{font-size:clamp(40px,4.6vw,66px);line-height:.9;letter-spacing:-.05em;color:#B5D3CD}
+.card.flag .bar-row:last-child .lbl b{color:#fff}
+.card.flag .bar{background:rgba(255,255,255,.13)}
+.card.flag .bar i{background:#D9A441}
+.card.flag .bar.good i{background:#6FE3CF}
+
+/* hiring panel takes the colour of the chosen role */
+.fit{box-shadow:0 50px 90px -70px color-mix(in srgb,var(--dot) 80%,#000)}
+.fit-pick{background:radial-gradient(90% 70% at 0% 100%,color-mix(in srgb,var(--dot) 30%,transparent),transparent 75%),var(--bg-2)}
+
+/* about: a coloured mat behind the portrait */
+.portrait .shot::before{content:"";position:absolute;inset:-26px;z-index:-1;border-radius:50%;filter:blur(38px);opacity:.42;background:conic-gradient(from 210deg,var(--c-rag),var(--c-data),var(--c-agents),var(--c-eval),var(--c-rag))}
+.portrait .shot{isolation:isolate}
+
+/* new drawings */
+.scene .sc-route{stroke:var(--line-2);stroke-width:2.5}
+.scene .sc-route.good{stroke:color-mix(in srgb,var(--live) 60%,transparent)}
+.scene .sc-dots{stroke:var(--c-agents);stroke-width:7;stroke-linecap:round;stroke-dasharray:.1 64;animation:dots 2.6s linear infinite}
+.scene .sc-dots.good{stroke:var(--live);animation-duration:1.5s}
+@keyframes dots{to{stroke-dashoffset:-64.1}}
+.sc-orb{fill:var(--surface);stroke:var(--dot);stroke-width:2.5}
+.scene .sc-q{font:800 34px var(--display);fill:var(--ink)}
+.sc-small{fill:var(--live)} .sc-large{fill:var(--c-agents)}
+.sc-hit{fill:var(--live)} .sc-miss{fill:none;stroke:var(--muted);stroke-width:2;opacity:.6}
+
+/* filtering: cards glide to their new places */
+[data-vt="filter"] .card{view-transition-name:var(--vt)}
+}
+[data-vt="filter"]::view-transition-group(*){animation-duration:.45s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+[data-vt="filter"]::view-transition-old(root),[data-vt="filter"]::view-transition-new(root){animation-duration:.25s}
+[data-vt="theme"]::view-transition-old(root),[data-vt="theme"]::view-transition-new(root){animation:none;mix-blend-mode:normal}
+[data-vt="theme"]::view-transition-new(root){animation:spread .7s cubic-bezier(.5,0,.2,1)}
+@keyframes spread{from{clip-path:circle(0 at calc(100% - 170px) 32px)}to{clip-path:circle(150% at calc(100% - 170px) 32px)}}
+@media screen and (min-width:761px){
+  .stage-go{inset:auto 0 0;padding:0 0 34px;background:none}
+}
+@media screen and (max-width:980px){.card.flag .card-body{border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0}}
+@media screen and (max-width:760px){.visual.framed a{inset:20px 20px -8px}}
+
+@media screen and (max-width:380px){.card-foot a,.toggle{font-size:13px}.card-foot,.card-foot .links{gap:0 9px}}
+@media screen and (max-width:340px){.card-foot a,.toggle{font-size:12px}.card-foot,.card-foot .links{gap:0 7px}}
+/* Safari drops faded text inside gradient text, so the slashes get a colour of their own */
+@media screen{.sec-head .mono .slash,.m-kicker .slash{opacity:1;color:var(--accent);-webkit-text-fill-color:currentColor}}

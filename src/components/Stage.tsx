@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useInView } from 'framer-motion';
-import { demos, profile } from '../data/content';
+import { demos, profile, featured, more } from '../data/content';
 import { jump } from '../lib/ui';
 import { Arrow } from './Icons';
 import { Reveal } from './Reveal';
@@ -33,6 +33,9 @@ function usePings(start: boolean) {
 
 const speed = (p: Ping) => (p === undefined ? '…' : p === 'none' ? 'no answer' : p < 1000 ? `${p} ms` : `${(p / 1000).toFixed(1)} s`);
 
+/** The colour of the project an app belongs to; the window glows in it. */
+const hueOf = (id: string) => [...featured, ...more].find((p) => p.id === id)?.hue ?? 'rag';
+
 /** Every deployed app in one window. The ones that allow it run right here. */
 export function Stage() {
   const ref = useRef<HTMLDivElement>(null);
@@ -54,6 +57,7 @@ export function Stage() {
         <SectionHead n="01" kicker="Live demos" title="Don’t take my word for it">
           {demos.length} apps I built and deployed. Pick one and use it: the real thing, not a recording.
         </SectionHead>
+        <div className="stage-wrap" style={{ ['--dot' as string]: `var(--c-${hueOf(d.id)})` }}>
         <Reveal className="stage">
           <div className="stage-side" ref={ref}>
             <p className="stage-status" role="status">
@@ -103,6 +107,7 @@ export function Stage() {
             </div>
           </div>
         </Reveal>
+        </div>
       </div>
     </section>
   );

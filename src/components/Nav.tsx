@@ -26,7 +26,10 @@ export function Nav({ onSearch, ready }: { onSearch: () => void; ready: boolean 
   const isMac = /Mac|iPhone|iPad/.test(navigator.userAgent);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 8);
+      if (window.scrollY < window.innerHeight * 0.4) setActive(''); // back in the hero, no section is current
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     const io = new IntersectionObserver(

@@ -79,40 +79,6 @@ const diagrams: Record<string, ReactNode> = {
       <text className="dg-note" x="436" y="102" textAnchor="middle">audit log</text>
     </Frame>
   ),
-  'p-costrouter': (
-    <Frame label="RAG Cost Router: a question checks the cache, then a small model answers and a verifier checks it; only weak answers go to the large model">
-      <Flow d="M76 44H98" /><Flow d="M166 44H188" /><Flow d="M264 44H286" /><Flow d="M362 44H418" />
-      <Node x={42} y={44} w={66} label="question" />
-      <Node x={133} y={44} w={66} label="cache" />
-      <Node x={227} y={44} w={74} label="small LLM" />
-      <Node x={325} y={44} w={74} label="verifier" kind="accent" />
-      <path className="dg-edge dash" d="M325 58V84" markerEnd="url(#dg-arrow)" />
-      <path className="dg-edge" d="M362 98H446V62" markerEnd="url(#dg-arrow)" />
-      <Node x={325} y={98} w={74} label="large LLM" />
-      <text className="dg-note" x="278" y="78" textAnchor="middle">not good enough</text>
-      <g className="dg-ok" transform="translate(446,44)"><circle r="14" /><path d="M-6 0l4 4 8-8" /></g>
-    </Frame>
-  ),
-  'p-grpo': (
-    <Frame label="GRPO: the policy samples a group of answers, rewards score format, reasoning and correctness, and the policy is updated">
-      <Node x={52} y={60} w={86} label="Gemma 2B" kind="accent" />
-      <Flow d="M96 60H130" />
-      <g className="dg-group">
-        {[0, 1, 2, 3].map((i) => <rect key={i} x={138} y={26 + i * 18} width={56} height={12} rx={3} style={{ opacity: 1 - i * 0.18 }} />)}
-        <text x="166" y="18" textAnchor="middle" className="dg-note">G samples</text>
-      </g>
-      <Flow d="M200 60H232" />
-      <g className="dg-rewards" transform="translate(240,28)">
-        {['format', 'reasoning', 'answer'].map((r, i) => (
-          <g key={r} transform={`translate(0,${i * 22})`}><rect width="92" height="16" rx="4" /><text x="46" y="12" textAnchor="middle">{r}</text></g>
-        ))}
-      </g>
-      <Flow d="M338 60H368" />
-      <Node x={418} y={60} w={86} label="advantage" />
-      <path className="dg-edge loop" d="M418 74C418 112 52 112 52 76" markerEnd="url(#dg-arrow)" />
-      <text className="dg-note" x="240" y="116" textAnchor="middle">policy update (LoRA)</text>
-    </Frame>
-  ),
 };
 
 export const hasDiagram = (id: string) => id in diagrams || hasScene(id);

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { experience, featured, more, profile } from '../data/content';
 import { copyEmail, copySummary, jump, mailto, printCV, toggleTheme } from '../lib/ui';
@@ -51,13 +51,13 @@ export function CommandPalette({ open, setOpen }: { open: boolean; setOpen: (v: 
     return () => document.removeEventListener('keydown', onKey);
   }, [open, setOpen]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (open) {
       lastFocus.current = document.activeElement;
       setQ(''); setSel(0);
-      requestAnimationFrame(() => inputRef.current?.focus());
+      inputRef.current?.focus({ preventScroll: true }); // at once, so fast typing isn't lost
     } else if (lastFocus.current instanceof HTMLElement) {
-      lastFocus.current.focus();
+      lastFocus.current.focus({ preventScroll: true });
     }
   }, [open]);
 

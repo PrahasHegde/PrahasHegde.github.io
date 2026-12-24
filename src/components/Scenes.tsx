@@ -42,6 +42,33 @@ const scenes: Record<string, ReactNode> = {
       <circle className="sc-ball" cx="334" cy="167" r="4.5" />
     </Scene>
   ),
+  'p-costrouter': (
+    <Scene label="Every question goes to a small model first; a verifier passes good answers and sends only weak ones to the large model">
+      <path className="sc-route" d="M74 150H226" /><path className="sc-route good" d="M284 132C318 82 336 78 372 78" /><path className="sc-route" d="M284 168C312 214 320 218 350 218" />
+      <path className="sc-dots good" d="M74 150H252C312 150 312 78 372 78" /><path className="sc-dots" d="M284 168C312 214 320 218 350 218" />
+      <circle className="sc-orb" cx="48" cy="150" r="27" /><text className="sc-q" x="48" y="162" textAnchor="middle">?</text>
+      <circle className="sc-small" cx="150" cy="150" r="24" />
+      <rect className="sc-out" x="230" y="122" width="56" height="56" rx="16" transform="rotate(45 258 150)" /><text className="sc-q" x="258" y="162" textAnchor="middle">≟</text>
+      <g className="sc-yes" transform="translate(396,78)"><circle r="24" /><path d="M-10 0l7 8 14-16" /></g>
+      <circle className="sc-large" cx="396" cy="208" r="44" />
+      <T x={150} y={200} c="on">small model</T><T x={250} y={226}>verifier</T><T x={396} y={32} c="on">answer</T><T x={396} y={274} c="on">large model</T><T x={300} y={72}>good</T><T x={304} y={252}>weak</T>
+    </Scene>
+  ),
+  'p-grpo': (
+    <Scene label="A model samples several answers, each one is scored for format, reasoning and correctness, and the best ones update the model">
+      <circle className="sc-orb" cx="78" cy="150" r="42" /><T x={78} y={155} c="on">Gemma 2B</T>
+      {[0, 1, 2, 3].map((r) => (
+        <g key={r}>
+          <path className="sc-wire" d={`M122 150C150 150 146 ${69 + r * 54} 176 ${69 + r * 54}`} />
+          <rect className={r === 1 ? 'sc-out' : 'sc-panel'} x="176" y={48 + r * 54} width="232" height="42" rx="11" />
+          <path className={r === 1 ? 'sc-text on' : 'sc-text'} d={`M192 ${62 + r * 54}H${280 - r * 7}M192 ${76 + r * 54}H${262 + r * 6}`} />
+          {[0, 1, 2].map((c) => <circle key={c} className={r === 1 || (r + c) % 3 === 0 ? 'sc-hit' : 'sc-miss'} cx={318 + c * 32} cy={69 + r * 54} r="9" />)}
+        </g>
+      ))}
+      <path className="sc-dots good" d="M408 123C462 123 462 288 260 288S78 250 78 200" />
+      <T x={350} y={34}>format · reasoning · answer</T>
+    </Scene>
+  ),
   'p-secure': (
     <Scene label="Depth seen by two cameras: a printed photo is flat and rejected, a real face has depth and opens the lock">
       {[{ x: 130, ok: false }, { x: 350, ok: true }].map(({ x, ok }) => (

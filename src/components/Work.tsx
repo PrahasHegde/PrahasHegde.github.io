@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { useInView } from 'framer-motion';
+import { withTransition } from '../lib/ui';
 import { demos, featured, filters, more, MORE_SHOWN, profile, tiebreakChart, type Filter, type Project } from '../data/content';
 import { Arrow } from './Icons';
 import { Diagram, hasDiagram } from './Diagrams';
@@ -76,10 +78,10 @@ function Card({ p, flag }: { p: Project; flag?: boolean }) {
     </div>
   );
   return (
-    <article id={p.id} className={`card${flag ? ' flag' : ''}`}>
+    <article id={p.id} className={`card${flag ? ' flag' : ''}`} style={{ ['--dot' as string]: `var(--c-${p.hue})`, ['--vt' as string]: p.id }}>
       {flag ? <>{main}<Compare /></> : (
         <>
-          <div className="visual">
+          <div className={`visual${demo ? ' framed' : ''}`}>
             {demo ? <a href={demo.href} {...ext} tabIndex={-1} aria-hidden="true"><Shot src={demo.shot} sizes="(max-width:640px) 92vw, (max-width:980px) 46vw, 30vw" /><span className="live"><i />Live</span></a> : <Diagram id={p.id} />}
           </div>
           {main}
@@ -150,7 +152,7 @@ export function Work() {
 
         <div className="filters" role="group" aria-label="Filter projects">
           {filters.map((f) => (
-            <button key={f.id} className="chip" type="button" aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}>{f.label}</button>
+            <button key={f.id} className="chip" type="button" aria-pressed={filter === f.id} onClick={() => withTransition(() => flushSync(() => setFilter(f.id)))}>{f.label}</button>
           ))}
         </div>
 

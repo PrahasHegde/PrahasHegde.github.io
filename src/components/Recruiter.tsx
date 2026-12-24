@@ -21,7 +21,7 @@ export function RoleFit() {
   return (
     <section id="fit" aria-labelledby="fit-title">
       <div className="wrap">
-        <Reveal className="fit">
+        <Reveal className="fit" style={dot(f.hue)}>
           <div className="fit-pick">
             <h2 id="fit-title">What are you hiring for?</h2>
             <p>Pick a role and skip to the relevant proof.</p>
