@@ -1,44 +1,45 @@
 /* =====================================================================
    Palette: "Sunrise"
-   Light is clean white with cobalt and coral. Dark is neutral near-black. Both are lit by a sunrise on the horizon.
+   Light is warm white with indigo, cobalt and coral. Dark is neutral near-black. Both are lit by a sunrise on the horizon.
    To retune the whole site, change the tokens in this file.
    ===================================================================== */
 
 :root,
 :root[data-theme="light"] {
-  --bg: #FBFCFE;          /* clean white, a touch cool */
-  --bg-2: #F1F4F9;
+  --bg: #FFFDFC;          /* warm white */
+  --bg-2: #EFF0FF;        /* pale periwinkle */
   --surface: #FFFFFF;
-  --ink: #0E1530;         /* near-black navy */
-  --ink-2: #333C57;
-  --muted: #596178;
-  --line: #E0E5EE;
-  --line-2: #C3CBDA;
+  --ink: #16143C;         /* deep indigo */
+  --ink-2: #3A3960;
+  --muted: #5D5C7F;
+  --line: #E4E3F1;
+  --line-2: #C6C5DF;
 
-  --accent: #2450D3;      /* open water */
-  --accent-ink: #183BA6;
-  --accent-soft: #E0E9FF;
+  --accent: #3042E0;      /* cobalt: links and actions */
+  --accent-ink: #2230B4;
+  --accent-soft: #E5E8FF;
   --on-accent: #FFFFFF;
-  --sun: #FF7A59;
-  --live: #0E7F55;
-  --live-soft: rgba(14, 127, 85, .14);
+  --sun: #FF7350;         /* coral: the second voice */
+  --label: #C03F24;       /* coral, dark enough for small text */
+  --live: #0B7A55;
+  --live-soft: rgba(11, 122, 85, .14);
 
-  --c-agents: #C9472B;    /* sunrise */
-  --c-rag: #2450D3;       /* water */
-  --c-eval: #A8690A;      /* sand */
-  --c-cv: #1B7F68;        /* palm */
-  --c-data: #8B3F92;      /* bougainvillea */
+  --c-agents: #D2452A;
+  --c-rag: #3042E0;
+  --c-eval: #A9640A;
+  --c-cv: #0B7F6C;
+  --c-data: #8E35A8;
 
   --node-fill: #FFFFFF;
-  --me: #0E1530;
+  --me: #16143C;
   --me-ink: #FFFFFF;
 
-  --sky: linear-gradient(#F3F7FF 0%, #F8FAFF 45%, #EFF3FF 100%);
+  --sky: linear-gradient(#EDEFFF 0%, #F6F1FF 40%, #FFEDE6 78%, #FFE0D2 100%);
   --grad: linear-gradient(var(--accent), var(--accent));
-  --glass: rgba(255, 255, 255, .8);
-  --glass-line: rgba(16, 28, 68, .08);
-  --glow: rgba(255, 122, 89, .12);
-  --shadow: 0 1px 2px rgba(16, 28, 68, .04), 0 18px 40px -24px rgba(16, 28, 68, .24);
+  --glass: rgba(255, 255, 255, .84);
+  --glass-line: rgba(22, 20, 60, .09);
+  --glow: rgba(255, 115, 80, .10);
+  --shadow: 0 1px 2px rgba(22, 20, 60, .04), 0 18px 40px -24px rgba(22, 20, 60, .24);
   color-scheme: light;
 }
 
@@ -53,6 +54,7 @@
   --line-2: rgba(255, 255, 255, .2);
 
   --accent: #FFA981;      /* first light */
+  --label: #FFA981;
   --accent-ink: #FFC5A8;
   --accent-soft: rgba(255, 169, 129, .14);
   --on-accent: #20120B;
