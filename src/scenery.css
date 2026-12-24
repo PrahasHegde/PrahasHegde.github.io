@@ -64,24 +64,32 @@
 #experience,#skills{border-radius:clamp(28px,5vw,72px)}
 .manifesto{margin:0;background:linear-gradient(var(--bg),color-mix(in srgb,var(--sun) 15%,var(--bg)) 55%,var(--bg))}
 /* the headline result, at night: graphite instead of blue */
-:root[data-theme="dark"] :is(.brief dt,.contact p,.foot){color:#B4B8C3}
-:root[data-theme="dark"] .foot a{color:#DADCE2}
 :root[data-theme="dark"] .manifesto{background:none}
 :root[data-theme="dark"] .card.flag .compare{background:radial-gradient(80% 120% at 100% 0%,rgba(141,178,255,.20),transparent 70%),radial-gradient(70% 90% at 0% 100%,rgba(255,150,112,.16),transparent 72%),#12151C;border:1px solid var(--line);border-left:0}
 :root[data-theme="dark"] .card.flag .compare .note,:root[data-theme="dark"] .card.flag .bar-row .lbl{color:#C3C7D1}
 .manifesto::before{opacity:.5;-webkit-mask-image:linear-gradient(transparent,#000 35%,#000 65%,transparent);mask-image:linear-gradient(transparent,#000 35%,#000 65%,transparent)}
 
-/* ---------- the page ends quietly: deep colour, a low warm light ---------- */
-.contact,:root[data-theme="dark"] .contact{border:0;border-radius:clamp(28px,5vw,72px) clamp(28px,5vw,72px) 0 0;padding:112px 0 36px;color:#fff;isolation:isolate;background:radial-gradient(70% 70% at 90% 0%,rgba(74,116,245,.42),transparent 70%),#101C44}
-:root[data-theme="dark"] .contact{background:radial-gradient(70% 60% at 88% 0%,rgba(255,150,112,.15),transparent 70%),#12151C;border-top:1px solid var(--line)}
+/* ---------- the page ends at dusk ---------- */
+.contact,:root[data-theme="dark"] .contact{border:0;border-radius:clamp(28px,5vw,72px) clamp(28px,5vw,72px) 0 0;padding:112px 0 34px;color:#fff;isolation:isolate;background:linear-gradient(#16215A 0%,#33337F 38%,#6C4488 calc(100% - 330px),#D0687A calc(100% - 190px),#FF9C72 calc(100% - 110px))}
 .contact::before,.contact::after{display:none}
-.contact-grid{margin-bottom:84px}
+.dusk{position:absolute;left:0;bottom:-1px;width:100%;height:max(330px,20.7vw);z-index:-1}
+.dusk .low-sun{fill:#FFD9A6}
+.dusk .back{fill:#5B3B77}
+.dusk .front{fill:#141C48}
+.contact-grid{margin-bottom:300px}
+/* the same dusk after dark: embers on the horizon, graphite hills */
+:root[data-theme="dark"] .contact{--top:#0F1218;--mid:#15161F;--low:#2B1F2B;--warm:#6E3B3A;--glow:#C46E50;--land:#0B0D12;background:linear-gradient(var(--top) 0%,var(--mid) 45%,var(--low) calc(100% - 300px),var(--warm) calc(100% - 180px),var(--glow) calc(100% - 104px))}
+:root[data-theme="dark"] .dusk .low-sun{fill:#FFC59E}
+:root[data-theme="dark"] .dusk .back{fill:#1F1A24}
+:root[data-theme="dark"] .dusk .front{fill:#0B0D12}
+:root[data-theme="dark"] :is(.brief dt,.contact p,.foot){color:#B9BCC6}
+:root[data-theme="dark"] .foot a{color:#E0E1E6}
 .contact .mono,.contact .mono .slash{color:#FFC9AC}
 .contact p{color:#D9DEF8}
 .brief dt{color:#C6CDF0}
 .brief > div,.brief > div:last-child{border-color:rgba(255,255,255,.18)}
 .copy{color:#fff;border-color:rgba(255,255,255,.34)}
-.foot{border-top-color:rgba(255,255,255,.16);color:#BCC4DE}
+.foot{border-top:0;color:#B4BEE6}
 .foot a{color:#DCE2FA}
 .contact .email{border-bottom-color:#FF9C7C}
 .contact .email:hover{color:#FFD6C2}
@@ -103,10 +111,27 @@
 @media screen and (max-width:560px){
   #graph .node text{font-size:20px}#graph .node.hub text{font-size:19px}#graph .node.me text{font-size:21px}
   .nav .wrap{height:56px;padding:0 9px 0 18px}
-  .contact-grid{margin-bottom:52px}
+  .contact-grid{margin-bottom:0}
+  .contact,:root[data-theme="dark"] .contact{padding-bottom:26px;background:linear-gradient(#16215A 0%,#33337F 38%,#6C4488 calc(100% - 330px),#D0687A calc(100% - 220px),#FF9C72 calc(100% - 128px),#141C48 calc(100% - 128px))}
+  :root[data-theme="dark"] .contact{background:linear-gradient(var(--top) 0%,var(--mid) 45%,var(--low) calc(100% - 330px),var(--warm) calc(100% - 215px),var(--glow) calc(100% - 128px),var(--land) calc(100% - 128px))}
+  .dusk{height:47vw;bottom:127px}
+  .foot{margin-top:calc(47vw + 70px);padding-top:0;min-height:100px;align-content:center}
 }
 @media screen and (max-width:350px){
   .nav .wrap{padding:0 7px 0 14px;gap:8px}.nav-tools{gap:5px}.brand b{font-size:16px}.nav .icon-btn{min-width:34px;padding:0 8px}.hire{padding:0 11px;font-size:13px;white-space:nowrap}
 }
+/* phones */
+@media screen{.hire{white-space:nowrap}}
+@media screen and (max-width:430px){.search-btn{display:none}}
+@media screen and (max-width:900px){
+  .nav ul.open{max-height:calc(100dvh - 96px);overflow-y:auto;overscroll-behavior:contain} /* a phone held sideways can scroll the menu */
+}
+@media screen and (min-width:561px) and (max-width:960px){.contact{padding-bottom:24px}.foot{padding-top:44px;align-items:center}.contact-grid{margin-bottom:270px}}
+@media (hover:none){
+  .item:not(.open) h4 button::after{height:100%;max-height:none} /* the whole line opens a project */
+  .brand,.foot a{padding:9px 0}
+  .brief dd a{display:inline-block;padding:8px 0;margin:-8px 0}
+  .trace-toggle{padding:10px 0;margin-top:0}
+}
 @media (prefers-reduced-motion:reduce){.w,.boat,.day .ground{animation:none}}
-@media print{.scenery{display:none!important}}
+@media print{.scenery,.dusk{display:none!important}}
