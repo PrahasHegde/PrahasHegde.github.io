@@ -23,7 +23,7 @@ Components in `src/components/` only handle layout and behaviour.
 - The first `MORE_SHOWN` entries of `more` are visible by default and printed in the PDF CV; the rest sit behind a button.
 - **Copy summary for a colleague** (contact section): a plain-text candidate summary for an email or ATS.
 - `src/polish.css` holds the final layer of depth, spacing and hover effects; it is screen only, so it never affects the PDF.
-- `Scenery.tsx` and `src/scenery.css` draw the light on the horizon at the top and the dusk scene in the contact section. Colours live in `src/palette.css`.
+- `Scenery.tsx` and `src/scenery.css` draw the opening scene (a gold-lit sphere in light mode, light on the horizon in dark mode) and the dusk scene in the contact section. Colours live in `src/palette.css`.
 - **Map of my work** (hero, default tab): an interactive, draggable map. Click a project or role to open it,
   or a focus area to filter the project list.
 - **Ask my portfolio** (hero, second tab): a retrieval engine over the site's own content that runs in the browser
