@@ -214,7 +214,7 @@ export const more: Project[] = [
     links: [{ label: 'View code', href: gh('Vision_pro_surveillance') }, { label: 'Paper draft', href: gh('Vision_Pro_Research-Paper') }] },
   { id: 'p-xray', title: 'Explainable X-ray AI', kicker: 'Explainable + edge AI', when: 'THWS · team of 3', hue: 'cv', tags: ['cv'],
     line: 'Pneumonia detection that shows where it looked',
-    body: ['A fine-tuned ResNet50 finds pneumonia on chest X-rays with 86.5% accuracy on 624 test images. It catches 94% of pneumonia cases, but also flags 26% of healthy scans. Grad-CAM and LIME show which regions drove each prediction.', 'A second part prunes a vision model for edge devices: removing half its weights cut the file from 39.6 to 21.7 MB. Built with Rohan Sanjay Patil and Vidya Padmanabha.'],
+    body: ['A fine-tuned ResNet50 finds pneumonia on chest X-rays with 86.5% accuracy on 624 test images. It catches 94% of pneumonia cases, but also flags 26% of healthy scans. Grad-CAM and LIME show which regions drove each prediction.', 'A second part prunes a vision model for edge devices: zeroing half its filters cut the zipped file from 39.6 to 21.7 MB. Built with Rohan Sanjay Patil and Vidya Padmanabha.'],
     links: [{ label: 'View code', href: gh('Explainable-and-Edge-Al') }] },
   { id: 'p-traffic', title: 'Traffic sign recognition', kicker: 'Custom ResNet', when: 'PyTorch', hue: 'cv', tags: ['cv'],
     line: 'Reads 43 kinds of road sign from a live webcam',
