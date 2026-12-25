@@ -116,6 +116,7 @@
   .sc-a{fill:var(--c-cv)} .sc-b{fill:var(--c-eval)}
   .sc-trail{stroke-width:4;stroke-linecap:round;opacity:.35}
   .sc-trail.a{stroke:var(--c-cv)} .sc-trail.b{stroke:var(--c-eval)}
+  .sc-hand path{stroke:var(--ink-2);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
   .sc-ball{fill:#fff;stroke:#111;stroke-width:1.5}
   .sc-depth{fill:var(--c-cv);fill-opacity:.2}
   .sc-flat{fill:var(--bg-2);stroke:var(--line-2)}

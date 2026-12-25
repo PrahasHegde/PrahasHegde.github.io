@@ -2,6 +2,7 @@
 // No LLM: curated answers for common questions, BM25 retrieval for everything else,
 // and every answer carries the sections it came from.
 import { about, demos, educationText, experience, featured, glance, interests, languagesText, more, profile, skills } from '../data/content';
+import { details } from '../data/details';
 import type { ReactNode } from 'react';
 
 export type Source = { id: string; label: string };
@@ -20,7 +21,7 @@ type Chunk = { id: string; label: string; text: string; tokens: string[] };
 const chunks: Chunk[] = [
   ...[...featured, ...more].map((p) => ({
     id: p.id, label: p.title,
-    text: [p.title, p.kicker, p.what ?? '', ...p.body.map(plain), ...(p.stack ?? []), p.tags.join(' '),
+    text: [p.title, p.kicker, p.what ?? '', ...p.body.map(plain), ...(p.stack ?? details[p.id]?.stack ?? []), ...(details[p.id]?.points ?? []), p.tags.join(' '),
       p.tags.includes('agents') ? 'agent agentic tool calling' : '', p.tags.includes('rag') ? 'rag retrieval search vector' : '',
       p.tags.includes('eval') ? 'evaluation benchmark llm training' : '', p.tags.includes('cv') ? 'computer vision image video detection' : ''].join(' '),
   })),

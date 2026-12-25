@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { experience, featured, more, profile } from '../data/content';
+import { details } from '../data/details';
 import { copyEmail, copySummary, jump, mailto, printCV, toggleTheme } from '../lib/ui';
 
 type Cmd = { t: string; g: string; k?: string; run: () => void };
@@ -28,7 +29,7 @@ export function CommandPalette({ open, setOpen }: { open: boolean; setOpen: (v: 
     { t: 'Kaggle', g: 'Link', run: go(profile.kaggle) },
     ...[...featured, ...more].map((p) => ({
       t: p.title, g: 'Project',
-      k: [p.kicker, ...p.tags, ...(p.stack ?? []), ...p.body.filter((b) => typeof b === 'string')].join(' '),
+      k: [p.kicker, ...p.tags, ...(p.stack ?? details[p.id]?.stack ?? []), ...(details[p.id]?.points ?? []), ...p.body.filter((b) => typeof b === 'string')].join(' '),
       run: () => jump(p.id),
     })),
     ...experience.map((r) => ({ t: `${r.org} · ${r.title}`, g: 'Role', run: () => jump(r.id) })),

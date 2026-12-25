@@ -3,6 +3,7 @@ import { flushSync } from 'react-dom';
 import { useInView } from 'framer-motion';
 import { withTransition } from '../lib/ui';
 import { demos, featured, filters, more, MORE_SHOWN, profile, tiebreakChart, type Filter, type Project } from '../data/content';
+import { details } from '../data/details';
 import { Arrow } from './Icons';
 import { Diagram, hasDiagram } from './Diagrams';
 import { SectionHead } from './SectionHead';
@@ -127,27 +128,28 @@ function ProjectDialog({ p, onClose }: { p: Project; onClose: () => void }) {
     ref.current?.scrollTo(0, 0);
   }, [p]);
   const close = () => ref.current?.close();
-  const flag = p.id === 'p-tiebreak';
-  const media = flag || hasVisual(p);
+  const more = details[p.id];
+  const full = { ...p, stack: p.stack ?? more?.stack, metrics: p.metrics ?? more?.metrics };
   return (
-    <dialog ref={ref} className={`pj${media ? '' : ' plain'}`} style={dot(p)} aria-labelledby="pj-title" onClose={onClose}
+    <dialog ref={ref} className="pj" style={dot(p)} aria-labelledby="pj-title" onClose={onClose}
       onClick={(e) => e.target === e.currentTarget && close()}
       onKeyDown={(e) => e.stopPropagation() /* the site search would open behind the pop-up */}>
       <div className="pj-in">
         <button type="button" className="pj-x" aria-label="Close" onClick={close}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
-        {media && <div className="pj-media">
-          {flag ? <Compare /> : <Visual p={p} link sizes="(max-width:860px) 94vw, 540px" />}
-          <Metrics p={p} />
-        </div>}
+        <div className="pj-media">
+          {p.id === 'p-tiebreak' ? <Compare /> : <Visual p={p} link sizes="(max-width:860px) 94vw, 540px" />}
+          <Metrics p={full} />
+          {full.stack && <><h4>Built with</h4><Stack p={full} /></>}
+        </div>
         <div className="pj-text">
           <span className="kick mono">{p.kicker} · {p.when}</span>
           <h3 id="pj-title">{p.title}</h3>
           <p className="pj-what">{p.what ?? `${p.line}.`}</p>
           {p.body.map((b, i) => <p key={i}>{b}</p>)}
           <TryThis p={p} />
-          <Stack p={p} />
           <Links p={p} />
         </div>
+        {more && <div className="pj-more"><h4>Highlights</h4><ul className="pj-points">{more.points.map((x) => <li key={x}>{x}</li>)}</ul></div>}
       </div>
     </dialog>
   );

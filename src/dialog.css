@@ -7,12 +7,10 @@
 
   html:has(.pj[open]){overflow:hidden}
   html:has(.pj[open]) body{padding-right:var(--sbw,0)} /* the scrollbar's width, so nothing shifts */
-  .pj{width:min(1080px,calc(100vw - 48px));max-width:none;max-height:min(860px,calc(100dvh - 48px));margin:auto;padding:0;border:1px solid var(--line-2);border-radius:28px;background:var(--surface);color:var(--ink);overflow:auto;overscroll-behavior:contain;box-shadow:0 40px 100px -30px rgba(0,0,0,.6);animation:pj-in .24s cubic-bezier(.2,.8,.2,1)}
+  .pj{width:min(1080px,calc(100vw - 48px));max-width:none;height:min(780px,calc(100dvh - 48px));max-height:none;margin:auto;padding:0;border:1px solid var(--line-2);border-radius:28px;background:var(--surface);color:var(--ink);overflow:auto;overscroll-behavior:contain;box-shadow:0 40px 100px -30px rgba(0,0,0,.6);animation:pj-in .24s cubic-bezier(.2,.8,.2,1)}
   :root[data-theme="light"] .pj{background:#fff}
-  .pj.plain{width:min(680px,calc(100vw - 48px))}
   .pj::backdrop{background:rgba(3,16,20,.62);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);animation:pj-fade .2s}
-  .pj-in{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:0 40px;padding:36px;align-items:start}
-  .pj.plain .pj-in{grid-template-columns:1fr}
+  .pj-in{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:0 40px;padding:32px 36px;align-items:start}
   .pj-x{position:sticky;top:16px;grid-column:1/-1;grid-row:1;justify-self:end;z-index:3;width:44px;height:44px;margin:-16px -16px -44px 0;display:grid;place-items:center;border:1px solid var(--line-2);border-radius:50%;background:var(--surface);color:var(--ink);cursor:pointer}
   :root[data-theme="light"] .pj-x{background:#fff}
   .pj-x:hover{border-color:var(--ink)}
@@ -26,17 +24,23 @@
   .pj-text h3{margin:0 0 10px;font-family:var(--display);font-weight:800;font-size:clamp(26px,2.6vw,34px);line-height:1.08;letter-spacing:-.025em}
   .pj-text p{margin:0 0 14px;font-size:16px;line-height:1.55;color:var(--ink-2);text-wrap:pretty}
   .pj-text .pj-what{font-size:18px;line-height:1.45;color:var(--ink)}
-  .pj-text .stack{margin:20px 0}
+  .pj h4{margin:22px 0 10px;font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .pj .stack{margin:0}
+  .pj-more{grid-column:1/-1;grid-row:3;margin-top:28px;border-top:1px solid var(--line)}
+  .pj-points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 40px;margin:0;padding:0;list-style:none}
+  .pj-points li{position:relative;padding-left:20px;font-size:15.5px;line-height:1.5;color:var(--ink-2);text-wrap:pretty}
+  .pj-points li::before{content:"";position:absolute;left:2px;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--dot)}
   .pj-text .links{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0}
   @keyframes pj-in{from{opacity:0;transform:translateY(14px) scale(.985)}}
   @keyframes pj-fade{from{opacity:0}}
 }
 @media screen and (max-width:860px){
-  .pj,.pj.plain{width:calc(100vw - 20px);max-height:calc(100dvh - 20px);border-radius:22px}
+  .pj{width:calc(100vw - 20px);height:calc(100dvh - 20px);border-radius:22px}
   .pj-in{grid-template-columns:minmax(0,1fr);padding:14px 14px 24px}
   .pj-x{top:10px;margin:8px 8px -52px 0}
   .pj-text{grid-row:3;padding:22px 6px 0}
-  .pj-media .metrics{padding:0 6px}
-  .pj.plain .pj-text{grid-row:2;padding-top:12px}
+  .pj-more{grid-row:4;margin:24px 6px 0}
+  .pj-points{grid-template-columns:minmax(0,1fr)}
+  .pj-media :is(.metrics,.stack,h4){padding:0 6px}
 }
 @media (prefers-reduced-motion:reduce){.pj,.pj::backdrop{animation:none}}
