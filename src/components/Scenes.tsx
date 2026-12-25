@@ -225,21 +225,6 @@ const scenes: Record<string, ReactNode> = {
       <T x={240} y={280} c="on">detect in every slice, then merge</T>
     </Scene>
   ),
-  'p-lyric': (
-    <Scene label="A song's beat above a row of painted scenes, with the lyrics appearing in time">
-      {Array.from({ length: 33 }, (_, i) => { const h = 10 + Math.abs(Math.sin(i * 0.9) * 26 + Math.sin(i * 0.37) * 18); return <rect key={i} className={i < 15 ? 'sc-fill' : 'sc-track'} x={42 + i * 12} y={74 - h / 2} width="6" height={h} rx="3" />; })}
-      {[0, 1, 2].map((i) => <g key={i}><rect className={i === 1 ? 'sc-out' : 'sc-panel'} x={40 + i * 138} y="120" width="124" height="84" rx="10" /><circle className={['sc-a', 'sc-b', 'sc-small'][i]} cx={76 + i * 146} cy="152" r="15" opacity=".75" /><path className="sc-wire on" d={`M${50 + i * 138} 188Q${80 + i * 138} 152 ${106 + i * 138} 178T${154 + i * 138} 168`} /></g>)}
-      <g className="sc-quote"><rect className="sc-pos" x="196" y="226" width="58" height="28" rx="6" /><T x={190} y={246} a="end">every word</T><T x={225} y={246}>lands</T><T x={262} y={246} a="start">on the beat</T></g>
-    </Scene>
-  ),
-  'p-alpine': (
-    <Scene label="A face read for its mood, turned into sound over an Alpine landscape">
-      <circle className="sc-b" cx="392" cy="70" r="22" opacity=".8" /><g className="sc-hills"><path className="sc-hill" d="M0 226 96 122 164 186 262 84 352 178 412 132 480 196V300H0Z" /></g><path className="sc-ground" d="M0 226Q120 196 240 226T480 218V300H0Z" />
-      <circle className="sc-orb" cx="92" cy="92" r="42" /><circle className="sc-dot" cx="78" cy="84" r="4" /><circle className="sc-dot" cx="106" cy="84" r="4" /><path className="sc-bone hot" strokeWidth="4" d="M74 102Q92 120 110 102" />
-      <path className="sc-wire on" d="M146 92H172" />{Array.from({ length: 13 }, (_, i) => { const h = 12 + Math.abs(Math.sin(i * 1.1)) * 42; return <rect key={i} className="sc-fill" x={186 + i * 12} y={92 - h / 2} width="6" height={h} rx="3" />; })}
-      <T x={240} y={272} c="on">mood + season + time of day</T>
-    </Scene>
-  ),
   'p-particle': (
     <Scene label="Two balls in flight followed through noisy points and a gap where the sensor drops out">
       <rect className="sc-flat" x="204" y="34" width="92" height="206" rx="8" strokeDasharray="5 6" />

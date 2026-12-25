@@ -124,7 +124,7 @@ function Tile({ p, onOpen }: { p: Project; onOpen: () => void }) {
 
 const vision = (p: Project) => p.hue === 'cv' || p.hue === 'robotics';
 const RAILS = [
-  { title: 'Language models, RAG and data', items: more.filter((p) => !vision(p)) },
+  { title: 'Language models, data and machine learning', items: more.filter((p) => !vision(p)) },
   { title: 'Computer vision and robotics', items: more.filter(vision) },
 ];
 

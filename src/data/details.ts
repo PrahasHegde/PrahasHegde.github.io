@@ -169,17 +169,6 @@ export const details: Record<string, Details> = {
     'The detections are merged into one list for the whole image.',
     'Results are explored in FiftyOne.',
   ] },
-  'p-lyric': { stack: ['Llama 3 (Ollama)', 'Flux', 'OpenCV', 'Manim', 'MoviePy', 'Streamlit'], points: [
-    'Takes an MP3 and the song’s data, and returns a 1920 × 1080 video.',
-    'Slow zooms and pans pulse with the beat, and colours react to the energy of the music.',
-    'Lyrics appear word by word.',
-    'Up to eight images are generated at once, and cached so later renders are faster.',
-  ] },
-  'p-alpine': { stack: ['DeepFace', 'Pedalboard', 'Python', 'HTML, CSS, JavaScript'], points: [
-    'Sad or stressed moods get a calmer, more spacious mix; happy ones a brighter sound.',
-    'An interactive map lets you play sounds from Austria’s nature regions.',
-    'Download a track as MP3 or share it with a QR code.',
-  ] },
   'p-particle': { stack: ['Particle filters', 'K-means', 'Hungarian matching', 'Python'], points: [
     'Each ball’s state is its position and velocity, moving under gravity.',
     'The filters keep estimating while the sensor drops out.',
