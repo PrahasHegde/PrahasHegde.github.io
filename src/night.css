@@ -92,3 +92,25 @@ section{padding:92px 0;scroll-margin-top:72px}
 /* small phones: the search button keeps its name for screen readers, and the bar keeps its edge */
 @media screen and (max-width:560px){.search-btn .lbl{display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}}
 @media screen and (max-width:380px){.nav .wrap{padding:0 7px 0 14px;gap:8px}.nav-tools{gap:5px}.brand b{font-size:16.5px}.nav .hire{padding:0 13px;font-size:14px}}
+
+/* ---------- alignment ---------- */
+@media screen{
+.card.flag .bar-row .lbl b{margin-right:.05em} /* the tight letter spacing pushed the figure past its bar */
+.glance .v,.glance .v small{text-wrap:balance}
+.item .state{line-height:1}
+}
+@media screen and (min-width:861px){
+  /* the current job's card has the same text edge as the jobs below, and clears the heading */
+  .timeline{margin-top:62px}
+  .timeline .current .body{margin-left:-16px;padding-left:27px}
+}
+@media screen and (max-width:560px){.panel-win{height:470px}}
+/* small laptops and tablets on their side: two cards a row, so the links stay on one line */
+@media screen and (min-width:761px) and (max-width:1180px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card.flag{grid-column:1/-1}}
+/* cards in a row share one height, with their links on one line at the bottom */
+@media screen{
+.cards{align-items:stretch}
+.card:not(.flag){display:flex;flex-direction:column}
+.card:not(.flag) .card-body{flex:1;display:flex;flex-direction:column}
+.card:not(.flag) .card-foot{margin-top:auto}
+}

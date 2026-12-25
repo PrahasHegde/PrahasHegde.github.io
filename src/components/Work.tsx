@@ -71,9 +71,9 @@ function Visual({ p, sizes, link }: { p: Project; sizes: string; link?: boolean 
     <div className={`visual${demo ? ' framed' : ''}`}>
       {demo ? (link ? <a href={demo.href} {...ext} aria-label={`Open ${demo.title} (new tab)`}>{shot}</a> : <div className="frame">{shot}</div>)
         : p.video && link ? (
-          <video controls playsInline preload="none" poster={`${p.video.src}.webp`} aria-label={p.video.label}>
+          <video key={p.id} controls playsInline preload="none" poster={`${p.video.src}.webp`} aria-label={p.video.label}>
             <source src={`${p.video.src}.mp4`} type="video/mp4" />
-            <track kind="captions" src={`${p.video.src}.vtt`} srcLang="en" label="English" default />
+            {!p.video.silent && <track kind="captions" src={`${p.video.src}.vtt`} srcLang="en" label="English" default />}
           </video>
         )
         : p.photo ? <><Shot src={p.photo.src} alt={p.photo.alt} w={p.photo.w} sizes={sizes} />{p.video && <span className="live film">▶ Video · {p.video.length}</span>}</>
@@ -139,6 +139,22 @@ function ProjectDialog({ p, onClose }: { p: Project; onClose: () => void }) {
     }
     ref.current?.scrollTo(0, 0);
   }, [p]);
+  // On a low window the content scales down a little, so the whole project shows without scrolling. Phones scroll as usual.
+  useEffect(() => {
+    const fit = () => {
+      const d = ref.current, box = d?.firstElementChild as HTMLElement | null;
+      if (!d || !box) return;
+      let z = 1;
+      box.style.zoom = '1';
+      if (!window.matchMedia('(min-width:861px)').matches) return;
+      while (d.scrollHeight > d.clientHeight && z > 0.68) box.style.zoom = String(z -= 0.02);
+    };
+    fit();
+    let live = true;
+    void document.fonts?.ready.then(() => live && fit());
+    window.addEventListener('resize', fit);
+    return () => { live = false; window.removeEventListener('resize', fit); };
+  }, [p]);
   const close = () => ref.current?.close();
   const more = details[p.id];
   const full = { ...p, stack: p.stack ?? more?.stack, metrics: p.metrics ?? more?.metrics };
@@ -150,7 +166,6 @@ function ProjectDialog({ p, onClose }: { p: Project; onClose: () => void }) {
         <button type="button" className="pj-x" aria-label="Close" onClick={close}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
         <div className="pj-media">
           {p.id === 'p-tiebreak' ? <Compare /> : <Visual p={p} link sizes="(max-width:860px) 94vw, 540px" />}
-          <Metrics p={full} />
           {full.stack && <><h4>Built with</h4><Stack p={full} /></>}
         </div>
         <div className="pj-text">
@@ -158,6 +173,7 @@ function ProjectDialog({ p, onClose }: { p: Project; onClose: () => void }) {
           <h3 id="pj-title">{p.title}</h3>
           <p className="pj-what">{p.what ?? `${p.line}.`}</p>
           {p.body.map((b, i) => <p key={i}>{b}</p>)}
+          <Metrics p={full} />
           <TryThis p={p} />
           <Links p={p} />
         </div>

@@ -42,8 +42,8 @@ export type Project = {
   links?: Link[];
   note?: string;
   /** A photo for the card, used instead of a drawing. Needs a `-720.webp` version next to it. */
-  /** A film for the pop-up. Expects `.mp4`, `.webp` (first picture) and `.vtt` (captions) with this path. */
-  video?: { src: string; label: string; length: string };
+  /** A film for the pop-up. Expects `.mp4`, `.webp` (first picture) and, unless `silent`, `.vtt` (captions) with this path. */
+  video?: { src: string; label: string; length: string; silent?: boolean };
   photo?: { src: string; alt: string; /** Width in pixels, if not 1200. Always 16:10. */ w?: number };
 };
 
@@ -228,6 +228,7 @@ export const more: Project[] = [
       "I built the computer vision, which detects and recognises objects on the robot's camera feed, and worked on its movement using ROS.",
       'Live “Hexa Cam” video runs in a Flask web page with people, vehicles and laptops labelled. Temperature, humidity, gas and distance sensors feed a survival-chance rating, and a Blynk dashboard shows live gauges and history charts.'],
     stack: ['Python', 'ROS', 'OpenCV', 'Object detection', 'Machine learning', 'Flask', 'Arduino', 'Blynk', 'Embedded systems'],
+    video: { src: '/assets/hexapod-walk', label: 'The hexapod stands up on six legs and walks across a stone floor (no sound)', length: '35 sec', silent: true },
     photo: { src: '/assets/hexapod-robot.webp', w: 796, alt: 'Grey six-legged robot with a front-mounted camera and ultrasonic sensor, standing on stone paving' } },
   { id: 'p-xray', title: 'Explainable X-ray AI', kicker: 'Explainable + edge AI', when: 'THWS · team of 3', hue: 'cv', tags: ['cv'],
     line: 'Pneumonia detection that shows where it looked',
