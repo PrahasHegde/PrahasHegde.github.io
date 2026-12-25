@@ -19,7 +19,8 @@ const HUBS: { id: Hue; label: string; ang: number }[] = [
   { id: 'rag', label: 'RAG & retrieval', ang: 272 },
   { id: 'agents', label: 'Agents & tool use', ang: 335 },
   { id: 'eval', label: 'Evals & post-training', ang: 28 },
-  { id: 'cv', label: 'Computer vision', ang: 121 },
+  { id: 'robotics', label: 'Robotics', ang: 78 },
+  { id: 'cv', label: 'Computer vision', ang: 135 },
 ];
 
 // The main projects and roles (not all of them): which focus areas they connect to, and where they sit.
@@ -32,12 +33,13 @@ const LEAVES: { id: string; label: string; hubs: Hue[]; ang: number; target: str
   { id: 'push', label: 'Pushback', hubs: ['agents', 'rag'], ang: 319, target: 'p-pushback', desc: 'Checks unfair letters claim by claim against current law' },
   { id: 'money', label: 'MoneyWise', hubs: ['agents'], ang: 341, target: 'p-moneywise', desc: 'Tool-calling agent over your own transactions' },
   { id: 'patch', label: 'PatchPilot', hubs: ['agents', 'eval'], ang: 3, target: 'p-patchpilot', desc: 'Planner + coder agents, verified by independent pytest runs' },
-  { id: 'grpo', label: 'Gemma GRPO', hubs: ['eval'], ang: 23, target: 'p-grpo', desc: 'Post-training a 2B model to reason: 55% vs 25% baseline' },
-  { id: 'tiebreak', label: 'Tiebreak eval', hubs: ['eval'], ang: 43, target: 'p-tiebreak', desc: '8 models, 684 graded answers: 43% from memory, 91% with the rules' },
-  { id: 'pulse', label: 'Social Pulse', hubs: ['eval'], ang: 63, target: 'p-pulse', desc: 'Transformer ensemble, benchmarked on 12,284 tweets' },
-  { id: 'air', label: 'AirTouchpad', hubs: ['cv'], ang: 84, target: 'p-airtouchpad', desc: 'Live: handwriting in the air, read by CNNs in your browser' },
-  { id: 'secure', label: 'Secure AI lock', hubs: ['cv'], ang: 104, target: 'p-secure', desc: 'Stereo-vision anti-spoofing smart lock' },
-  { id: 'garmi', label: 'GARMI robot', hubs: ['cv'], ang: 124, target: 'p-garmi', desc: 'Vision for a care robot: recognises people, follows them and acts on hand signs' },
+  { id: 'grpo', label: 'Gemma GRPO', hubs: ['eval'], ang: 20, target: 'p-grpo', desc: 'Post-training a 2B model to reason: 55% vs 25% baseline' },
+  { id: 'tiebreak', label: 'Tiebreak eval', hubs: ['eval'], ang: 37, target: 'p-tiebreak', desc: '8 models, 684 graded answers: 43% from memory, 91% with the rules' },
+  { id: 'pulse', label: 'Social Pulse', hubs: ['eval'], ang: 54, target: 'p-pulse', desc: 'Transformer ensemble, benchmarked on 12,284 tweets' },
+  { id: 'air', label: 'AirTouchpad', hubs: ['cv'], ang: 110, target: 'p-airtouchpad', desc: 'Live: handwriting in the air, read by CNNs in your browser' },
+  { id: 'secure', label: 'Secure AI lock', hubs: ['cv'], ang: 126, target: 'p-secure', desc: 'Stereo-vision anti-spoofing smart lock' },
+  { id: 'garmi', label: 'GARMI robot', hubs: ['robotics', 'cv'], ang: 73, target: 'p-garmi', desc: 'Vision for a care robot: recognises people, follows them and acts on hand signs' },
+  { id: 'hexapod', label: 'Hexapod', hubs: ['robotics', 'cv'], ang: 91, target: 'p-hexapod', desc: 'Six-legged rescue robot: object detection, plus movement with ROS' },
   { id: 'drowsy', label: 'DrowsyGuard', hubs: ['cv'], ang: 143, target: 'p-drowsy', desc: 'Live: driver fatigue detection in the browser' },
   { id: 'football', label: 'Football vision', hubs: ['cv'], ang: 162, target: 'p-football', desc: 'Player tracking and tactical analysis from match video' },
 ];
@@ -175,7 +177,7 @@ export function WorkGraph() {
         viewBox={narrow ? "105 55 550 530" : `0 62 ${W} 516`} // no empty margins, so the labels stay readable
         className={`${focus ? 'focused' : ''} ${narrow ? 'narrow' : ''}`}
         role="group"
-        aria-label="A map of Prahas's work: five focus areas (agents, retrieval, evals and post-training, computer vision, knowledge graphs and data) connected to the projects and roles behind them."
+        aria-label="A map of Prahas's work: six focus areas (agents, retrieval, evals and post-training, robotics, computer vision, knowledge graphs and data) connected to the projects and roles behind them."
       >
         <g>
           {links.map(([a, b]) => {

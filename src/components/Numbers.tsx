@@ -43,7 +43,7 @@ function Tile({ to, kicker, className = '', i, children }: { to: string; kicker:
 const all = [...featured, ...more];
 const fields: { label: string; tag: Tag }[] = [
   { label: 'Agents', tag: 'agents' }, { label: 'RAG', tag: 'rag' }, { label: 'Evals', tag: 'eval' },
-  { label: 'Vision', tag: 'cv' }, { label: 'Data', tag: 'data' },
+  { label: 'Vision', tag: 'cv' }, { label: 'Robotics', tag: 'robotics' }, { label: 'Data', tag: 'data' },
 ];
 const segs = fields.map((f) => ({ ...f, n: all.filter((p) => p.tags.includes(f.tag)).length }));
 const h = (v: string) => ({ ['--h' as string]: v });

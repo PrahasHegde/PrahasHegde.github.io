@@ -2,8 +2,8 @@
 // components only handle layout and behaviour.
 import type { ReactNode } from 'react';
 
-export type Tag = 'agents' | 'rag' | 'eval' | 'cv' | 'data';
-export type Hue = 'agents' | 'rag' | 'eval' | 'cv' | 'data';
+export type Tag = 'agents' | 'rag' | 'eval' | 'cv' | 'robotics' | 'data';
+export type Hue = 'agents' | 'rag' | 'eval' | 'cv' | 'robotics' | 'data';
 
 export const profile = {
   name: 'Prahas Hegde',
@@ -42,7 +42,7 @@ export type Project = {
   links?: Link[];
   note?: string;
   /** A photo for the card, used instead of a drawing. Needs a `-720.webp` version next to it. */
-  photo?: { src: string; alt: string };
+  photo?: { src: string; alt: string; /** Width in pixels, if not 1200. Always 16:10. */ w?: number };
 };
 
 const live = (app: string) => `https://${app}.vercel.app`;
@@ -71,8 +71,8 @@ export const featured: Project[] = [
     title: 'GARMI care robot',
     kicker: 'Robotics + computer vision',
     when: 'robo.innovate · Oct 2026',
-    hue: 'cv',
-    tags: ['cv'],
+    hue: 'robotics',
+    tags: ['robotics', 'cv'],
     what: 'Vision that lets a care robot recognise people, follow them and act on hand signs.',
     body: [
       "GARMI is TUM's research robot for elderly care. At the robo.innovate hackathon I built the computer vision in a team of five; my teammates built the voice agent, the animated face and the ROS 2 integration.",
@@ -218,6 +218,14 @@ export const more: Project[] = [
     line: 'A lock that a photo of you can’t open',
     body: ["Uses stereo vision to check real depth in real time, so a printed photo or a screen can't unlock it. Runs on a Raspberry Pi 5 with two camera modules. Demonstrated live at the CAIRO.thws expo.", 'We compared several face-recognition pipelines. The one we chose (YuNet + SFace) made no errors at 15 ms per frame, in a small test of 150 images and three people.'],
     links: [{ label: 'View code', href: gh('Vision_pro_surveillance') }, { label: 'Paper draft', href: gh('Vision_Pro_Research-Paper') }] },
+  { id: 'p-hexapod', title: 'Hexapod Rescue Robot', kicker: 'Robotics + computer vision', when: 'Aug 2023 – Jun 2024', hue: 'robotics', tags: ['robotics', 'cv'],
+    line: 'A six-legged robot that scouts for trapped workers',
+    what: 'A six-legged robot for search and rescue in quarries and excavation sites. It streams live camera video with object detection and reports environmental readings to help rescuers judge survival chances.',
+    body: ["When workers are trapped in a quarry or excavation site, rescuers often know little about the conditions inside. This six-legged robot is designed to go in first, over rough, confined ground that wheeled and tracked robots can't reach. A team project at Goa College of Engineering, Aug 2023 – Jun 2024.",
+      "I built the computer vision, which detects and recognises objects on the robot's camera feed, and worked on its movement using ROS.",
+      'Live “Hexa Cam” video runs in a Flask web page with people, vehicles and laptops labelled. Temperature, humidity, gas and distance sensors feed a survival-chance rating, and a Blynk dashboard shows live gauges and history charts.'],
+    stack: ['Python', 'ROS', 'OpenCV', 'Object detection', 'Machine learning', 'Flask', 'Arduino', 'Blynk', 'Embedded systems'],
+    photo: { src: '/assets/hexapod-robot.webp', w: 796, alt: 'Grey six-legged robot with a front-mounted camera and ultrasonic sensor, standing on stone paving' } },
   { id: 'p-xray', title: 'Explainable X-ray AI', kicker: 'Explainable + edge AI', when: 'THWS · team of 3', hue: 'cv', tags: ['cv'],
     line: 'Pneumonia detection that shows where it looked',
     body: ['A fine-tuned ResNet50 finds pneumonia on chest X-rays with 86.5% accuracy on 624 test images. It catches 94% of pneumonia cases, but also flags 26% of healthy scans. Grad-CAM and LIME show which regions drove each prediction.', 'A second part prunes a vision model for edge devices: zeroing half its filters cut the zipped file from 39.6 to 21.7 MB. Built with Rohan Sanjay Patil and Vidya Padmanabha.'],
@@ -347,6 +355,7 @@ export const filters: { id: Filter; label: string }[] = [
   { id: 'rag', label: 'RAG & retrieval' },
   { id: 'eval', label: 'Evals & post-training' },
   { id: 'cv', label: 'Computer vision' },
+  { id: 'robotics', label: 'Robotics' },
   { id: 'data', label: 'Graphs, data & ML' },
 ];
 

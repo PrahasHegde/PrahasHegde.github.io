@@ -96,7 +96,7 @@
 :root[data-theme] :is(.sec-head .mono .slash,.m-kicker .slash){color:inherit}
 /* the deep panels share one petrol, lit from a corner */
 :root[data-theme] :is(.fit-pick,.card.flag .compare,.manifesto){background:radial-gradient(80% 110% at 100% 0%,rgba(22,140,146,.85),transparent 70%),radial-gradient(70% 80% at 0% 100%,rgba(14,104,112,.6),transparent 72%),#062F38}
-:root[data-theme] .fit-pick{--ink:#fff;--ink-2:#D3E6E6;--muted:#D0E4E4;--surface:rgba(255,255,255,.14);--line:rgba(255,255,255,.16);--line-2:rgba(255,255,255,.34);--c-agents:#FF9E7A;--c-rag:#7ADCE0;--c-eval:#FFCB6B;--c-cv:#B5DE86;--c-data:#B3BEFF;color:#fff}
+:root[data-theme] .fit-pick{--ink:#fff;--ink-2:#D3E6E6;--muted:#D0E4E4;--surface:rgba(255,255,255,.14);--line:rgba(255,255,255,.16);--line-2:rgba(255,255,255,.34);--c-agents:#FF9E7A;--c-rag:#7ADCE0;--c-eval:#FFCB6B;--c-cv:#B5DE86;--c-robotics:#F5AEDA;--c-data:#B3BEFF;color:#fff}
 :root[data-theme="light"] .card.flag{box-shadow:0 1px 2px rgba(6,38,45,.05),0 50px 90px -56px rgba(6,60,70,.7)}
 :root[data-theme="light"] .card.flag .card-body{border-color:rgba(6,38,45,.1)}
 :root[data-theme] .card.flag .compare .note,:root[data-theme] .card.flag .bar-row .lbl,:root[data-theme] .card.flag .bar-row:not(:last-child) .lbl b{color:#C4DCDD}
