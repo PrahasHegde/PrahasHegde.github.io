@@ -55,18 +55,16 @@
   :root[data-theme="dark"] .contact{background:linear-gradient(#17161A 0%,#1A1619 42%,#33211C calc(100% - 330px),#8A4524 calc(100% - 245px),#E58A3A calc(100% - 170px),#FFC46B calc(100% - 128px),#0B0B0D calc(100% - 128px))}
 }
 
-/* ---------- page rhythm, both modes: less empty space, intros beside their titles ---------- */
+/* ---------- page rhythm, both modes: less empty space, each intro right under its title ---------- */
 @media screen{
 .horizon{padding-bottom:88px}
 section{padding:92px 0;scroll-margin-top:72px}
 #demos{padding-top:40px}
 #interests{padding-top:28px}
-.sec-head{max-width:none;margin-bottom:40px}
+.sec-head{display:block;max-width:none;margin-bottom:36px}
+.sec-head h2{margin-bottom:0}
+.sec-head p{max-width:72ch;margin-top:14px;color:var(--ink-2);font-size:clamp(17px,1.35vw,19px);line-height:1.5}
 .manifesto{padding:118px 0}
-}
-@media screen and (min-width:961px){
-  .sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,42ch);gap:24px 64px;align-items:end}
-  .sec-head h2{margin-bottom:0}
 }
 @media screen and (min-width:1360px){
   .hero .lede-kinetic{max-width:none}

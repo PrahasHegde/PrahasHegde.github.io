@@ -55,7 +55,7 @@ export function Stage() {
     <section id="demos">
       <div className="wrap">
         <SectionHead n="01" kicker="Live demos" title="Don’t take my word for it">
-          {demos.length} apps I built and deployed. Pick one and use it: the real thing, not a recording.
+          Pick any of these {demos.length} apps and try it yourself. I built and deployed them all.
         </SectionHead>
         <div className="stage-wrap" style={{ ['--dot' as string]: `var(--c-${hueOf(d.id)})` }}>
         <Reveal className="stage">

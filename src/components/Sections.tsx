@@ -13,7 +13,7 @@ export function Experience() {
     <section id="experience">
       <div className="wrap">
         <SectionHead n="02" kicker="Experience" title="Where I’ve worked">
-          Hands-on in industry since 2023: LLM systems in BMW plants, real-time ML pipelines, lane detection and customer-support AI.
+          In industry since 2023, from customer-support AI to LLM systems for BMW plants.
         </SectionHead>
         <ol className="timeline">
           {experience.map((r) => (
@@ -160,7 +160,7 @@ export function Interests() {
     <section id="interests">
       <div className="wrap">
         <SectionHead n="07" kicker="Beyond work" title="Off the clock">
-          The things that keep me curious, patient and moving, on and off the trail.
+          What keeps me curious, patient and moving.
         </SectionHead>
         <div className="interests">
           {interests.map((it, i) => {

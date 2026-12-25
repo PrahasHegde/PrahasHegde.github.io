@@ -228,7 +228,7 @@ export function Work() {
     <section id="work">
       <div className="wrap">
         <SectionHead n="03" kicker="Selected work" print="Projects" title="Things I’ve built">
-          The {featured.length} projects I’d show you first, then {more.length} more to slide through. Click any picture for the full story.
+          My top {featured.length} first, then {more.length} more to slide through. Click any picture for the full story.
         </SectionHead>
 
         <div className="filters" role="group" aria-label="Filter projects">
