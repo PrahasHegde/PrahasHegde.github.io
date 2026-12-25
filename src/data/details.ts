@@ -158,12 +158,6 @@ export const details: Record<string, Details> = {
     'A pricing simulator estimates gross profit from price, cost and units.',
     'Saved answers keep their citations and the time they were retrieved.',
   ] },
-  'p-lessons': { stack: ['FastAPI', 'React + TS', 'OpenAI', 'RAG', 'SQLite vector search'], points: [
-    'Teams report incidents in a form, with images and documents attached.',
-    'AI drafts lessons learned, best practices and preventive actions.',
-    'Finds similar past incidents by meaning, with keyword search as a fallback.',
-    'Department analytics show trends across incidents.',
-  ] },
   'p-trainer': { stack: ['MediaPipe Pose', 'OpenCV', 'NumPy', 'Python'], metrics: [{ v: '30+', l: 'FPS on a CPU' }, { v: '33', l: 'body landmarks' }], points: [
     'The elbow angle comes from the shoulder, elbow and wrist positions.',
     'A rep counts only after a full move between “down” and “up”.',

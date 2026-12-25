@@ -217,13 +217,6 @@ const scenes: Record<string, ReactNode> = {
       <path className="sc-wire on" d="M154 132H178" /><T x={166} y={250} c="on">confirmed match</T><T x={383} y={250}>kept apart</T>
     </Scene>
   ),
-  'p-lessons': (
-    <Scene label="A quality issue searched against past incidents, a knowledge base and the web, leading to a preventive action">
-      <rect className="sc-panel" x="28" y="108" width="100" height="84" rx="12" /><g className="sc-hand"><path d="M78 124 100 162H56ZM78 138V148M78 154V155" /></g><T x={78} y={182}>issue</T>
-      {['past incidents', 'knowledge base', 'the web'].map((l, i) => <g key={l}><path className="sc-wire" d={`M128 150C156 150 150 ${72 + i * 78} 176 ${72 + i * 78}`} /><rect className="sc-panel" x="176" y={50 + i * 78} width="140" height="44" rx="11" /><T x={246} y={77 + i * 78} c="on">{l}</T><path className="sc-wire on" d={`M316 ${72 + i * 78}C344 ${72 + i * 78} 330 150 352 150`} /></g>)}
-      <rect className="sc-out" x="352" y="108" width="102" height="84" rx="12" /><g className="sc-yes" transform="translate(403,136)"><circle r="15" /><path d="M-6 0l4 5 8-9" /></g><T x={403} y={178} c="on">prevent</T>
-    </Scene>
-  ),
   'p-sahi': (
     <Scene label="A large image cut into slices, with small objects found inside single slices">
       <rect className="sc-panel" x="40" y="36" width="400" height="216" rx="8" /><path className="sc-line" d="M140 36V252M240 36V252M340 36V252M40 108H440M40 180H440" strokeDasharray="6 7" />
