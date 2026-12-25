@@ -11,6 +11,7 @@ import './stage.css';
 import './polish.css';
 import './scenery.css';
 import './numbers.css';
+import './dialog.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

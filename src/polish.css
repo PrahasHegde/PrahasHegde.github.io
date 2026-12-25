@@ -85,7 +85,7 @@ main > section + section{border-top:0}
 .visual{border-bottom:0;background:
   radial-gradient(90% 90% at 88% 0%,color-mix(in srgb,var(--dot) 44%,transparent),transparent 72%),
   color-mix(in srgb,var(--dot) 17%,var(--surface))}
-.visual.framed a{height:auto;position:absolute;inset:26px 26px -8px}
+.visual.framed :is(a,.frame){height:auto;position:absolute;inset:26px 26px -8px}
 .visual.framed img{object-position:left top;border-radius:12px 12px 0 0;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 9%,transparent),0 26px 50px -18px color-mix(in srgb,var(--dot) 60%,rgba(0,0,0,.6))}
 .visual.framed .live{left:12px;bottom:22px}
 .visual .diagram{background:none}
@@ -141,7 +141,7 @@ main > section + section{border-top:0}
   .stage-go{inset:auto 0 0;padding:0 0 34px;background:none}
 }
 @media screen and (max-width:980px){.card.flag .card-body{border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0}}
-@media screen and (max-width:760px){.visual.framed a{inset:20px 20px -8px}}
+@media screen and (max-width:760px){.visual.framed :is(a,.frame){inset:20px 20px -8px}}
 
 @media screen and (max-width:380px){.card-foot a,.toggle{font-size:13px}.card-foot,.card-foot .links{gap:0 9px}}
 @media screen and (max-width:340px){.card-foot a,.toggle{font-size:12px}.card-foot,.card-foot .links{gap:0 7px}}

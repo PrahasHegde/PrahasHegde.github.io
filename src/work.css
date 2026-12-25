@@ -27,14 +27,13 @@
   .card.flag .bar-row:last-child{margin:0}
 
   .visual{position:relative;aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line);background:var(--bg-2)}
-  .visual a{display:block;height:100%}
+  .visual a,.frame{display:block;height:100%}
   .visual img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
   .card:hover .visual img{transform:scale(1.02)}
   .visual .live{position:absolute;left:14px;bottom:14px;padding:6px 10px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff}
   .visual .diagram{height:100%;margin:0;padding:12px;border:0;border-radius:0;display:grid;align-items:center}
 
   .detail{display:none}
-  .card .detail.open{display:block}
   .card-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
   .card-foot .links{margin:0}
   .toggle{margin-left:auto;padding:4px 0;border:0;background:none;color:var(--muted);font:500 14.5px var(--body);cursor:pointer}
@@ -48,14 +47,11 @@
   .item h4 button{all:unset;display:block;padding:17px 0;cursor:pointer}
   .item h4 button::after{content:"";position:absolute;left:0;right:0;top:0;height:56px}
   .item h4 button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-  .item:hover h4,.item.open h4{color:var(--accent)}
+  .item:hover h4{color:var(--accent)}
   .item .line{color:var(--muted);font-size:15.5px}
   .item .live{color:var(--ink-2)}
-  .chev{width:8px;height:8px;border-right:1.6px solid var(--muted);border-bottom:1.6px solid var(--muted);transform:translateY(-2px) rotate(45deg);transition:transform .2s}
-  .item.open .chev{transform:translateY(2px) rotate(-135deg)}
-  .item.open .detail{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:start;padding:4px 0 32px}
-  .item .detail p{max-width:66ch}
-  .item .detail img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+  .chev{width:8px;height:8px;border-right:1.6px solid var(--muted);border-bottom:1.6px solid var(--muted);transform:rotate(-45deg);transition:transform .2s}
+  .item:hover .chev{transform:translateX(3px) rotate(-45deg)}
 }
 @media screen and (max-width:980px){
   .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -75,7 +71,6 @@
   .item h4 button{padding:0}
   .item h4 button::after{height:100%;max-height:76px}
   .item .line{grid-row:2;grid-column:1/-1;font-size:14.5px;margin-top:3px}
-  .item.open .detail{grid-template-columns:1fr;gap:18px;padding:14px 0 12px}
   .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*clamp(16px,4.4vw,24px));padding-inline:clamp(16px,4.4vw,24px)}
   .filters::-webkit-scrollbar{display:none}
   .chip{flex:none}
@@ -87,8 +82,8 @@
   html .stack{margin-bottom:0}
   html .metrics{margin:0}
   html .item p,html .skill li{line-height:1.28}
-  .kick,.item .line,.state,.chev,.toggle,.visual,.card-foot,.try,.item .detail img{display:none!important}
-  .item h4 button{all:unset}
+  .kick,.item .line,.state,.chev,.toggle,.visual,.card-foot,.try,.pj{display:none!important}
+  .item h4 button,.card h3 button{all:unset}
   .item .detail,.item .detail > div{display:inline}
 }
 /* Drawn scenes for projects without a screenshot (Scenes.tsx) */

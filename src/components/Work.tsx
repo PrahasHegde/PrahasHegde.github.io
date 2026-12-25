@@ -53,80 +53,121 @@ function Compare() {
   );
 }
 
-/** A project card: one picture, one sentence. The detail opens on request and always prints in the CV. */
-function Card({ p, flag }: { p: Project; flag?: boolean }) {
-  const [open, setOpen] = useState(false);
+const dot = (p: Project) => ({ ['--dot' as string]: `var(--c-${p.hue})` });
+
+function Metrics({ p }: { p: Project }) {
+  return p.metrics ? <div className="metrics">{p.metrics.map((m) => <div key={m.v}><b>{m.v}</b><span>{m.l}</span></div>)}</div> : null;
+}
+function Stack({ p }: { p: Project }) {
+  return p.stack ? <ul className="stack">{p.stack.map((s) => <li key={s}>{s}</li>)}</ul> : null;
+}
+
+/** The project's picture: a screenshot of the live app, a photo or a drawing. */
+function Visual({ p, sizes, link }: { p: Project; sizes: string; link?: boolean }) {
   const demo = demoOf(p);
-  const url = demo?.href ?? p.links?.[0]?.href; // printed next to the title in the PDF CV
+  const shot = demo && <><Shot src={demo.shot} sizes={sizes} /><span className="live"><i />{demo.signIn ? 'Sign-in' : 'Live'}</span></>;
+  return (
+    <div className={`visual${demo ? ' framed' : ''}`}>
+      {demo ? (link ? <a href={demo.href} {...ext} aria-label={`Open ${demo.title} (new tab)`}>{shot}</a> : <div className="frame">{shot}</div>)
+        : p.photo ? <Shot src={p.photo.src} alt={p.photo.alt} w={p.photo.w} sizes={sizes} />
+        : <Diagram id={p.id} />}
+    </div>
+  );
+}
+
+/** A project card: one picture, one sentence. A click opens the pop-up; `.detail` is only for the PDF CV. */
+function Card({ p, flag, onOpen }: { p: Project; flag?: boolean; onOpen: () => void }) {
+  const url = demoOf(p)?.href ?? p.links?.[0]?.href; // printed next to the title in the PDF CV
   const main = (
     <div className="card-body">
       <span className="kick mono">{p.kicker}</span>
-      <h3>{p.title}{url && <a className="print-url" href={url}>{url.replace('https://', '')}</a>}</h3>
+      <h3><button type="button" aria-haspopup="dialog" onClick={onOpen}>{p.title}</button>{url && <a className="print-url" href={url}>{url.replace('https://', '')}</a>}</h3>
       <p className="what">{p.what ?? `${p.line}.`}</p>
-      <div className={`detail${open ? ' open' : ''}`} id={`${p.id}-detail`}>
+      <div className="detail">
         {p.body.map((b, i) => <p key={i}>{b}</p>)}
-        {p.metrics && <div className="metrics">{p.metrics.map((m) => <div key={m.v}><b>{m.v}</b><span>{m.l}</span></div>)}</div>}
-        <TryThis p={p} />
-        {p.stack && <ul className="stack">{p.stack.map((s) => <li key={s}>{s}</li>)}</ul>}
+        <Metrics p={p} />
+        <Stack p={p} />
       </div>
       <div className="card-foot">
         <Links p={p} />
-        <button type="button" className="toggle" aria-expanded={open} aria-controls={`${p.id}-detail`} aria-label={`How it works: ${p.title}`} onClick={() => setOpen(!open)}>
-          {open ? 'Less' : 'How it works'}
-        </button>
+        <button type="button" className="toggle" aria-haspopup="dialog" aria-label={`How it works: ${p.title}`} onClick={onOpen}>How it works</button>
       </div>
     </div>
   );
   return (
-    <article id={p.id} className={`card${flag ? ' flag' : ''}`} style={{ ['--dot' as string]: `var(--c-${p.hue})`, ['--vt' as string]: p.id }}>
-      {flag ? <>{main}<Compare /></> : (
-        <>
-          <div className={`visual${demo ? ' framed' : ''}`}>
-            {demo ? <a href={demo.href} {...ext} tabIndex={-1} aria-hidden="true"><Shot src={demo.shot} sizes="(max-width:640px) 92vw, (max-width:980px) 46vw, 30vw" /><span className="live"><i />Live</span></a> : p.photo ? <Shot src={p.photo.src} alt={p.photo.alt} w={p.photo.w} sizes="(max-width:640px) 92vw, (max-width:980px) 46vw, 30vw" /> : <Diagram id={p.id} />}
-          </div>
-          {main}
-        </>
-      )}
+    <article id={p.id} className={`card${flag ? ' flag' : ''}`} style={{ ...dot(p), ['--vt' as string]: p.id }}>
+      {flag ? <>{main}<Compare /></> : <><Visual p={p} sizes="(max-width:640px) 92vw, (max-width:980px) 46vw, 30vw" />{main}</>}
     </article>
   );
 }
 
-/** Everything else: one line each, opens in place. */
-function Row({ p, open, onToggle }: { p: Project; open: boolean; onToggle: () => void }) {
+/** Everything else: one line each, opens the same pop-up. */
+function Row({ p, onOpen }: { p: Project; onOpen: () => void }) {
   const demo = demoOf(p);
   return (
-    <div id={p.id} className={`item${open ? ' open' : ''}${more.indexOf(p) >= MORE_SHOWN ? ' extra' : ''}`}>
-      <h4><button type="button" aria-expanded={open} aria-controls={`${p.id}-detail`} onClick={onToggle}>{p.title}</button></h4>
+    <div id={p.id} className={`item${more.indexOf(p) >= MORE_SHOWN ? ' extra' : ''}`}>
+      <h4><button type="button" aria-haspopup="dialog" onClick={onOpen}>{p.title}</button></h4>
       <span className="line">{p.line ?? p.what}</span>
       <span className="state">{demo && <span className="live"><i />{demo.signIn ? 'Sign-in' : 'Live'}</span>}</span>
       <span className="chev" aria-hidden="true" />
-      <div className="detail" id={`${p.id}-detail`}>
-        <div>
+      <div className="detail"><div>{p.body.map((b, i) => <p key={i}>{b}</p>)}</div></div>
+    </div>
+  );
+}
+
+/** The whole project in a pop-up: picture, text, numbers, stack and links. Esc, the backdrop and the button close it. */
+function ProjectDialog({ p, onClose }: { p: Project; onClose: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const root = document.documentElement;
+    if (!ref.current?.open) {
+      root.style.setProperty('--sbw', `${window.innerWidth - root.clientWidth}px`);
+      ref.current?.showModal();
+    }
+    ref.current?.scrollTo(0, 0);
+  }, [p]);
+  const close = () => ref.current?.close();
+  const flag = p.id === 'p-tiebreak';
+  const media = flag || hasVisual(p);
+  return (
+    <dialog ref={ref} className={`pj${media ? '' : ' plain'}`} style={dot(p)} aria-labelledby="pj-title" onClose={onClose}
+      onClick={(e) => e.target === e.currentTarget && close()}
+      onKeyDown={(e) => e.stopPropagation() /* the site search would open behind the pop-up */}>
+      <div className="pj-in">
+        <button type="button" className="pj-x" aria-label="Close" onClick={close}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+        {media && <div className="pj-media">
+          {flag ? <Compare /> : <Visual p={p} link sizes="(max-width:860px) 94vw, 540px" />}
+          <Metrics p={p} />
+        </div>}
+        <div className="pj-text">
+          <span className="kick mono">{p.kicker} · {p.when}</span>
+          <h3 id="pj-title">{p.title}</h3>
+          <p className="pj-what">{p.what ?? `${p.line}.`}</p>
           {p.body.map((b, i) => <p key={i}>{b}</p>)}
           <TryThis p={p} />
+          <Stack p={p} />
           <Links p={p} />
         </div>
-        {open && demo && <Shot src={demo.shot} sizes="(max-width:760px) 88vw, 340px" />}
-        {open && !demo && p.photo && <Shot src={p.photo.src} alt={p.photo.alt} w={p.photo.w} sizes="(max-width:760px) 88vw, 340px" />}
       </div>
-    </div>
+    </dialog>
   );
 }
 
 export function Work() {
   const [filter, setFilter] = useState<Filter>('all');
   const [expanded, setExpanded] = useState(false);
-  const [openRow, setOpenRow] = useState<string | null>(null);
+  const [shown, setShown] = useState<Project | null>(null);
 
   useEffect(() => {
     const onReveal = (e: Event) => {
       const p = all.find((x) => x.id === (e as CustomEvent<string>).detail);
       if (!p) return;
       if (!matches(p, filter)) setFilter('all');
-      if (more.includes(p)) { setExpanded(true); setOpenRow(p.id); }
+      if (more.includes(p)) setExpanded(true);
+      setShown(p);
     };
     const onFilter = (e: Event) => setFilter((e as CustomEvent<Filter>).detail);
-    const showAll = () => setFilter('all');
+    const showAll = () => { setFilter('all'); setShown(null); };
     window.addEventListener('portfolio:reveal', onReveal);
     window.addEventListener('portfolio:filter', onFilter);
     window.addEventListener('portfolio:print', showAll);
@@ -158,19 +199,20 @@ export function Work() {
         </div>
 
         <div className="cards">
-          {cards.map((p) => <Card key={p.id} p={p} flag={p.id === 'p-tiebreak'} />)}
+          {cards.map((p) => <Card key={p.id} p={p} flag={p.id === 'p-tiebreak'} onOpen={() => setShown(p)} />)}
         </div>
 
         {rows.length > 0 && (
           <div className="more">
             <h3>{filter === 'all' ? 'More projects' : 'Also in this area'}</h3>
             <div className="rows">
-              {rows.map((p) => <Row key={p.id} p={p} open={openRow === p.id} onToggle={() => setOpenRow(openRow === p.id ? null : p.id)} />)}
+              {rows.map((p) => <Row key={p.id} p={p} onOpen={() => setShown(p)} />)}
             </div>
             {collapsed && <button className="btn show-all" type="button" onClick={() => setExpanded(true)}>Show {more.length - MORE_SHOWN} more</button>}
           </div>
         )}
       </div>
+      {shown && <ProjectDialog p={shown} onClose={() => setShown(null)} />}
     </section>
   );
 }
