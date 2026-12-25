@@ -1,0 +1,55 @@
+/* More projects: two rows of small pictures that slide sideways (Rail.tsx). The PDF CV prints .cv-rows instead. */
+@media screen{
+.cv-rows{display:none}
+#work{overflow-x:clip}
+.rails{margin-top:64px;display:grid;grid-template-columns:minmax(0,1fr);gap:36px}
+.rail{--edge:max(clamp(24px,4.4vw,64px),calc((100% - var(--wrap))/2 + clamp(24px,4.4vw,64px)))}
+.rail-head{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.rail h3{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(21px,2vw,26px);line-height:1.2;letter-spacing:-.02em}
+.rail h3 span{margin-left:6px;font:500 14px var(--mono);letter-spacing:0;color:var(--muted)}
+.rail-nav{display:flex;gap:8px;flex:none}
+.rail-nav button{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line-2);border-radius:50%;background:var(--surface);color:var(--ink);cursor:pointer;transition:background-color .2s,color .2s,border-color .2s,opacity .2s}
+.rail-nav button:hover{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.rail-nav button[aria-disabled=true]{opacity:.4;cursor:default;background:var(--surface);border-color:var(--line-2);color:var(--ink)}
+.rail-nav svg{width:20px;height:20px}
+.rail ul{display:flex;gap:16px;margin:0;padding:20px var(--edge) 26px;list-style:none;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:var(--edge);scrollbar-width:none;cursor:grab;
+  --l:36px;--r:36px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--l),#000 calc(100% - var(--r)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--l),#000 calc(100% - var(--r)),transparent)}
+.rail.at-start ul{--l:0px}.rail.at-end ul{--r:0px}
+.rail ul::-webkit-scrollbar{display:none}
+.rail ul.dragging{scroll-snap-type:none;scroll-behavior:auto;cursor:grabbing;user-select:none;-webkit-user-select:none}
+.rail ul.dragging *{cursor:grabbing!important}
+.rail.fits ul{cursor:auto}.rail.fits :is(.rail-nav,.rail-bar){display:none}
+
+.tile-p{position:relative;flex:none;width:clamp(232px,20.5vw,300px);display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:var(--surface);border:1px solid var(--line);scroll-snap-align:start;scroll-margin-top:100px;transition:transform .32s cubic-bezier(.2,.8,.2,1),box-shadow .32s,border-color .32s}
+:root[data-theme="dark"] .tile-p{background:linear-gradient(#1B1B1F,#161619)}
+:root[data-theme="light"] .tile-p{box-shadow:0 1px 2px rgba(6,38,45,.05),0 14px 28px -20px rgba(6,38,45,.3)}
+.tile-p .visual.framed :is(a,.frame){inset:14px 14px -8px}
+.tile-p .visual.framed .live{left:6px;bottom:18px}
+.tile-p .visual .live{left:10px;bottom:10px;padding:4px 9px;font-size:12px}
+.tile-p .visual img{pointer-events:none}
+.tile-t{padding:14px 16px 18px}
+.tile-t .kick{display:block;margin-bottom:5px;font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:color-mix(in srgb,var(--dot) 82%,var(--ink))}
+.tile-t h4{margin:0 0 4px;font-family:var(--display);font-weight:700;font-size:17.5px;line-height:1.2;letter-spacing:-.015em}
+.tile-t h4 button{all:unset;cursor:inherit}
+.tile-t h4 button::after{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;cursor:pointer}
+.tile-t p{margin:0;font-size:14.5px;line-height:1.4;color:var(--ink-2);text-wrap:pretty}
+.tile-p:has(button:focus-visible){outline:2.5px solid var(--accent);outline-offset:3px}
+@media (hover:hover){
+  .tile-p:hover{transform:translateY(-6px) scale(1.035);z-index:2;border-color:color-mix(in srgb,var(--dot) 60%,var(--line));box-shadow:0 24px 40px -22px color-mix(in srgb,var(--dot) 45%,#000)}
+  .dragging .tile-p:hover{transform:none}
+}
+
+/* the bar shows where you are, and can be dragged */
+.rail-bar{position:relative;height:20px;cursor:pointer;touch-action:none}
+.rail-bar::before{content:"";position:absolute;inset:8px 0;border-radius:4px;background:var(--line)}
+.rail-bar i{position:absolute;top:8px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--sun),var(--accent));transition:height .15s,top .15s}
+.rail-bar:is(:hover,:active) i{top:7px;height:6px}
+}
+@media screen and (max-width:640px){
+  .rails{margin-top:48px;gap:28px}
+  .rail ul{gap:12px;padding-block:16px 18px;--l:0px;--r:0px}
+  .tile-p{width:min(68vw,264px)}
+}
+@media (prefers-reduced-motion:reduce){.tile-p,.tile-p:hover{transition:none;transform:none}}
+@media print{.rails{display:none!important}}
+@media screen and (max-width:560px){.rail{--edge:16px}} /* same as .wrap */

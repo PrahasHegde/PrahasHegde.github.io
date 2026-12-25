@@ -13,6 +13,7 @@ import './scenery.css';
 import './numbers.css';
 import './dialog.css';
 import './night.css';
+import './rail.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

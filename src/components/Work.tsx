@@ -5,12 +5,12 @@ import { copyProjectLink, projectUrl, withTransition } from '../lib/ui';
 import { demos, featured, filters, more, MORE_SHOWN, profile, tiebreakChart, type Filter, type Project } from '../data/content';
 import { details } from '../data/details';
 import { Arrow } from './Icons';
-import { Diagram, hasDiagram } from './Diagrams';
+import { Diagram } from './Diagrams';
+import { Rail } from './Rail';
 import { SectionHead } from './SectionHead';
 
 const all = [...featured, ...more];
 const demoOf = (p: Project) => demos.find((d) => d.id === p.id);
-const hasVisual = (p: Project) => !!demoOf(p) || !!p.photo || hasDiagram(p.id);
 const matches = (p: Project, f: Filter) => f === 'all' || p.tags.includes(f);
 const ext = { target: '_blank', rel: 'noopener' } as const;
 
@@ -108,19 +108,25 @@ function Card({ p, flag, onOpen }: { p: Project; flag?: boolean; onOpen: () => v
   );
 }
 
-/** Everything else: one line each, opens the same pop-up. */
-function Row({ p, onOpen }: { p: Project; onOpen: () => void }) {
-  const demo = demoOf(p);
+/** Everything else: a small picture in a sliding row, opens the same pop-up. */
+function Tile({ p, onOpen }: { p: Project; onOpen: () => void }) {
   return (
-    <div id={p.id} className={`item${more.indexOf(p) >= MORE_SHOWN ? ' extra' : ''}`}>
-      <h4><button type="button" aria-haspopup="dialog" onClick={onOpen}>{p.title}</button></h4>
-      <span className="line">{p.line ?? p.what}</span>
-      <span className="state">{demo && <span className="live"><i />{demo.signIn ? 'Sign-in' : 'Live'}</span>}</span>
-      <span className="chev" aria-hidden="true" />
-      <div className="detail"><div>{p.body.map((b, i) => <p key={i}>{b}</p>)}</div></div>
-    </div>
+    <li id={p.id} className="tile-p" style={dot(p)}>
+      <Visual p={p} sizes="300px" />
+      <div className="tile-t">
+        <span className="kick mono">{p.kicker}</span>
+        <h4><button type="button" aria-haspopup="dialog" onClick={onOpen}>{p.title}</button></h4>
+        <p>{p.line ?? p.what}</p>
+      </div>
+    </li>
   );
 }
+
+const vision = (p: Project) => p.hue === 'cv' || p.hue === 'robotics';
+const RAILS = [
+  { title: 'Language models, RAG and data', items: more.filter((p) => !vision(p)) },
+  { title: 'Computer vision and robotics', items: more.filter(vision) },
+];
 
 /** The whole project in a pop-up: picture, text, numbers, stack and links. Esc, the backdrop and the button close it. */
 /** Says so itself: the site's toast would sit behind the pop-up. */
@@ -185,7 +191,6 @@ function ProjectDialog({ p, onClose }: { p: Project; onClose: () => void }) {
 
 export function Work() {
   const [filter, setFilter] = useState<Filter>('all');
-  const [expanded, setExpanded] = useState(false);
   // ?project=garmi opens that project, so it can be linked from an application
   const [shown, setShown] = useState<Project | null>(() => all.find((p) => p.id === `p-${new URLSearchParams(location.search).get('project')}`) ?? null);
   useEffect(() => {
@@ -199,7 +204,6 @@ export function Work() {
       const p = all.find((x) => x.id === (e as CustomEvent<string>).detail);
       if (!p) return;
       if (!matches(p, filter)) setFilter('all');
-      if (more.includes(p)) setExpanded(true);
       setShown(p);
     };
     const onFilter = (e: Event) => setFilter((e as CustomEvent<Filter>).detail);
@@ -216,16 +220,14 @@ export function Work() {
     };
   }, [filter]);
 
-  // "All" stays short: the featured cards, then a list. A filter goes deep: every match with a picture gets a card.
-  const cards = filter === 'all' ? featured : all.filter((p) => matches(p, filter) && (featured.includes(p) || hasVisual(p)));
-  const collapsed = filter === 'all' && !expanded;
-  const rows = collapsed ? more.slice(0, MORE_SHOWN) : more.filter((p) => matches(p, filter) && !cards.includes(p));
+  // "All" stays short: the featured cards, then the sliding rows. A filter goes deep: every match gets a card.
+  const cards = filter === 'all' ? featured : all.filter((p) => matches(p, filter));
 
   return (
     <section id="work">
       <div className="wrap">
         <SectionHead n="03" kicker="Selected work" print="Projects" title="Things I’ve built">
-          The {featured.length} projects I’d show you first, then everything else in one line each. Pick a field to see more.
+          The {featured.length} projects I’d show you first, then {more.length} more to slide through. Click any picture for the full story.
         </SectionHead>
 
         <div className="filters" role="group" aria-label="Filter projects">
@@ -238,16 +240,17 @@ export function Work() {
           {cards.map((p) => <Card key={p.id} p={p} flag={p.id === 'p-tiebreak'} onOpen={() => setShown(p)} />)}
         </div>
 
-        {rows.length > 0 && (
-          <div className="more">
-            <h3>{filter === 'all' ? 'More projects' : 'Also in this area'}</h3>
-            <div className="rows">
-              {rows.map((p) => <Row key={p.id} p={p} onOpen={() => setShown(p)} />)}
-            </div>
-            {collapsed && <button className="btn show-all" type="button" onClick={() => setExpanded(true)}>Show {more.length - MORE_SHOWN} more</button>}
-          </div>
-        )}
+        {/* the PDF CV lists these as text */}
+        <div className="more cv-rows">
+          <h3>More projects</h3>
+          {more.slice(0, MORE_SHOWN).map((p) => <div key={p.id} className="item"><h4>{p.title}</h4><div className="detail"><div>{p.body.map((b, i) => <p key={i}>{b}</p>)}</div></div></div>)}
+        </div>
       </div>
+      {filter === 'all' && (
+        <div className="rails">
+          {RAILS.map((r) => <Rail key={r.title} title={r.title} count={r.items.length}>{r.items.map((p) => <Tile key={p.id} p={p} onOpen={() => setShown(p)} />)}</Rail>)}
+        </div>
+      )}
       {shown && <ProjectDialog p={shown} onClose={() => setShown(null)} />}
     </section>
   );

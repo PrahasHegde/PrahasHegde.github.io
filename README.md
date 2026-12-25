@@ -16,13 +16,13 @@ Components in `src/components/` only handle layout and behaviour.
 
 ## Features
 
-- **Projects:** `featured` are the large cards; `more` is the one-line list (`line` is its summary). Clicking either opens a pop-up with the picture and the full text (`ProjectDialog` in `Work.tsx`, `src/dialog.css`). `photo` shows a photo instead of a drawing. The pop-up's highlights and tech stack live in `src/data/details.ts`; every project also needs a screenshot, photo or drawing. `video` puts a film in the pop-up (`.mp4`, `.webp` first picture and `.vtt` captions with the same name; `silent: true` for a film without sound or captions); it only downloads when someone presses play.
+- **Projects:** `featured` are the large cards; `more` are the tiles in the sliding rows (`line` is their summary). Clicking either opens a pop-up with the picture and the full text (`ProjectDialog` in `Work.tsx`, `src/dialog.css`). `photo` shows a photo instead of a drawing. The pop-up's highlights and tech stack live in `src/data/details.ts`; every project also needs a screenshot, photo or drawing. `video` puts a film in the pop-up (`.mp4`, `.webp` first picture and `.vtt` captions with the same name; `silent: true` for a film without sound or captions); it only downloads when someone presses play.
 - **Project links:** `/?project=garmi` opens that project (its id without `p-`). The pop-up has a Copy link button.
 - **Dark mode:** colours are tokens in `src/palette.css`; the eclipse, deep panels and sunset are in `src/night.css`.
 - **Live demos** (`demos`): the window in `Stage.tsx`. `embed: true` runs the app inside the page and only works if the app sends no `X-Frame-Options` / `frame-ancestors` that blocks this site. Every app is contacted once from the visitor's browser to show its response time. Screenshots live in `public/demos/` as `name.webp` (1200×750) plus `name-720.webp` (720×450).
 - **What are you hiring for?** (`fits`): proof for each role.
 - With a filter on, every match that has a screenshot or a drawing (`Scenes.tsx`, `Diagrams.tsx`) becomes a card; the rest stay as lines.
-- The first `MORE_SHOWN` entries of `more` are visible by default and printed in the PDF CV; the rest sit behind a button.
+- `more` fills the two sliding rows under the cards (`Rail.tsx`, `src/rail.css`); the first `MORE_SHOWN` entries are also printed in the PDF CV.
 - **Copy summary for a colleague** (contact section): a plain-text candidate summary for an email or ATS.
 - `src/polish.css` holds the final layer of depth, spacing and hover effects; it is screen only, so it never affects the PDF.
 - `Scenery.tsx` and `src/scenery.css` draw the opening scene (a gold-lit sphere) and the dusk scene in the contact section. Colours live in `src/palette.css`.

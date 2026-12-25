@@ -173,7 +173,7 @@ export const tiebreakChart = {
 
 const gh = (repo: string) => `https://github.com/PrahasHegde/${repo}`;
 
-/** The first MORE_SHOWN are visible by default and are the ones that go into the PDF CV. */
+/** All of these slide by in the "more projects" rows. The first MORE_SHOWN also go into the PDF CV. */
 export const MORE_SHOWN = 7;
 
 export const more: Project[] = [
