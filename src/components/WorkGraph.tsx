@@ -35,10 +35,11 @@ const LEAVES: { id: string; label: string; hubs: Hue[]; ang: number; target: str
   { id: 'grpo', label: 'Gemma GRPO', hubs: ['eval'], ang: 23, target: 'p-grpo', desc: 'Post-training a 2B model to reason: 55% vs 25% baseline' },
   { id: 'tiebreak', label: 'Tiebreak eval', hubs: ['eval'], ang: 43, target: 'p-tiebreak', desc: '8 models, 684 graded answers: 43% from memory, 91% with the rules' },
   { id: 'pulse', label: 'Social Pulse', hubs: ['eval'], ang: 63, target: 'p-pulse', desc: 'Transformer ensemble, benchmarked on 12,284 tweets' },
-  { id: 'air', label: 'AirTouchpad', hubs: ['cv'], ang: 87, target: 'p-airtouchpad', desc: 'Live: handwriting in the air, read by CNNs in your browser' },
-  { id: 'secure', label: 'Secure AI lock', hubs: ['cv'], ang: 110, target: 'p-secure', desc: 'Stereo-vision anti-spoofing smart lock' },
-  { id: 'drowsy', label: 'DrowsyGuard', hubs: ['cv'], ang: 134, target: 'p-drowsy', desc: 'Live: driver fatigue detection in the browser' },
-  { id: 'football', label: 'Football vision', hubs: ['cv'], ang: 158, target: 'p-football', desc: 'Player tracking and tactical analysis from match video' },
+  { id: 'air', label: 'AirTouchpad', hubs: ['cv'], ang: 84, target: 'p-airtouchpad', desc: 'Live: handwriting in the air, read by CNNs in your browser' },
+  { id: 'secure', label: 'Secure AI lock', hubs: ['cv'], ang: 104, target: 'p-secure', desc: 'Stereo-vision anti-spoofing smart lock' },
+  { id: 'garmi', label: 'GARMI robot', hubs: ['cv'], ang: 124, target: 'p-garmi', desc: 'Vision for a care robot: recognises people, follows them and acts on hand signs' },
+  { id: 'drowsy', label: 'DrowsyGuard', hubs: ['cv'], ang: 143, target: 'p-drowsy', desc: 'Live: driver fatigue detection in the browser' },
+  { id: 'football', label: 'Football vision', hubs: ['cv'], ang: 162, target: 'p-football', desc: 'Player tracking and tactical analysis from match video' },
 ];
 
 const rad = (a: number) => (a * Math.PI) / 180;

@@ -9,7 +9,7 @@ import { SectionHead } from './SectionHead';
 
 const all = [...featured, ...more];
 const demoOf = (p: Project) => demos.find((d) => d.id === p.id);
-const hasVisual = (p: Project) => !!demoOf(p) || hasDiagram(p.id);
+const hasVisual = (p: Project) => !!demoOf(p) || !!p.photo || hasDiagram(p.id);
 const matches = (p: Project, f: Filter) => f === 'all' || p.tags.includes(f);
 const ext = { target: '_blank', rel: 'noopener' } as const;
 
@@ -30,8 +30,8 @@ function TryThis({ p }: { p: Project }) {
     : <p className="try"><b>Try this:</b> {d.tryThis}.</p>;
 }
 
-function Shot({ src, sizes }: { src: string; sizes: string }) {
-  return <img src={src} srcSet={`${src.replace('.webp', '-720.webp')} 720w, ${src} 1200w`} sizes={sizes} alt="" decoding="async" width={1200} height={750} loading="lazy" />;
+function Shot({ src, sizes, alt = '' }: { src: string; sizes: string; alt?: string }) {
+  return <img src={src} srcSet={`${src.replace('.webp', '-720.webp')} 720w, ${src} 1200w`} sizes={sizes} alt={alt} decoding="async" width={1200} height={750} loading="lazy" />;
 }
 
 function Compare() {
@@ -82,7 +82,7 @@ function Card({ p, flag }: { p: Project; flag?: boolean }) {
       {flag ? <>{main}<Compare /></> : (
         <>
           <div className={`visual${demo ? ' framed' : ''}`}>
-            {demo ? <a href={demo.href} {...ext} tabIndex={-1} aria-hidden="true"><Shot src={demo.shot} sizes="(max-width:640px) 92vw, (max-width:980px) 46vw, 30vw" /><span className="live"><i />Live</span></a> : <Diagram id={p.id} />}
+            {demo ? <a href={demo.href} {...ext} tabIndex={-1} aria-hidden="true"><Shot src={demo.shot} sizes="(max-width:640px) 92vw, (max-width:980px) 46vw, 30vw" /><span className="live"><i />Live</span></a> : p.photo ? <Shot src={p.photo.src} alt={p.photo.alt} sizes="(max-width:640px) 92vw, (max-width:980px) 46vw, 30vw" /> : <Diagram id={p.id} />}
           </div>
           {main}
         </>

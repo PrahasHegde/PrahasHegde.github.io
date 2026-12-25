@@ -41,6 +41,8 @@ export type Project = {
   stack?: string[];
   links?: Link[];
   note?: string;
+  /** A photo for the card, used instead of a drawing. Needs a `-720.webp` version next to it. */
+  photo?: { src: string; alt: string };
 };
 
 const live = (app: string) => `https://${app}.vercel.app`;
@@ -63,6 +65,23 @@ export const featured: Project[] = [
       { label: 'View code', href: 'https://github.com/PrahasHegde/Micro1_Eval' },
       { label: 'Watch video', href: 'https://youtu.be/_jOE2jT77CU' },
     ],
+  },
+  {
+    id: 'p-garmi',
+    title: 'GARMI care robot',
+    kicker: 'Robotics + computer vision',
+    when: 'robo.innovate · Oct 2026',
+    hue: 'cv',
+    tags: ['cv'],
+    what: 'Vision that lets a care robot recognise people, follow them and act on hand signs.',
+    body: [
+      "GARMI is TUM's research robot for elderly care. At the robo.innovate hackathon I built the computer vision in a team of five; my teammates built the voice agent, the animated face and the ROS 2 integration.",
+      'The camera recognises enrolled people by face, then detects and tracks the person in front. A follow controller turns that into motion, so GARMI moves with them, keeps them centred and stops if the camera stalls. It all ran on the real robot.',
+      'Hand signs trigger actions. An open palm starts or stops following. A held fist means a health emergency: a countdown starts, then the family is alerted unless a thumbs up cancels it. For the hackathon, the alert itself was simulated.',
+    ],
+    stack: ['YOLOv8 + ByteTrack', 'YuNet + SFace', 'MediaPipe gestures', 'OpenCV', 'ROS 2', 'Python'],
+    note: 'Code on request',
+    photo: { src: '/assets/garmi-team.webp', alt: 'Prahas and four teammates standing around GARMI, a white two-armed robot with a screen for a face' },
   },
   {
     id: 'p-permrag',
@@ -137,23 +156,6 @@ export const featured: Project[] = [
     stack: ['Semantic cache', 'Learned verifier', 'Qdrant', 'FastAPI', 'Prometheus + Grafana', 'Docker'],
     links: [{ label: 'View code', href: 'https://github.com/PrahasHegde/Cost_Router' }],
   },
-  {
-    id: 'p-football',
-    title: 'Edge Football Analytics',
-    kicker: 'Computer vision',
-    when: 'Dec 2026',
-    hue: 'cv',
-    tags: ['cv', 'data'],
-    what: 'Match video in, tactical analysis out, on a 4 GB laptop GPU.',
-    body: [
-      'Detects and tracks every player and the ball, splits teams by kit colour and corrects for camera movement. A homography maps the video onto a real 105 × 68 m pitch, which gives true speeds, pass networks, pressing and space control. Without calibration, the dashboard labels its distances as estimates.',
-    ],
-    metrics: [
-      { v: '~1 min', l: 'to analyse a 15 s clip on an RTX 3050 Ti laptop' },
-    ],
-    stack: ['YOLO26', 'BoT-SORT', 'Homography', 'Optical flow', 'FastAPI', 'React + TS'],
-    links: [{ label: 'View code', href: 'https://github.com/PrahasHegde/Football_player_detection_tracking' }],
-  },
 ];
 
 export const tiebreakChart = {
@@ -169,13 +171,17 @@ export const tiebreakChart = {
 const gh = (repo: string) => `https://github.com/PrahasHegde/${repo}`;
 
 /** The first MORE_SHOWN are visible by default and are the ones that go into the PDF CV. */
-export const MORE_SHOWN = 6;
+export const MORE_SHOWN = 7;
 
 export const more: Project[] = [
   { id: 'p-kg', title: 'Knowledge graphs for plants', kicker: 'Knowledge graphs', when: 'BMW Group', hue: 'data', tags: ['rag', 'data'],
     line: 'Connected automotive data, with LLM and RAG on top',
     body: ['Graphs that connect multi-source automotive data into entities and relationships, with LLM and RAG systems on top to answer real questions from production.'],
     note: 'Internal work' },
+  { id: 'p-football', title: 'Edge Football Analytics', kicker: 'Computer vision', when: 'Dec 2026', hue: 'cv', tags: ['cv', 'data'],
+    line: 'Match video in, tactical analysis out, on a 4 GB laptop GPU',
+    body: ['Detects and tracks every player and the ball, splits teams by kit colour and corrects for camera movement. A homography maps the video onto a real 105 × 68 m pitch, which gives true speeds, pass networks, pressing and space control. Without calibration, the dashboard labels its distances as estimates. A 15-second clip takes about a minute on an RTX 3050 Ti laptop.'],
+    links: [{ label: 'View code', href: gh('Football_player_detection_tracking') }] },
   { id: 'p-grpo', title: 'Teaching Gemma to show its work', kicker: 'LLM post-training', when: 'Kaggle · Jan 2026', hue: 'eval', tags: ['eval'],
     line: 'A 2B model post-trained with GRPO to reason first',
     body: ['For the Google Tunix hackathon, our team of four post-trained Gemma-2 2B with LoRA and GRPO on ARC science questions, rewarding format, visible reasoning and the correct answer. It reached 55% accuracy against a 25% random baseline, with 80% of answers in the required format.'],
@@ -318,11 +324,11 @@ export const fits: Fit[] = [
     pitch: 'I build vision systems that run in real time on modest hardware.',
     proof: [
       { id: 'p-secure', label: 'Secure AI smart lock', text: 'Stereo depth on a Raspberry Pi 5, so a photo can’t unlock it' },
-      { id: 'p-football', label: 'Football Analytics', text: 'Tracking, pitch calibration and tactics from match video on a 4 GB GPU' },
+      { id: 'p-garmi', label: 'GARMI care robot', text: 'Face recognition, person following and emergency hand signs, running on TUM’s care robot' },
       { id: 'p-drowsy', label: 'DrowsyGuard', text: 'Live: driver monitoring in the browser, about 1 ms per model on a laptop CPU' },
       { id: 'x-next24', label: 'NEXT24Tech', text: 'Real-time lane detection on custom datasets, from preprocessing to evaluation' },
     ],
-    stack: ['PyTorch', 'OpenCV', 'YOLO', 'ONNX Runtime', 'MediaPipe', 'Stereo vision', 'Grad-CAM'] },
+    stack: ['PyTorch', 'OpenCV', 'YOLO', 'ONNX Runtime', 'MediaPipe', 'ROS 2', 'Stereo vision', 'Grad-CAM'] },
   { id: 'kg', role: 'Data / knowledge graph engineer', hue: 'data',
     pitch: 'I turn scattered tables into connected data that people and models can query.',
     proof: [
@@ -369,7 +375,7 @@ export const skills: { title: string; hue: Hue; items: string[] }[] = [
   { title: 'LLM systems', hue: 'agents', items: ['Tool-calling agents', 'RAG and hybrid retrieval', 'Evals and deterministic graders', 'LoRA and GRPO post-training', 'Knowledge graphs', 'Prompt and reward design'] },
   { title: 'Models and serving', hue: 'rag', items: ['Claude, Gemini, OpenAI APIs', 'Qwen, Llama, Gemma, Nemotron', 'Ollama, Groq, OpenRouter', 'Qdrant, FAISS, embeddings', 'LangChain, Hugging Face', 'Prometheus and Grafana'] },
   { title: 'Machine learning', hue: 'cv', items: ['PyTorch', 'TensorFlow and Keras', 'scikit-learn', 'CNNs, detection and tracking', 'OpenCV, MediaPipe, YOLO', 'ONNX Runtime (in the browser)'] },
-  { title: 'Engineering', hue: 'eval', items: ['Python, SQL, C++', 'FastAPI, PostgreSQL', 'React and TypeScript', 'Docker, AWS, Linux', 'Palantir Foundry', 'Git and CI/CD'] },
+  { title: 'Engineering', hue: 'eval', items: ['Python, SQL, C++', 'FastAPI, PostgreSQL', 'React and TypeScript', 'Docker, AWS, Linux', 'ROS 2', 'Palantir Foundry', 'Git and CI/CD'] },
 ];
 
 export const about = {
