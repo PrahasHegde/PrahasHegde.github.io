@@ -179,16 +179,6 @@ const scenes: Record<string, ReactNode> = {
       <T x={78} y={254}>2003</T><T x={240} y={42} c="on">as it stood that day</T><T x={402} y={254}>today</T>
     </Scene>
   ),
-  'p-kg': (
-    <Scene label="Separate data sources joined into one graph of connected entities, which then answers a question">
-      {[0, 1, 2].map((i) => <g key={i}><rect className="sc-panel" x="28" y={42 + i * 76} width="96" height="60" rx="9" /><path className="sc-text" d={`M42 ${60 + i * 76}H108M42 ${74 + i * 76}H${84 + i * 10}M42 ${88 + i * 76}H98`} /><path className="sc-wire" d={`M124 ${72 + i * 76}L186 ${[88, 160, 216][i]}`} /></g>)}
-      <path className="sc-wire on" d="M186 88 246 122 304 80M186 160 246 122 262 200 186 216M186 160 262 200 318 164 246 122M304 80 318 164" />
-      {[[186, 88], [304, 80], [186, 160], [186, 216], [262, 200], [318, 164]].map(([x, y]) => <circle key={`${x}-${y}`} className="sc-joint" cx={x} cy={y} r="10" />)}
-      <circle className="sc-small" cx="246" cy="122" r="17" />
-      <path className="sc-wire" d="M330 160H356" /><rect className="sc-out" x="356" y="122" width="100" height="76" rx="12" /><path className="sc-text on" d="M372 146H436M372 162H424M372 178H430" />
-      <T x={76} y={280}>sources</T><T x={248} y={280} c="on">one graph</T><T x={406} y={280}>answer</T>
-    </Scene>
-  ),
   'p-worldcup': (
     <Scene label="A knockout bracket played through many times to find the most likely winner">
       {[0, 1].map((s) => <g key={s} transform={s ? 'translate(480,0) scale(-1,1)' : undefined}>

@@ -42,11 +42,6 @@ export const details: Record<string, Details> = {
     'Hybrid search puts the right passage first for 76% of questions, against 64% with embeddings alone.',
     'Separate documents, caches, budgets and rate limits for each tenant.',
   ] },
-  'p-kg': { stack: ['Knowledge graphs', 'RAG', 'Enterprise LLM APIs', 'Palantir Foundry'], points: [
-    'Part of my current role as AI Intern at BMW Group in Munich.',
-    'The pipelines run end to end on enterprise LLM APIs, Palantir Foundry and cloud infrastructure.',
-    'This is internal work, so there is no code or demo to share.',
-  ] },
   'p-football': { stack: ['YOLO26', 'BoT-SORT', 'Homography', 'Optical flow', 'FastAPI', 'React + TS'], metrics: [{ v: '~1 min', l: 'to analyse a 15 s clip on an RTX 3050 Ti laptop' }], points: [
     'Broken tracks are stitched back together once the whole clip has been seen.',
     'Counts possession, passes, sprints, pressing and defensive-line height.',

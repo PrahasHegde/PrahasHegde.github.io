@@ -177,10 +177,6 @@ const gh = (repo: string) => `https://github.com/PrahasHegde/${repo}`;
 export const MORE_SHOWN = 7;
 
 export const more: Project[] = [
-  { id: 'p-kg', title: 'Knowledge graphs for plants', kicker: 'Knowledge graphs', when: 'BMW Group', hue: 'data', tags: ['rag', 'data'],
-    line: 'Connected automotive data, with LLM and RAG on top',
-    body: ['Graphs that connect multi-source automotive data into entities and relationships, with LLM and RAG systems on top to answer real questions from production.'],
-    note: 'Internal work' },
   { id: 'p-football', title: 'Edge Football Analytics', kicker: 'Computer vision', when: 'Dec 2026', hue: 'cv', tags: ['cv', 'data'],
     line: 'Match video in, tactical analysis out, on a 4 GB laptop GPU',
     body: ['Detects and tracks every player and the ball, splits teams by kit colour and corrects for camera movement. A homography maps the video onto a real 105 × 68 m pitch, which gives true speeds, pass networks, pressing and space control. Without calibration, the dashboard labels its distances as estimates. A 15-second clip takes about a minute on an RTX 3050 Ti laptop.'],

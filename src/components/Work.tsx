@@ -7,6 +7,7 @@ import { details } from '../data/details';
 import { Arrow } from './Icons';
 import { Diagram } from './Diagrams';
 import { Rail } from './Rail';
+import { takeTurns } from '../lib/order';
 import { SectionHead } from './SectionHead';
 
 const all = [...featured, ...more];
@@ -124,8 +125,8 @@ function Tile({ p, onOpen }: { p: Project; onOpen: () => void }) {
 
 const vision = (p: Project) => p.hue === 'cv' || p.hue === 'robotics';
 const RAILS = [
-  { title: 'Language models, data and machine learning', items: more.filter((p) => !vision(p)) },
-  { title: 'Computer vision and robotics', items: more.filter(vision) },
+  { title: 'Language models, data and machine learning', items: takeTurns(more.filter((p) => !vision(p)), 'language') },
+  { title: 'Computer vision and robotics', items: takeTurns(more.filter(vision), 'vision') },
 ];
 
 /** The whole project in a pop-up: picture, text, numbers, stack and links. Esc, the backdrop and the button close it. */
