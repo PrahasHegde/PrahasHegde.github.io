@@ -1,0 +1,94 @@
+/* =====================================================================
+   Dark mode: "Eclipse". Neutral warm black, ivory text, gold light.
+   Colours are tokens in palette.css; this file is only the scenery and the deep panels.
+   Also holds the shared page rhythm (last section). Loaded last, screen only.
+   ===================================================================== */
+@media screen{
+:root[data-theme="dark"]{--panel:radial-gradient(75% 105% at 100% 0%,rgba(255,170,72,.24),transparent 68%),radial-gradient(60% 80% at 0% 100%,rgba(255,196,107,.07),transparent 70%),linear-gradient(#1C1B1F,#151417)}
+
+/* hero: a black sun with its light spilling round the edge */
+:root[data-theme="dark"] .scenery::before{content:"";position:absolute;inset:0;opacity:.6;
+  background:radial-gradient(1.2px 1.2px at 22% 28%,#fff,transparent),radial-gradient(1px 1px at 71% 12%,#fff,transparent),radial-gradient(1.4px 1.4px at 88% 66%,#FFE9C4,transparent),radial-gradient(1px 1px at 38% 74%,#fff,transparent),radial-gradient(1.1px 1.1px at 8% 58%,#FFE9C4,transparent),radial-gradient(1px 1px at 54% 40%,#fff,transparent);
+  background-size:430px 370px;-webkit-mask-image:linear-gradient(#000,transparent 85%);mask-image:linear-gradient(#000,transparent 85%)}
+:root[data-theme="dark"] .limb i{
+  background:radial-gradient(circle at 12% 62%,rgba(255,190,110,.12),transparent 34%),radial-gradient(circle at 60% 40%,#0E0D0F,#070708 70%);
+  box-shadow:inset 2px -1px 2px -1px #FFF6E2,inset 12px -5px 30px -12px rgba(255,206,130,.6),0 0 3px 1px rgba(255,226,170,.75),-4px 2px 26px rgba(255,190,96,.6),-16px 8px 100px rgba(255,150,50,.36),-40px 20px 260px rgba(255,130,40,.24)}
+
+/* surfaces */
+:root[data-theme="dark"] .nav .wrap,:root[data-theme="dark"] .nav.scrolled .wrap{background:rgba(20,20,23,.86);border-color:var(--glass-line);box-shadow:0 14px 34px -22px #000}
+:root[data-theme="dark"] :is(.panel-win,.stage,.fit){border-color:var(--line-2);box-shadow:0 1px 0 rgba(255,248,235,.06) inset,0 40px 80px -30px #000}
+:root[data-theme="dark"] .panel-win{background:rgba(18,18,21,.94)}
+:root[data-theme="dark"] :is(.card:not(.flag),.skill,.focus-card,.timeline .current .body,.glance .cell,.tile:not(.t-big)){background:linear-gradient(#1B1B1F,#161619);border-color:var(--line);box-shadow:0 1px 0 rgba(255,248,235,.05) inset,0 24px 48px -32px #000}
+:root[data-theme="dark"] .glance .cell{background:rgba(22,22,25,.94)}
+:root[data-theme="dark"] .stage-side{background:#121215}
+:root[data-theme="dark"] :is(#experience,#skills){background:#111114;--muted:var(--ink-2)}
+:root[data-theme="dark"] .stage-wrap::before{background-color:rgba(255,160,70,.6);opacity:.13}
+:root[data-theme="dark"] .visual{background:radial-gradient(90% 90% at 88% 0%,color-mix(in srgb,var(--dot) 34%,transparent),transparent 74%),#1F1F24}
+
+/* deep panels */
+:root[data-theme="dark"] :is(.fit-pick,.card.flag .compare,.manifesto,.t-big){background:var(--panel)}
+:root[data-theme="dark"] :is(.fit-pick,.t-big){--ink-2:#DDD8CD;--muted:#C9C3B7;--c-agents:#FF9C82;--c-rag:#94B8FF;--c-eval:#FFC46B;--c-cv:#8ADCEC;--c-robotics:#F5A3CF;--c-data:#C0B1FF}
+:root[data-theme="dark"] .fit-pick{--surface:rgba(255,248,235,.1);--line-2:rgba(255,248,235,.26)}
+:root[data-theme="dark"] :is(.manifesto,.t-big){box-shadow:0 0 0 1px var(--line) inset}
+:root[data-theme="dark"] .card.flag{box-shadow:0 0 0 1px var(--line),0 40px 80px -40px #000}
+:root[data-theme="dark"] .card.flag .card-body{background:#17171B;border:0}
+:root[data-theme="dark"] :is(.card.flag .compare .note,.card.flag .bar-row .lbl,.card.flag .bar-row:not(:last-child) .lbl b){color:#D2CEC5}
+:root[data-theme="dark"] :is(.card.flag .bar:not(.good) i,.t-bars i.base){background:#8D897F}
+:root[data-theme="dark"] .manifesto::before{background:radial-gradient(circle at 60% 40%,#0E0D0F,#070708 70%);box-shadow:inset 3px 3px 2px -2px #FFF6E2,inset 10px 12px 30px -14px rgba(255,206,130,.7),0 0 3px 1px rgba(255,226,170,.6),-4px -4px 26px rgba(255,190,96,.45),-20px -20px 120px rgba(255,150,50,.3)}
+:root[data-theme="dark"] .portrait .shot::before{background:linear-gradient(200deg,#5B4630,#FFB04D);opacity:.26}
+
+/* actions are gold with dark text */
+:root[data-theme="dark"] main .btn.primary{color:var(--on-accent);background:linear-gradient(#FFD488,#F8B550);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 14px 30px -14px rgba(255,176,77,.65)}
+:root[data-theme="dark"] main .btn.primary:hover{color:var(--on-accent);background:linear-gradient(#FFE0A8,#FFC468)}
+
+/* the page ends on the last ember of the sunset */
+:root[data-theme="dark"] .contact{background:linear-gradient(#17161A 0%,#1A1619 40%,#33211C calc(100% - 330px),#8A4524 calc(100% - 215px),#E58A3A calc(100% - 140px),#FFC46B calc(100% - 100px))}
+:root[data-theme="dark"] .dusk .low-sun{fill:#FFEBC2}
+:root[data-theme="dark"] .dusk .back{fill:#4A2A20}
+:root[data-theme="dark"] .dusk .front{fill:#0B0B0D}
+:root[data-theme="dark"] :is(.contact p,.brief dt){color:#DDD8CD}
+:root[data-theme="dark"] .foot{color:#BDB7AB}
+:root[data-theme="dark"] .foot a{color:#F6F3EC}
+:root[data-theme="dark"] .contact .btn.primary{color:#17161A}
+}
+@media screen and (max-width:560px){
+  :root[data-theme="dark"] .contact{background:linear-gradient(#17161A 0%,#1A1619 42%,#33211C calc(100% - 330px),#8A4524 calc(100% - 245px),#E58A3A calc(100% - 170px),#FFC46B calc(100% - 128px),#0B0B0D calc(100% - 128px))}
+}
+
+/* ---------- page rhythm, both modes: less empty space, intros beside their titles ---------- */
+@media screen{
+.horizon{padding-bottom:88px}
+section{padding:92px 0;scroll-margin-top:72px}
+#demos{padding-top:40px}
+#interests{padding-top:28px}
+.sec-head{max-width:none;margin-bottom:40px}
+.manifesto{padding:118px 0}
+}
+@media screen and (min-width:961px){
+  .sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,42ch);gap:24px 64px;align-items:end}
+  .sec-head h2{margin-bottom:0}
+}
+@media screen and (min-width:1360px){
+  .hero .lede-kinetic{max-width:none}
+  .hero .lede-kinetic .lk-rot{min-height:1.5em;white-space:nowrap}
+}
+@media screen and (max-width:640px){
+  section{padding:60px 0}
+  .horizon{padding-bottom:44px}
+  #demos{padding-top:28px}
+  .sec-head{margin-bottom:28px}
+  .manifesto{padding:80px 0}
+}
+@media screen and (max-width:560px){.interests{grid-auto-rows:minmax(230px,auto)}}
+
+/* people who ask for more contrast get it */
+@media screen and (prefers-contrast:more){
+  :root[data-theme]{--muted:var(--ink-2);--line:var(--line-2)}
+}
+
+/* the film badge on a card photo */
+@media screen{.visual .live.film{font:600 13.5px var(--body);letter-spacing:0;text-transform:none}}
+@media screen and (min-width:961px) and (max-width:1180px){.win-meta{display:none}.tabs button{white-space:nowrap}}
+/* small phones: the search button keeps its name for screen readers, and the bar keeps its edge */
+@media screen and (max-width:560px){.search-btn .lbl{display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}}
+@media screen and (max-width:380px){.nav .wrap{padding:0 7px 0 14px;gap:8px}.nav-tools{gap:5px}.brand b{font-size:16.5px}.nav .hire{padding:0 13px;font-size:14px}}

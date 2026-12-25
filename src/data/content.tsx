@@ -42,6 +42,8 @@ export type Project = {
   links?: Link[];
   note?: string;
   /** A photo for the card, used instead of a drawing. Needs a `-720.webp` version next to it. */
+  /** A film for the pop-up. Expects `.mp4`, `.webp` (first picture) and `.vtt` (captions) with this path. */
+  video?: { src: string; label: string; length: string };
   photo?: { src: string; alt: string; /** Width in pixels, if not 1200. Always 16:10. */ w?: number };
 };
 
@@ -81,6 +83,7 @@ export const featured: Project[] = [
     ],
     stack: ['YOLOv8 + ByteTrack', 'YuNet + SFace', 'MediaPipe gestures', 'OpenCV', 'ROS 2', 'Python'],
     note: 'Code on request',
+    video: { src: '/assets/garmi-demo', label: 'GARMI recognises faces, turns to follow a person, answers an emergency hand sign, takes notes and switches language', length: '2 min' },
     photo: { src: '/assets/garmi-team.webp', alt: 'Prahas and four teammates standing around GARMI, a white two-armed robot with a screen for a face' },
   },
   {

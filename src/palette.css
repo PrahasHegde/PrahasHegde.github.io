@@ -1,6 +1,6 @@
 /* =====================================================================
    Palette: "First light"
-   Light is porcelain and deep petrol with lagoon teal for actions and one gold. Dark is the same design at night: petrol near-black, the same teal and gold.
+   Light is porcelain and deep petrol with lagoon teal for actions and one gold. Dark is an eclipse: neutral black, ivory and gold, with no teal (its scenery is in night.css).
    To retune the whole site, change the tokens in this file.
    ===================================================================== */
 
@@ -45,41 +45,41 @@
 }
 
 :root[data-theme="dark"] {
-  --bg: #051316;          /* petrol, almost black */
-  --bg-2: #091D21;
-  --surface: #0D252A;
-  --ink: #F1F7F6;
-  --ink-2: #CBDCDC;
-  --muted: #9DB5B7;
-  --line: rgba(190, 232, 232, .13);
-  --line-2: rgba(190, 232, 232, .24);
+  --bg: #0B0B0D;          /* neutral black, a touch warm */
+  --bg-2: #121215;
+  --surface: #18181C;
+  --ink: #F6F3EC;         /* ivory */
+  --ink-2: #D2CEC5;
+  --muted: #A8A399;
+  --line: rgba(255, 248, 235, .11);
+  --line-2: rgba(255, 248, 235, .22);
 
-  --accent: #6CD0D3;      /* lagoon, lifted for the dark */
-  --accent-ink: #9BE3E4;
-  --accent-soft: rgba(108, 208, 211, .14);
-  --on-accent: #052227;
-  --sun: #F5A524;         /* the same gold */
-  --label: #FFC765;
+  --accent: #FFC46B;      /* gold: links, actions, light */
+  --accent-ink: #FFDCA3;
+  --accent-soft: rgba(255, 196, 107, .14);
+  --on-accent: #1C1206;
+  --sun: #FFB547;
+  --label: #FFC46B;
   --live: #5FD9A2;
   --live-soft: rgba(95, 217, 162, .15);
 
-  --c-agents: #FF9E7A;
-  --c-rag: #6CD0D3;
-  --c-eval: #FFC765;
-  --c-cv: #A9D67C;
-  --c-robotics: #F09BD0;
-  --c-data: #A9B5FF;
+  --c-agents: #FF9C82;
+  --c-rag: #8AB0FF;
+  --c-eval: #FFC46B;
+  --c-cv: #82D6E6;
+  --c-robotics: #F29BCA;
+  --c-data: #B8A8FF;
 
-  --node-fill: #0D252A;
-  --me: #F1F7F6;
-  --me-ink: #06262D;
+  --node-fill: #18181C;
+  --me: #F6F3EC;
+  --me-ink: #0B0B0D;
 
-  --sky: linear-gradient(#071A1E, #051316);
+  --sky: linear-gradient(#0E0D10, #0B0B0D);
   --grad: linear-gradient(var(--accent), var(--accent));
-  --glass: rgba(11, 32, 37, .9);
-  --glass-line: rgba(190, 232, 232, .14);
-  --glow: rgba(245, 165, 36, .08);
-  --shadow: 0 1px 0 rgba(255, 255, 255, .05) inset, 0 24px 48px -30px rgba(0, 0, 0, .9);
+  --glass: rgba(24, 24, 28, .9);
+  --glass-line: rgba(255, 248, 235, .13);
+  --glow: rgba(255, 196, 107, .08);
+  --shadow: 0 1px 0 rgba(255, 248, 235, .05) inset, 0 24px 48px -30px rgba(0, 0, 0, .9);
   color-scheme: dark;
 }
 

@@ -73,6 +73,18 @@ export async function copySummary() {
   }
 }
 
+/** Every project has its own address, ?project=garmi, which opens its pop-up. */
+export const projectUrl = (id: string) => `https://${profile.site}/?project=${id.replace(/^p-/, '')}`;
+
+export async function copyProjectLink(id: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(projectUrl(id));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export function printCV() {
   window.dispatchEvent(new Event('portfolio:print'));
   setTimeout(() => window.print(), 80);
@@ -103,6 +115,7 @@ export function toggleTheme() {
   }
   const next = currentTheme() === 'dark' ? 'light' : 'dark';
   withTransition(() => document.documentElement.setAttribute('data-theme', next), 'theme');
+  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', next === 'dark' ? '#0B0B0D' : '#F1F7F6'));
   try {
     localStorage.setItem('theme', next);
   } catch {

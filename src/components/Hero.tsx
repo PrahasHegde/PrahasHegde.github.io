@@ -16,7 +16,13 @@ function Rotator() {
   const [phrase, setPhrase] = useState(0);
   useEffect(() => {
     if (prefersReducedMotion()) return;
-    const t = setInterval(() => { if (!document.hidden && window.scrollY < window.innerHeight) setPhrase((p) => (p + 1) % PHRASES.length); }, 2800);
+    // one pass through the phrases, then it rests: nothing keeps moving beside the text
+    let left = PHRASES.length;
+    const t = setInterval(() => {
+      if (document.hidden || window.scrollY >= window.innerHeight) return;
+      setPhrase((p) => (p + 1) % PHRASES.length);
+      if (--left === 0) clearInterval(t);
+    }, 2800);
     return () => clearInterval(t);
   }, []);
   return (

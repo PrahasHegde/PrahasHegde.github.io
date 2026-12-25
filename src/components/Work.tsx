@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { useInView } from 'framer-motion';
-import { withTransition } from '../lib/ui';
+import { copyProjectLink, projectUrl, withTransition } from '../lib/ui';
 import { demos, featured, filters, more, MORE_SHOWN, profile, tiebreakChart, type Filter, type Project } from '../data/content';
 import { details } from '../data/details';
 import { Arrow } from './Icons';
@@ -70,7 +70,13 @@ function Visual({ p, sizes, link }: { p: Project; sizes: string; link?: boolean 
   return (
     <div className={`visual${demo ? ' framed' : ''}`}>
       {demo ? (link ? <a href={demo.href} {...ext} aria-label={`Open ${demo.title} (new tab)`}>{shot}</a> : <div className="frame">{shot}</div>)
-        : p.photo ? <Shot src={p.photo.src} alt={p.photo.alt} w={p.photo.w} sizes={sizes} />
+        : p.video && link ? (
+          <video controls playsInline preload="none" poster={`${p.video.src}.webp`} aria-label={p.video.label}>
+            <source src={`${p.video.src}.mp4`} type="video/mp4" />
+            <track kind="captions" src={`${p.video.src}.vtt`} srcLang="en" label="English" default />
+          </video>
+        )
+        : p.photo ? <><Shot src={p.photo.src} alt={p.photo.alt} w={p.photo.w} sizes={sizes} />{p.video && <span className="live film">▶ Video · {p.video.length}</span>}</>
         : <Diagram id={p.id} />}
     </div>
   );
@@ -117,6 +123,12 @@ function Row({ p, onOpen }: { p: Project; onOpen: () => void }) {
 }
 
 /** The whole project in a pop-up: picture, text, numbers, stack and links. Esc, the backdrop and the button close it. */
+/** Says so itself: the site's toast would sit behind the pop-up. */
+function CopyLink({ p }: { p: Project }) {
+  const [msg, setMsg] = useState('Copy link');
+  return <button type="button" className="pj-share" onClick={async () => { setMsg((await copyProjectLink(p.id)) ? 'Link copied' : projectUrl(p.id)); setTimeout(() => setMsg('Copy link'), 4000); }}><span role="status">{msg}</span></button>;
+}
+
 function ProjectDialog({ p, onClose }: { p: Project; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
@@ -149,7 +161,7 @@ function ProjectDialog({ p, onClose }: { p: Project; onClose: () => void }) {
           <TryThis p={p} />
           <Links p={p} />
         </div>
-        {more && <div className="pj-more"><h4>Highlights</h4><ul className="pj-points">{more.points.map((x) => <li key={x}>{x}</li>)}</ul></div>}
+        {more && <div className="pj-more"><h4>Highlights</h4><CopyLink key={p.id} p={p} /><ul className="pj-points">{more.points.map((x) => <li key={x}>{x}</li>)}</ul></div>}
       </div>
     </dialog>
   );
@@ -158,7 +170,13 @@ function ProjectDialog({ p, onClose }: { p: Project; onClose: () => void }) {
 export function Work() {
   const [filter, setFilter] = useState<Filter>('all');
   const [expanded, setExpanded] = useState(false);
-  const [shown, setShown] = useState<Project | null>(null);
+  // ?project=garmi opens that project, so it can be linked from an application
+  const [shown, setShown] = useState<Project | null>(() => all.find((p) => p.id === `p-${new URLSearchParams(location.search).get('project')}`) ?? null);
+  useEffect(() => {
+    const u = new URL(location.href);
+    if (shown) u.searchParams.set('project', shown.id.slice(2)); else u.searchParams.delete('project');
+    if (u.href !== location.href) history.replaceState(null, '', u);
+  }, [shown]);
 
   useEffect(() => {
     const onReveal = (e: Event) => {

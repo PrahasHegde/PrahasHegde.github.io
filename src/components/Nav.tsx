@@ -56,17 +56,17 @@ export function Nav({ onSearch, ready }: { onSearch: () => void; ready: boolean 
         <ul id="nav-links" className={menu ? 'open' : ''} onClick={() => setMenu(false)}>
           {sections.map((s) => (
             <li key={s.id}>
-              <a href={`#${s.id}`} className={active === s.id || (s.id === 'about' && active === 'interests') ? 'active' : ''}>
+              <a href={`#${s.id}`} aria-current={active === s.id ? 'true' : undefined} className={active === s.id || (s.id === 'about' && active === 'interests') ? 'active' : ''}>
                 {s.label}
               </a>
             </li>
           ))}
         </ul>
         <div className="nav-tools">
-          <button className="icon-btn search-btn" type="button" aria-label="Search the site" onClick={onSearch}>
+          <button className="icon-btn search-btn" type="button" onClick={onSearch}>
             <Search />
             <span className="lbl">Search</span>
-            <kbd>{isMac ? '⌘K' : 'Ctrl K'}</kbd>
+            <kbd aria-hidden="true">{isMac ? '⌘K' : 'Ctrl K'}</kbd>
           </button>
           <button className="icon-btn theme-btn" type="button" aria-label="Switch light or dark theme" onClick={toggleTheme}>
             <Sun className="sun" />
