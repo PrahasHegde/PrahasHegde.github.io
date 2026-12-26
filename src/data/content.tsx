@@ -380,9 +380,9 @@ export const skills: { title: string; hue: Hue; items: string[] }[] = [
 export const about = {
   lead: 'I have trust issues with AI. Luckily, that turned out to be a career.',
   paragraphs: [
-    "I'm from Goa, a place people save up all year to visit. I left it for German winters and an MSc in Artificial Intelligence at THWS. Now I'm at BMW in Munich, working on AI that can back up what it says.",
-    "The demo is the easy half of AI. I like the other half: checking the sources, testing the code and asking a very confident model how it knows. It makes me slightly annoying at demos and quite useful before a launch.",
-    'I learn by shipping. My football habit became a knowledge graph, F1 became a dashboard, and unfair letters got an AI agent that argues back. If something bothers me for long enough, it tends to end up with a repository.',
+    'I’m from Goa, where people go to switch off. I moved to Germany to do the opposite: an MSc in Artificial Intelligence at THWS, and now knowledge graphs and LLM systems at BMW in Munich, where “the model sounded confident” doesn’t count as evidence.',
+    'Getting a good answer out of an AI is easy. Getting it again on a Tuesday, with a source, for someone who is actually allowed to see it, is the job. That’s the part I enjoy: evals, citations, permissions and the test nobody else wanted to write.',
+    'My side projects usually start as mild irritation. Unfair letters led to an agent that argues back, politely and with citations. A football habit got out of hand and became a graph with 120,496 nodes. And when FIFA changed its tie-break rules, I checked whether the big open models had noticed. They hadn’t.',
   ],
   focusTitle: "Three things I'll happily talk about for too long",
   focus: [
@@ -436,7 +436,7 @@ export const interests: Interest[] = [
     line: 'My travel blog: the places, the people and the small details worth remembering.' },
   { id: 'building', title: 'Building things', hue: 'robotics',
     photo: '/interests/hexa-cam.webp', pos: '10% 50%', alt: 'Purple night-camera picture of Prahas sitting on the floor, with a blue detection box labelled person around him',
-    line: 'Robots, mostly, and anything with a camera. Here, my Hexa Cam correctly concludes that I’m a person.' },
+    line: 'AI, robots and computer vision algorithms. Here, my Hexa Cam correctly concludes that I’m a person.' },
   { id: 'running', title: 'Running', icon: 'run', hue: 'eval',
     photo: '/interests/valley-view.webp', pos: '50% 74%', alt: 'Prahas crouching on a mountain viewpoint above a town in a wide Alpine valley',
     line: 'Steady kilometres before the day starts. Consistency beats intensity, in engineering too.' },
