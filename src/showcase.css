@@ -103,9 +103,7 @@ main > section#fit{border-top:0;padding-top:0;scroll-margin-top:100px}
 }
 
 /* ---------- touch and small screens: cheaper to paint, easier to tap ---------- */
-#graph .hit{fill:transparent;stroke:none}
 @media (max-width:900px),(hover:none){
-  #graph .pulse{animation:none}
   .btn,.panel-win,.glance .cell,.glance .cell + .cell,.card,.skill,.interest:not(.has-photo){backdrop-filter:none;-webkit-backdrop-filter:none}
   :root{--glass:var(--surface)}
   .icon-btn,.hire{height:44px;min-width:44px}

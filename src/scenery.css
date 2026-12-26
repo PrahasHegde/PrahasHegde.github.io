@@ -35,10 +35,6 @@
 .hero .sub{color:var(--ink-2);text-wrap:pretty}
 .mono{font-size:13px}
 .glance .cell small{color:var(--ink-2)}
-#graph{aspect-ratio:760/516}
-#graph .node text{font-size:16.5px;font-weight:500;fill:var(--ink-2);stroke:var(--surface)}
-#graph .node.hub text{font-size:18px}
-#graph .node.me text{stroke:none}
 .graph-note,.win-body .graph-note{font-size:14px;color:var(--ink-2)}
 .hero .status{background:var(--glass)}
 .btn.primary:hover{transform:translateY(-2px)}
@@ -126,7 +122,6 @@
   .nav ul.open{top:calc(100% + 8px);padding:8px 24px 12px;border:1px solid var(--glass-line);border-radius:28px;background:var(--surface);box-shadow:0 30px 60px -30px rgba(8,14,40,.6)}
 }
 @media screen and (max-width:560px){
-  #graph .node text{font-size:20px}#graph .node.hub text{font-size:19px}#graph .node.me text{font-size:21px}
   .nav .wrap{height:56px;padding:0 9px 0 18px}
   .contact-main{margin-bottom:0}
   .contact,:root[data-theme="dark"] .contact{padding-bottom:26px;background:linear-gradient(#16215A 0%,#33337F 38%,#6C4488 calc(100% - 330px),#D0687A calc(100% - 220px),#FF9C72 calc(100% - 128px),#141C48 calc(100% - 128px))}

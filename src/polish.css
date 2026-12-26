@@ -9,11 +9,6 @@
 .hero .lede-kinetic .lk-rot > span.out{transform:translateY(-10px)}
 .glance .cell{transition:transform .25s,border-color .25s}
 
-/* map: links take the colour of their field, and light up when you explore */
-#graph .link{stroke:color-mix(in srgb,var(--hue) 46%,var(--line-2))}
-#graph .link.on{stroke:var(--hue);stroke-width:2.4;stroke-dasharray:7 6;animation:run .7s linear infinite}
-#graph .halo{opacity:.16}
-@keyframes run{to{stroke-dashoffset:-13}}
 
 /* rhythm: calm tinted bands instead of a hairline between every section */
 main > section + section{border-top:0}
@@ -54,7 +49,6 @@ main > section + section{border-top:0}
 @media screen and (min-width:961px){
   .hero .panel-win{height:clamp(500px,calc(100svh - 300px),620px)}
   .win-body .graph-wrap{min-height:0}
-  .win-body #graph{flex:1;min-height:0;aspect-ratio:auto} /* shrinks with the window instead of being cut off */
   .win-body .graph-note{flex:none}
   .hero h1{font-size:clamp(58px,min(8.4vw,15.5svh),124px)}
 }

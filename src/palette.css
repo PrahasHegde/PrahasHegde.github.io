@@ -31,9 +31,6 @@
   --c-robotics: #9A2F74;
   --c-data: #4A5BB8;
 
-  --node-fill: #FFFFFF;
-  --me: #06262D;
-  --me-ink: #FFFFFF;
 
   --sky: linear-gradient(#F1F7F6, #FBFCFB);
   --grad: linear-gradient(var(--accent), var(--accent));
@@ -70,9 +67,6 @@
   --c-robotics: #F29BCA;
   --c-data: #B8A8FF;
 
-  --node-fill: #18181C;
-  --me: #F6F3EC;
-  --me-ink: #0B0B0D;
 
   --sky: linear-gradient(#0E0D10, #0B0B0D);
   --grad: linear-gradient(var(--accent), var(--accent));

@@ -1,0 +1,77 @@
+/* The map of my work: a small solar system. Light is glossy planets on porcelain, dark is an eclipse with a gold corona. */
+#graph{display:block;width:100%;height:auto;aspect-ratio:760/516;overflow:visible;touch-action:pan-y}
+#graph.narrow{aspect-ratio:550/530}
+#graph{--back:var(--surface);--lift:#fff;--deep:#04161B}
+:root[data-theme="dark"] #graph{--back:#121215}
+
+/* spheres */
+#graph .o1{stop-color:color-mix(in srgb,var(--hue) 84%,#fff)}
+#graph .o2{stop-color:color-mix(in srgb,var(--hue) 96%,var(--deep))}
+#graph .o3{stop-color:color-mix(in srgb,var(--hue) 74%,var(--deep))}
+#graph .m1{stop-color:#2B6F7B}#graph .m2{stop-color:#0A3640}#graph .m3{stop-color:#041C22}
+#graph .r1{stop-color:#fff;stop-opacity:.75}#graph .r2{stop-color:#fff;stop-opacity:.06}#graph .r3{stop-color:#fff;stop-opacity:.22}
+#graph .rim{fill:none;stroke:url(#kg-rim);stroke-width:1.6}
+:root[data-theme="dark"] #graph{
+  .o1{stop-color:color-mix(in srgb,var(--hue) 40%,#17171B)}
+  .o2{stop-color:color-mix(in srgb,var(--hue) 15%,#121215)}
+  .o3{stop-color:color-mix(in srgb,var(--hue) 34%,#121215)}
+  .m1{stop-color:#1D1A16}.m2{stop-color:#0A0A0C}.m3{stop-color:#050506}
+  .hub .rim{stroke:var(--hue);stroke-width:1.8}
+  .me .rim{stroke:#FFD58F;stroke-width:2.4}
+}
+
+/* the light around them */
+#graph .sky{pointer-events:none}
+#graph .orbit{fill:none;stroke:var(--line-2);stroke-width:1;opacity:.7}
+#graph .orbit.outer{stroke-dasharray:1.5 7;stroke-linecap:round;stroke-width:1.6;opacity:1}
+#graph .g1{stop-color:var(--hue);stop-opacity:.5}
+#graph .g2{stop-color:var(--hue);stop-opacity:0}
+#graph .c1{stop-color:var(--accent);stop-opacity:.34}
+#graph .c2{stop-color:var(--accent);stop-opacity:.13}
+#graph .c3{stop-color:var(--accent);stop-opacity:0}
+:root[data-theme="dark"] #graph{
+  .c1{stop-color:#FFC46B;stop-opacity:.85}
+  .c2{stop-color:#FFB547;stop-opacity:.26}
+  .c3{stop-color:#FFB547;stop-opacity:0}
+}
+#graph .glow{transition:opacity .25s}
+#graph .glow.off{opacity:.2}
+#graph .pulse{fill:none;stroke:var(--accent);stroke-width:1.5;opacity:0;transform-box:fill-box;transform-origin:center;animation:ring 4.5s ease-out infinite}
+@keyframes ring{0%{transform:scale(1);opacity:.5}60%,100%{transform:scale(1.55);opacity:0}}
+
+/* links: light travels along them when you explore */
+#graph .link{fill:none;stroke:var(--hue);stroke-width:1.5;opacity:.5;transition:opacity .25s,stroke-width .25s}
+#graph.focused .link{opacity:.1}
+#graph.focused .link.on{opacity:.75;stroke-width:2.4}
+#graph .flow{fill:none;stroke:color-mix(in srgb,var(--hue) 45%,var(--lift));stroke-width:3.4;stroke-linecap:round;stroke-dasharray:7 93;animation:flow 1.5s linear infinite}
+@keyframes flow{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+
+/* nodes */
+#graph .node{cursor:pointer;touch-action:none}
+@media (hover:none){#graph .node{touch-action:pan-y}} /* a swipe that starts on a dot still scrolls the page */
+#graph .hit{fill:transparent}
+#graph .back{fill:var(--back)}
+#graph .ring{fill:color-mix(in srgb,var(--hue) 12%,transparent);stroke:var(--hue);stroke-opacity:.45;stroke-width:1.2;transition:r .2s,stroke-opacity .2s}
+#graph .leaf .dot{fill:var(--hue)}
+#graph .half{fill:var(--hue2)}
+#graph .leaf.now .ring{r:15px;stroke-opacity:1}
+#graph .orb{transition:transform .25s cubic-bezier(.2,.8,.2,1),opacity .25s}
+#graph .hub.now .orb{transform:scale(1.07)}
+#graph .leaf :is(.ring,.dot,.half,text){transition:opacity .25s,r .2s}
+#graph.focused .node:not(.on,.me) .orb{opacity:.3}
+#graph.focused .leaf:not(.on) :is(.ring,.dot,.half,text){opacity:.25}
+#graph .node:focus{outline:none}
+#graph .node:focus-visible :is(.ring,.rim){stroke:var(--ink);stroke-opacity:1;stroke-width:3}
+
+/* names */
+#graph text{font:500 16.5px var(--body);fill:var(--ink-2);pointer-events:none}
+#graph .leaf text{paint-order:stroke;stroke:var(--back);stroke-width:4px;stroke-linejoin:round}
+#graph .leaf.on text{fill:var(--ink)}
+#graph :is(.hub,.me) text{font:700 14.5px var(--display);fill:#fff}
+#graph .me text{font-weight:800;font-size:19px}
+#graph.narrow .hub text{font-size:16.5px}
+#graph.narrow .me text{font-size:20px}
+#graph.narrow .leaf text{display:none} /* the note below names the tapped dot */
+@media (max-width:900px),(hover:none){#graph .pulse{animation:none}}
+@media (prefers-reduced-motion:reduce){#graph .flow{display:none}#graph .pulse{animation:none}}
+@media screen and (min-width:961px){.win-body #graph{flex:1;min-height:0;aspect-ratio:auto}} /* shrinks with the window instead of being cut off */
