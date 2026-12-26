@@ -88,7 +88,7 @@
 :root[data-theme="light"] :is(.card:not(.flag),.skill,.focus-card,.timeline .current .body,.glance .cell){background:#fff;border-color:rgba(6,38,45,.1);box-shadow:0 1px 2px rgba(6,38,45,.05),0 16px 32px -20px rgba(6,38,45,.24)}
 :root[data-theme="light"] .panel-win{background:#fff}
 :root[data-theme] .stage-wrap::before{background-color:rgba(10,128,136,.5);background-image:none;inset:14% 4% -4%;opacity:.22}
-:root[data-theme="light"] .stage-side{background:#F1F7F6}
+:root[data-theme="light"] .stage-list{background:#F1F7F6}
 :root[data-theme] :is(.kicker,.sec-head .mono,.m-kicker){background:none;color:var(--label);-webkit-text-fill-color:currentColor}
 :root[data-theme] :is(.sec-head .mono .slash,.m-kicker .slash){color:inherit}
 /* the deep panels share one petrol, lit from a corner */
@@ -152,7 +152,7 @@
   .item:not(.open) h4 button::after{height:100%;max-height:none} /* the whole line opens a project */
   .brand,.foot a{padding:9px 0}
   .trace-toggle{padding:10px 0;margin-top:0}
-  .stage-bar a,.stage-bar button,.stage-how,.stage-tour,.toggle,.focus-card button{min-height:44px}
+  .stage-link,.toggle,.focus-card button{min-height:44px}
   .interest .credit::after{content:"";position:absolute;inset:-12px -10px} /* small label, thumb-sized target */
   .search-btn kbd{display:none}
 }
