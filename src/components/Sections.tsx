@@ -87,6 +87,9 @@ function FocusArt({ tag }: { tag: 'data' | 'agents' | 'cv' }) {
   );
 }
 
+/** Languages at the same level share a line. */
+const levels = [...new Set(about.languages.map((l) => l.level))];
+
 export function About() {
   return (
     <section id="about">
@@ -98,7 +101,6 @@ export function About() {
               <img src="/assets/prahas.webp" alt="Portrait of Prahas Hegde in front of the BMW headquarters in Munich" width={800} height={800} loading="lazy" />
               <span className="detect mono" aria-hidden="true"><b>human 0.99</b></span>
             </div>
-            <figcaption>Outside BMW headquarters, Munich. Detection verified manually.</figcaption>
           </Reveal>
           <Reveal className="text">
             <p className="big no-print">{about.lead}</p>
@@ -119,8 +121,7 @@ export function About() {
           <div>
             <dt className="mono">Languages</dt>
             <dd className="langs">
-              {about.languages.filter((l) => l.level).map((l) => <span key={l.name}><b>{l.name}</b><i>{l.level}</i></span>)}
-              <b>{about.languages.filter((l) => !l.level).map((l) => l.name).join(' · ')}</b>
+              {levels.map((level) => <span key={level}><b>{about.languages.filter((l) => l.level === level).map((l) => l.name).join(' · ')}</b><i>{level}</i></span>)}
             </dd>
           </div>
         </dl>
@@ -151,14 +152,14 @@ export function Interests() {
         </SectionHead>
         <div className="interests">
           {interests.map((it, i) => {
-            const Icon = interestIcon[it.icon];
+            const Icon = !it.photo && it.icon && interestIcon[it.icon];
             return (
               <Reveal key={it.id} className={`interest${it.photo ? ' has-photo' : ''}`} style={{ ...dot(it.hue), gridArea: it.id }} delay={i * 0.07}>
                 {it.photo && <img src={it.photo} alt={it.alt ?? ''} loading="lazy" decoding="async" style={{ objectPosition: it.pos }} />}
                 {it.credit && <a className="credit" href={it.credit.href}>{it.credit.text}</a>}
-                <div className="art" aria-hidden="true"><Icon /></div>
+                <div className="art" aria-hidden="true">{Icon && <Icon />}</div>
                 <div className="body">
-                  {!it.photo && <span className="chip-ic"><Icon /></span>}
+                  {Icon && <span className="chip-ic"><Icon /></span>}
                   <h3>{it.title}</h3>
                   <p>{it.line}</p>
                   {it.link && <div className="links"><a href={it.link.href}>{it.link.label}</a></div>}

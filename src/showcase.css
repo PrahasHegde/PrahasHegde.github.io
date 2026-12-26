@@ -123,5 +123,4 @@ main > section#fit{border-top:0;padding-top:0;scroll-margin-top:100px}
   .focus-card button{min-height:44px}
   .portrait{max-width:none}
   .m-text{font-size:min(8vw,44px)} /* each sentence fits on one line */
-  .portrait figcaption{text-wrap:balance}
 }

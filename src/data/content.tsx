@@ -394,27 +394,27 @@ export const about = {
       text: "I built a smart lock that won't open for a photo of you, however good the photo. It has trust issues too. I've never been prouder." },
   ] as { tag: 'data' | 'agents' | 'cv'; title: string; link: string; text: string }[],
   education: [
-    { degree: 'MSc Artificial Intelligence', school: 'THWS', year: '2025 – present' },
+    { degree: 'MSc Artificial Intelligence', school: 'Technical University of Applied Sciences Würzburg-Schweinfurt (THWS)', year: '2025 – present' },
     { degree: 'BTech Electronics and Computer Engineering', school: 'Goa College of Engineering', year: '2024' },
   ],
   languages: [
     { name: 'English', level: 'C1' },
     { name: 'German', level: 'B1' },
-    { name: 'Hindi' },
-    { name: 'Marathi' },
-    { name: 'Konkani' },
-  ] as { name: string; level?: string }[],
+    { name: 'Hindi', level: 'C2' },
+    { name: 'Marathi', level: 'C2' },
+    { name: 'Konkani', level: 'C2' },
+  ],
 };
 
 // One-line versions for the PDF CV, the copyable summary and the chat.
 export const educationText = about.education.map((e) => `${e.degree}, ${e.school} (${e.year})`).join('; ');
-export const languagesText = about.languages.map((l) => (l.level ? `${l.name} (${l.level})` : l.name)).join(', ');
+export const languagesText = about.languages.map((l) => `${l.name} (${l.level})`).join(', ');
 
 // Interests. To add a photo, put an image in public/interests/ and set `photo`,
 // e.g. photo: '/interests/hiking.jpg'; `pos` is the CSS object-position for the crop.
 // Without a photo the card shows an illustration.
 export type Interest = {
-  id: string; title: string; line: string; icon: 'mountain' | 'run' | 'globe' | 'pen' | 'ball'; hue: Hue;
+  id: string; title: string; line: string; /** Drawn when there is no photo. */ icon?: 'mountain' | 'run' | 'globe' | 'pen' | 'ball'; hue: Hue;
   photo?: string; pos?: string; alt?: string; link?: Link;
   /** Photo credit for images that are not Prahas's own (required by CC licences). */
   credit?: { text: string; href: string };
@@ -434,6 +434,9 @@ export const interests: Interest[] = [
   { id: 'blog', title: 'Travel writing', icon: 'pen', hue: 'agents',
     photo: '/interests/paris-night.webp', pos: '50% 100%', alt: 'Glowing street lamps on the Pont Alexandre III in Paris at night, with the lit dome of Les Invalides behind',
     line: 'My travel blog: the places, the people and the small details worth remembering.' },
+  { id: 'building', title: 'Building things', hue: 'robotics',
+    photo: '/interests/hexa-cam.webp', pos: '10% 50%', alt: 'Purple night-camera picture of Prahas sitting on the floor, with a blue detection box labelled person around him',
+    line: 'Robots, mostly, and anything with a camera. Here, my Hexa Cam correctly concludes that I’m a person.' },
   { id: 'running', title: 'Running', icon: 'run', hue: 'eval',
     photo: '/interests/valley-view.webp', pos: '50% 74%', alt: 'Prahas crouching on a mountain viewpoint above a town in a wide Alpine valley',
     line: 'Steady kilometres before the day starts. Consistency beats intensity, in engineering too.' },
