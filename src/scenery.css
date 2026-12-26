@@ -157,5 +157,8 @@
   .brand,.foot a{padding:9px 0}
   .brief dd a{display:inline-block;padding:8px 0;margin:-8px 0}
   .trace-toggle{padding:10px 0;margin-top:0}
+  .stage-bar a,.stage-bar button,.stage-foot button,.toggle,.focus-card button{min-height:44px}
+  .interest .credit::after{content:"";position:absolute;inset:-12px -10px} /* small label, thumb-sized target */
+  .search-btn kbd{display:none}
 }
 @media print{.scenery,.dusk{display:none!important}}

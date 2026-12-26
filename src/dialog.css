@@ -50,3 +50,9 @@
   .pj-media :is(.stack,h4){padding:0 6px}
 }
 @media (prefers-reduced-motion:reduce){.pj,.pj::backdrop{animation:none}}
+/* a phone held sideways: picture and text side by side, so the picture doesn't fill the screen */
+@media screen and (min-width:560px) and (max-width:860px) and (max-height:520px){
+  .pj-in{grid-template-columns:minmax(0,2fr) minmax(0,3fr);column-gap:20px}
+  .pj-text{grid-row:auto;padding:6px 6px 0 0}
+  .pj-more{grid-row:auto}
+}

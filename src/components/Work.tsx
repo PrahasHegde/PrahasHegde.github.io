@@ -146,14 +146,14 @@ function ProjectDialog({ p, onClose }: { p: Project; onClose: () => void }) {
     }
     ref.current?.scrollTo(0, 0);
   }, [p]);
-  // On a low window the content scales down a little, so the whole project shows without scrolling. Phones scroll as usual.
+  // On a low window the content scales down a little, so the whole project shows without scrolling. Phones, also held sideways, scroll as usual.
   useEffect(() => {
     const fit = () => {
       const d = ref.current, box = d?.firstElementChild as HTMLElement | null;
       if (!d || !box) return;
       let z = 1;
       box.style.zoom = '1';
-      if (!window.matchMedia('(min-width:861px)').matches) return;
+      if (!window.matchMedia('(min-width:861px) and (min-height:521px)').matches) return;
       while (d.scrollHeight > d.clientHeight && z > 0.68) box.style.zoom = String(z -= 0.02);
     };
     fit();
