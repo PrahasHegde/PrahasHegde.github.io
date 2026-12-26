@@ -70,9 +70,6 @@ main > section + section{border-top:0}
 .stage-wrap{position:relative}
 .stage-wrap::before{content:"";position:absolute;inset:-6% -3% -9%;border-radius:80px;filter:blur(56px);pointer-events:none;opacity:.26;transition:background-color .6s;background-color:color-mix(in srgb,var(--dot) 55%,transparent);background-image:radial-gradient(50% 60% at 92% 8%,color-mix(in srgb,var(--c-rag) 70%,transparent),transparent),radial-gradient(46% 60% at 6% 96%,color-mix(in srgb,#FF7A59 55%,transparent),transparent)}
 .stage{position:relative;border-color:color-mix(in srgb,var(--ink) 10%,transparent);box-shadow:0 60px 110px -60px rgba(10,20,20,.55)}
-.stage-screen img{animation:shot-in .6s cubic-bezier(.2,.8,.2,1)}
-@keyframes shot-in{from{opacity:0;transform:scale(1.025)}}
-.stage-go .btn{border-radius:999px;padding:16px 30px}
 
 /* project cards: screenshots stand on a field of the project's own colour */
 .visual{border-bottom:0;background:
@@ -131,7 +128,6 @@ main > section + section{border-top:0}
 [data-vt="theme"]::view-transition-new(root){animation:spread .7s cubic-bezier(.5,0,.2,1)}
 @keyframes spread{from{clip-path:circle(0 at var(--fx,90%) var(--fy,40px))}to{clip-path:circle(150% at var(--fx,90%) var(--fy,40px))}}
 @media screen and (min-width:761px){
-  .stage-go{inset:auto 0 0;padding:0 0 34px;background:none}
 }
 @media screen and (max-width:980px){.card.flag .card-body{border:1px solid var(--line);border-bottom:0}}
 @media screen and (max-width:760px){.visual.framed :is(a,.frame){inset:20px 20px -8px}}
