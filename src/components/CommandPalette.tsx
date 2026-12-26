@@ -62,6 +62,15 @@ export function CommandPalette({ open, setOpen }: { open: boolean; setOpen: (v: 
     }
   }, [open]);
 
+  // The page behind stays put while the search is open, like behind the project pop-ups.
+  useLayoutEffect(() => {
+    if (!open) return;
+    const root = document.documentElement;
+    root.style.setProperty('--sbw', `${window.innerWidth - root.clientWidth}px`);
+    root.classList.add('searching');
+    return () => root.classList.remove('searching');
+  }, [open]);
+
   useEffect(() => {
     listRef.current?.children[sel]?.scrollIntoView({ block: 'nearest' });
   }, [sel]);

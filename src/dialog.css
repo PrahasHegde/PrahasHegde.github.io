@@ -5,8 +5,8 @@
   .card:has(h3 button:focus-visible){outline:2px solid var(--accent);outline-offset:3px}
   .card-foot :is(.links,.note,.toggle){position:relative;z-index:2}
 
-  html:has(.pj[open]){overflow:hidden}
-  html:has(.pj[open]) body{padding-right:var(--sbw,0)} /* the scrollbar's width, so nothing shifts */
+  html:has(.pj[open]),html.searching{overflow:hidden}
+  html:has(.pj[open]) body,html.searching body{padding-right:var(--sbw,0)} /* the scrollbar's width, so nothing shifts */
   .pj{width:min(1180px,calc(100vw - 48px));max-width:none;height:min(740px,calc(100dvh - 32px));max-height:none;margin:auto;padding:0;border:1px solid var(--line-2);border-radius:28px;background:var(--surface);color:var(--ink);overflow:auto;overscroll-behavior:contain;box-shadow:0 40px 100px -30px rgba(0,0,0,.6);animation:pj-in .24s cubic-bezier(.2,.8,.2,1)}
   :root[data-theme="light"] .pj{background:#fff}
   .pj::backdrop{background:rgba(8,8,10,.66);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);animation:pj-fade .2s}

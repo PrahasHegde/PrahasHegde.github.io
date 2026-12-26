@@ -28,7 +28,7 @@
 .stage-load{color:#fff;font-weight:600}
 .stage-go .btn{padding:14px 26px;font-size:16.5px}
 .stage-go .in-tab{display:none}
-.stage-foot{border-top:1px solid var(--line);justify-content:space-between;min-height:62px}
+.stage-foot{border-top:1px solid var(--line);justify-content:space-between;min-height:69px}
 .stage-foot p{margin:0;font-size:14.5px;color:var(--muted);text-wrap:pretty}
 .stage-foot b{color:var(--ink)}
 .stage-foot a{color:var(--ink)}
