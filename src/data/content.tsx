@@ -378,11 +378,11 @@ export const skills: { title: string; hue: Hue; items: string[] }[] = [
 ];
 
 export const about = {
-  lead: 'I have trust issues with AI. Luckily, that turned out to be a career.',
+  lead: 'I enjoy turning good ideas into AI that people can rely on.',
   paragraphs: [
-    'I’m from Goa, where people go to switch off. I moved to Germany to do the opposite: an MSc in Artificial Intelligence at THWS, and now knowledge graphs and LLM systems at BMW in Munich, where “the model sounded confident” doesn’t count as evidence.',
-    'Getting a good answer out of an AI is easy. Getting it again on a Tuesday, with a source, for someone who is actually allowed to see it, is the job. That’s the part I enjoy: evals, citations, permissions and the test nobody else wanted to write.',
-    'My side projects usually start as mild irritation. Unfair letters led to an agent that argues back, politely and with citations. A football habit got out of hand and became a graph with 120,496 nodes. And when FIFA changed its tie-break rules, I checked whether the big open models had noticed. They hadn’t.',
+    'I’m from Goa, India, and I now live in Munich. I’m an AI Intern at BMW Group, where I build knowledge graphs and LLM systems for production plants, and I’m studying for an MSc in Artificial Intelligence at THWS.',
+    'I care about AI that is useful and easy to trust. That’s why I test my work carefully, show where answers come from and keep things simple for the people who use them.',
+    'I learn best by building. That has led to a care robot that follows people, an agent that helps with unfair letters and a map of 150 years of football. Several of my projects were team efforts, and those are often the most fun. If you’re working on something interesting, I’d love to hear about it.',
   ],
   focusTitle: "Three things I'll happily talk about for too long",
   focus: [
