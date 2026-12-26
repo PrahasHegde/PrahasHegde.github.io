@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { useInView } from 'framer-motion';
-import { demos, profile, featured, more } from '../data/content';
-import { jump } from '../lib/ui';
+import { allProjects, demos } from '../data/content';
+import { useSeen } from '../lib/motion';
+import { dot, ext, jump } from '../lib/ui';
 import { Arrow } from './Icons';
 import { Reveal } from './Reveal';
 import { SectionHead } from './SectionHead';
+import { TryThis } from './TryThis';
 
-const ext = { target: '_blank', rel: 'noopener' } as const;
 const TIMEOUT = 15000;
 type Ping = number | 'none' | undefined; // ms, no answer, still waiting
 
@@ -34,12 +34,12 @@ function usePings(start: boolean) {
 const speed = (p: Ping) => (p === undefined ? '…' : p === 'none' ? 'no answer' : p < 1000 ? `${p} ms` : `${(p / 1000).toFixed(1)} s`);
 
 /** The colour of the project an app belongs to; the window glows in it. */
-const hueOf = (id: string) => [...featured, ...more].find((p) => p.id === id)?.hue ?? 'rag';
+const hueOf = (id: string) => allProjects.find((p) => p.id === id)?.hue ?? 'rag';
 
 /** Every deployed app in one window. The ones that allow it run right here. */
 export function Stage() {
   const ref = useRef<HTMLDivElement>(null);
-  const seen = useInView(ref, { once: true, margin: '0px 0px 200px 0px' });
+  const seen = useSeen(ref, '200px');
   const pings = usePings(seen);
   const [sel, setSel] = useState(0);
   const [running, setRunning] = useState(false);
@@ -57,7 +57,7 @@ export function Stage() {
         <SectionHead n="01" kicker="Live demos" title="Don’t take my word for it">
           Pick any of these {demos.length} apps and try it yourself. I built and deployed them all.
         </SectionHead>
-        <div className="stage-wrap" style={{ ['--dot' as string]: `var(--c-${hueOf(d.id)})` }}>
+        <div className="stage-wrap" style={dot(hueOf(d.id))}>
         <Reveal className="stage">
           <div className="stage-side" ref={ref}>
             <p className="stage-status" role="status">
@@ -98,9 +98,7 @@ export function Stage() {
             </div>
             <div className="stage-foot">
               <p>
-                {d.signIn
-                  ? <><b>Private workspace:</b> <a href={`mailto:${profile.email}?subject=${encodeURIComponent(`Access to ${d.title}`)}`}>email me for access</a>, then {d.tryThis}.</>
-                  : <><b>Try this:</b> {d.tryThis}.</>}
+                <TryThis d={d} />
                 {!d.embed && <span className="why"> It refuses to run inside other sites, for security, so it opens in its own tab.</span>}
               </p>
               <button type="button" onClick={() => jump(d.id)}>How it works</button>

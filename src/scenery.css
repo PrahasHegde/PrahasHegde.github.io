@@ -7,7 +7,6 @@
 /* ---------- the opening scene ---------- */
 .horizon{position:relative;isolation:isolate;overflow:hidden;margin-top:-84px;padding:84px 0 0;background:var(--sky)}
 .scenery{position:absolute;inset:0;z-index:-1;pointer-events:none}
-.horizon{padding-bottom:196px}
 /* the edge of the world; at night the sun is still just below it */
 .limb{position:absolute;inset:auto 0 0;height:100%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent)}
 .limb i{position:absolute;left:50%;top:calc(100% - 128px);width:max(260vw,1500px);aspect-ratio:1;border-radius:50%;transform:translateX(-50%);background:var(--bg);box-shadow:0 -1px 1px #FFE3D2,0 -3px 14px rgba(255,170,130,.85),0 -14px 60px rgba(255,130,95,.38),0 -50px 170px rgba(120,120,235,.26)}
@@ -63,11 +62,9 @@
 .dusk .low-sun{fill:#FFD9A6}
 .dusk .back{fill:#5B3B77}
 .dusk .front{fill:#141C48}
-.contact-grid{margin-bottom:300px}
+.contact-main{margin-bottom:300px}
 .contact .mono,.contact .mono .slash{color:#FFC9AC}
 .contact p{color:#D9DEF8}
-.brief dt{color:#C6CDF0}
-.brief > div,.brief > div:last-child{border-color:rgba(255,255,255,.18)}
 .copy{color:#fff;border-color:rgba(255,255,255,.34)}
 .foot{border-top:0;color:#B4BEE6}
 .foot a{color:#DCE2FA}
@@ -118,7 +115,6 @@
 :root[data-theme] .dusk .front{fill:#062F38}
 :root[data-theme] :is(.contact .mono,.contact .mono .slash){color:#FFC765}
 :root[data-theme] .contact p{color:#D6E8E8}
-:root[data-theme] .brief dt{color:#D3E6E6}
 :root[data-theme] .foot{color:#B3CDCE}
 :root[data-theme] .foot a{color:#DCEBEB}
 :root[data-theme] .contact .email{border-bottom-color:#F5A524}
@@ -132,7 +128,7 @@
 @media screen and (max-width:560px){
   #graph .node text{font-size:20px}#graph .node.hub text{font-size:19px}#graph .node.me text{font-size:21px}
   .nav .wrap{height:56px;padding:0 9px 0 18px}
-  .contact-grid{margin-bottom:0}
+  .contact-main{margin-bottom:0}
   .contact,:root[data-theme="dark"] .contact{padding-bottom:26px;background:linear-gradient(#16215A 0%,#33337F 38%,#6C4488 calc(100% - 330px),#D0687A calc(100% - 220px),#FF9C72 calc(100% - 128px),#141C48 calc(100% - 128px))}
   :root[data-theme] .contact{background:linear-gradient(#062F38 0%,#0A4C57 42%,#126069 calc(100% - 330px),#8CC3B9 calc(100% - 245px),#FBDDA4 calc(100% - 170px),#FFC565 calc(100% - 128px),#062F38 calc(100% - 128px))}
   .dusk{height:47vw;bottom:127px}
@@ -151,11 +147,10 @@
 @media screen and (max-width:900px){
   .nav ul.open{max-height:calc(100dvh - 96px);overflow-y:auto;overscroll-behavior:contain} /* a phone held sideways can scroll the menu */
 }
-@media screen and (min-width:561px) and (max-width:960px){.contact{padding-bottom:24px}.foot{padding-top:44px;align-items:center}.contact-grid{margin-bottom:270px}}
+@media screen and (min-width:561px) and (max-width:960px){.contact{padding-bottom:24px}.foot{padding-top:44px;align-items:center}.contact-main{margin-bottom:270px}}
 @media (hover:none){
   .item:not(.open) h4 button::after{height:100%;max-height:none} /* the whole line opens a project */
   .brand,.foot a{padding:9px 0}
-  .brief dd a{display:inline-block;padding:8px 0;margin:-8px 0}
   .trace-toggle{padding:10px 0;margin-top:0}
   .stage-bar a,.stage-bar button,.stage-foot button,.toggle,.focus-card button{min-height:44px}
   .interest .credit::after{content:"";position:absolute;inset:-12px -10px} /* small label, thumb-sized target */

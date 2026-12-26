@@ -1,12 +1,10 @@
-import { about, demos, educationText, experience, glance, interests, languagesText, profile, skills } from '../data/content';
-import { copyEmail, copySummary, mailto, printCV, showWork } from '../lib/ui';
-import { Arrow, GitHub, interestIcon, LinkedIn } from './Icons';
+import { about, educationText, experience, interests, languagesText, profile, skills } from '../data/content';
+import { copyEmail, copySummary, dot, mailto, printCV, showWork } from '../lib/ui';
+import { Arrow, interestIcon } from './Icons';
 import { Reveal } from './Reveal';
 import { FooterScenery } from './Scenery';
 import { SectionHead } from './SectionHead';
 import { useState } from 'react';
-
-const dot = (hue: string) => ({ ['--dot' as string]: `var(--c-${hue})` });
 
 export function Experience() {
   return (
@@ -38,7 +36,7 @@ export function Skills() {
     <section id="skills">
       <div className="wrap">
         <SectionHead n="05" kicker="Skills" title="What I work with">
-          The tools I work with, grouped by what they’re for.
+          Grouped by what each tool is for.
         </SectionHead>
         <div className="skills">
           {skills.map((s, i) => (
@@ -128,14 +126,6 @@ export function About() {
               {about.languages.map((l) => <span key={l.name}><b>{l.name}</b>{l.level && ` ${l.level}`}</span>)}
             </dd>
           </div>
-          <div>
-            <dt className="mono">Elsewhere</dt>
-            <dd className="elsewhere">
-              <a href={profile.github}><GitHub />GitHub</a>
-              <a href={profile.linkedin}><LinkedIn />LinkedIn</a>
-              <a href={profile.kaggle}>Kaggle<Arrow /></a>
-            </dd>
-          </div>
         </dl>
         <div className="focus">
           <h3>{about.focusTitle}</h3>
@@ -191,8 +181,7 @@ export function Contact() {
     <footer className="contact" id="contact">
       <FooterScenery />
       <div className="wrap">
-        <div className="contact-grid">
-        <div>
+        <div className="contact-main">
         <span className="mono"><span className="slash">//</span> 08 · Contact</span>
         <Reveal>
           <h2>Let’s build something you can trust.</h2>
@@ -210,19 +199,13 @@ export function Contact() {
           <button className="btn" type="button" onClick={() => void copySummary()}>Copy summary for a colleague</button>
         </div>
         </div>
-        <dl className="brief">
-          {glance.map((g) => <div key={g.k}><dt>{g.k}</dt><dd>{g.v}</dd></div>)}
-          <div><dt>Languages</dt><dd>{languagesText}</dd></div>
-          <div><dt>See it working</dt><dd><a href="#demos">{demos.length} live demos</a></dd></div>
-        </dl>
-        </div>
         <div className="foot">
           <div style={{ display: 'flex', gap: 22, flexWrap: 'wrap' }}>
             <a href={profile.github}>GitHub</a>
             <a href={profile.linkedin}>LinkedIn</a>
             <a href={profile.kaggle}>Kaggle</a>
           </div>
-          <div>© {new Date().getFullYear()} Prahas Hegde · Built with React, TypeScript, Framer Motion and D3</div>
+          <div>© {new Date().getFullYear()} Prahas Hegde · Built with React, TypeScript and D3</div>
         </div>
       </div>
     </footer>

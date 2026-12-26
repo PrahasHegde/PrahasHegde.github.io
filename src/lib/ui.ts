@@ -1,11 +1,16 @@
-import { educationText, glance, languagesText, profile, type Filter } from '../data/content';
+import { educationText, glance, languagesText, profile, type Filter, type Hue } from '../data/content';
+
+/** For links that open in a new tab. */
+export const ext = { target: '_blank', rel: 'noopener' } as const;
+
+/** Sets the colour an element picks up from its focus area. */
+export const dot = (hue: Hue) => ({ ['--dot' as string]: `var(--c-${hue})` });
 
 export const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-export const mailto = `mailto:${profile.email}?subject=Hi%20Prahas`;
-
-export const mailtoAbout = (role: string) => `mailto:${profile.email}?subject=${encodeURIComponent(`${role} role`)}`;
+export const mailtoAbout = (subject: string) => `mailto:${profile.email}?subject=${encodeURIComponent(subject)}`;
+export const mailto = mailtoAbout('Hi Prahas');
 
 /** Scroll to an element by id. Lets the project grid clear its filter first if the target is hidden. */
 export function jump(id: string) {

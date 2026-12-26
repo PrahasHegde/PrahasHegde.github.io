@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { motion, useInView } from 'framer-motion';
-import { demos, experience, featured, more, type Tag } from '../data/content';
+import { allProjects, demos, experience, type Tag } from '../data/content';
 import { jump, prefersReducedMotion } from '../lib/ui';
+import { useSeen } from '../lib/motion';
+import { Reveal } from './Reveal';
 import { SectionHead } from './SectionHead';
 
 /** Counts up once, when it scrolls into view. Screen readers get the final value straight away. */
 function CountUp({ to, suffix = '' }: { to: number; suffix?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: '0px 0px -10% 0px' });
+  const inView = useSeen(ref, '-10%');
   const [v, setV] = useState(() => (prefersReducedMotion() ? to : 0));
   useEffect(() => {
     if (!inView || prefersReducedMotion()) return;
@@ -31,21 +32,18 @@ function CountUp({ to, suffix = '' }: { to: number; suffix?: string }) {
 
 function Tile({ to, kicker, className = '', i, children }: { to: string; kicker: string; className?: string; i: number; children: ReactNode }) {
   return (
-    <motion.button type="button" className={`tile ${className}`.trim()} onClick={() => jump(to)}
-      initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-      transition={{ duration: 0.6, delay: (i % 4) * 0.05 }}>
+    <Reveal as="button" type="button" className={`tile ${className}`.trim()} onClick={() => jump(to)} delay={(i % 4) * 0.05}>
       <span className="t-k mono">{kicker}</span>
       {children}
-    </motion.button>
+    </Reveal>
   );
 }
 
-const all = [...featured, ...more];
 const fields: { label: string; tag: Tag }[] = [
   { label: 'Agents', tag: 'agents' }, { label: 'RAG', tag: 'rag' }, { label: 'Evals', tag: 'eval' },
   { label: 'Vision', tag: 'cv' }, { label: 'Robotics', tag: 'robotics' }, { label: 'Data', tag: 'data' },
 ];
-const segs = fields.map((f) => ({ ...f, n: all.filter((p) => p.tags.includes(f.tag)).length }));
+const segs = fields.map((f) => ({ ...f, n: allProjects.filter((p) => p.tags.includes(f.tag)).length }));
 const h = (v: string) => ({ ['--h' as string]: v });
 
 export function Numbers() {
@@ -104,7 +102,7 @@ export function Numbers() {
             <span className="t-line" aria-hidden="true">{experience.map((r, k) => <i key={r.id} className={k === experience.length - 1 ? 'now' : undefined} />)}</span>
           </Tile>
           <Tile i={8} to="work" kicker="Projects on this site" className="t-wide">
-            <CountUp to={all.length} />
+            <CountUp to={allProjects.length} />
             <span className="t-seg" aria-hidden="true">{segs.map((s) => <i key={s.tag} style={{ flex: s.n, background: `var(--c-${s.tag})` }} />)}</span>
             <span className="t-legend">{segs.map((s) => <span key={s.tag}><i style={{ background: `var(--c-${s.tag})` }} />{s.label} {s.n}</span>)}</span>
           </Tile>

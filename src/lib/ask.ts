@@ -1,7 +1,7 @@
 // A tiny, honest retrieval engine over this site's own content.
 // No LLM: curated answers for common questions, BM25 retrieval for everything else,
 // and every answer carries the sections it came from.
-import { about, demos, educationText, experience, featured, glance, interests, languagesText, more, profile, skills } from '../data/content';
+import { about, allProjects, demos, educationText, experience, glance, interests, languagesText, profile, skills } from '../data/content';
 import { details } from '../data/details';
 import type { ReactNode } from 'react';
 
@@ -19,7 +19,7 @@ const plain = (n: ReactNode): string => (typeof n === 'string' ? n : '');
 // ---- chunks: every project, role, skill group and section becomes a retrievable chunk ----
 type Chunk = { id: string; label: string; text: string; tokens: string[] };
 const chunks: Chunk[] = [
-  ...[...featured, ...more].map((p) => ({
+  ...allProjects.map((p) => ({
     id: p.id, label: p.title,
     text: [p.title, p.kicker, p.what ?? '', ...p.body.map(plain), ...(p.stack ?? details[p.id]?.stack ?? []), ...(details[p.id]?.points ?? []), p.tags.join(' '),
       p.tags.includes('agents') ? 'agent agentic tool calling' : '', p.tags.includes('rag') ? 'rag retrieval search vector' : '',
@@ -27,7 +27,7 @@ const chunks: Chunk[] = [
   })),
   ...experience.map((r) => ({ id: r.id, label: `${r.org}`, text: [r.title, r.org, r.when, r.place, ...r.points, ...(r.stack ?? []), 'experience job work internship role'].join(' ') })),
   { id: 'skills', label: 'Skills', text: skills.map((s) => `${s.title} ${s.items.join(' ')}`).join(' ') + ' stack tools languages frameworks technologies' },
-  { id: 'about', label: 'About', text: [about.lead, ...about.paragraphs, ...about.stats.map((x) => `${x.v} ${x.l}`), ...about.focus.map((x) => `${x.title} ${x.text}`), educationText, languagesText, 'education degree university background goa germany'].join(' ') },
+  { id: 'about', label: 'About', text: [about.lead, ...about.paragraphs, ...about.focus.map((x) => `${x.title} ${x.text}`), educationText, languagesText, 'education degree university background goa germany'].join(' ') },
   { id: 'interests', label: 'Off the clock', text: interests.map((i) => `${i.title} ${i.line}`).join(' ') + ' hobbies free time fun outside work' },
   { id: 'contact', label: 'Contact', text: `contact email hire reach ${profile.status} ${glance.map((g) => `${g.k} ${g.v} ${g.s}`).join(' ')}` },
 ].map((c) => ({ ...c, tokens: tokenize(c.text) }));
@@ -168,7 +168,7 @@ export function ask(question: string): Answer {
   if (trace.length && trace[0].score > 1.2) {
     const top = trace.slice(0, 2).filter((h) => h.score >= trace[0].score * 0.6).map((h) => chunks.find((c) => c.id === h.id)!);
     const lines = top.map((c) => {
-      const p = [...featured, ...more].find((x) => x.id === c.id);
+      const p = allProjects.find((x) => x.id === c.id);
       if (p) return `${p.title}: ${p.what ?? plain(p.body[0]).split('. ')[0] + '.'}`;
       const r = experience.find((x) => x.id === c.id);
       if (r) return `${r.title} at ${r.org} (${r.when}): ${r.points[0]}`;

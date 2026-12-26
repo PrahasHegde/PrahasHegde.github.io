@@ -1,10 +1,8 @@
 import { useState, type KeyboardEvent } from 'react';
 import { fits } from '../data/content';
-import { jump, mailtoAbout } from '../lib/ui';
+import { dot, jump, mailtoAbout } from '../lib/ui';
 import { Mail } from './Icons';
 import { Reveal } from './Reveal';
-
-const dot = (hue: string) => ({ ['--dot' as string]: `var(--c-${hue})` });
 
 /** Pick the role you're hiring for, get the matching evidence. */
 export function RoleFit() {
@@ -43,7 +41,7 @@ export function RoleFit() {
               ))}
             </ul>
             <ul className="stack">{f.stack.map((t) => <li key={t}>{t}</li>)}</ul>
-            <a className="btn primary" href={mailtoAbout(f.role)}><Mail />Email me about this role</a>
+            <a className="btn primary" href={mailtoAbout(`${f.role} role`)}><Mail />Email me about this role</a>
           </div>
         </Reveal>
       </div>

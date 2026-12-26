@@ -4,11 +4,9 @@
    ===================================================================== */
 @media screen{
 /* hero: soft light behind the glass window, and the facts row fits on a laptop screen */
-.hero{padding:30px 0 30px}
 .hero .lede-kinetic .lk-rot > span{transform:translateY(12px);transition:opacity .18s ease-in,transform .18s ease-in}
 .hero .lede-kinetic .lk-rot > span.on{transform:none;transition:opacity .45s ease-out .2s,transform .45s cubic-bezier(.2,.8,.2,1) .2s}
 .hero .lede-kinetic .lk-rot > span.out{transform:translateY(-10px)}
-.panel-win{border-radius:24px;box-shadow:var(--shadow),0 50px 100px -50px color-mix(in srgb,var(--accent) 45%,transparent)}
 .glance .cell{transition:transform .25s,border-color .25s}
 
 /* map: links take the colour of their field, and light up when you explore */
@@ -23,18 +21,16 @@ main > section + section{border-top:0}
 #about{overflow-x:clip}
 #fit{padding-top:0}
 .sec-head h2{font-size:clamp(36px,4.6vw,62px);line-height:1;letter-spacing:-.036em}
-.sec-head{margin-bottom:48px}
 
 /* experience: the current role gets its own card */
-.timeline .current .body{padding:28px 32px 30px;margin-top:-22px;border:1px solid var(--line-2);border-radius:20px;background:var(--surface);box-shadow:var(--shadow)}
+.timeline .current .body{padding:28px 32px 30px;margin-top:-22px;border:1px solid var(--line-2);background:var(--surface);box-shadow:var(--shadow)}
 .timeline .current h3{font-size:30px}
 .timeline .current .org{font-size:18px}
 .timeline > li::after{background:var(--bg-2)}
 
 /* cards */
-.card,.card.flag,.stage,.fit,.focus-card{border-radius:22px}
 .card{transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s}
-.skill{border-radius:20px;border-color:var(--line);padding:26px 24px 20px;background:var(--surface);overflow:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.skill{border-color:var(--line);padding:26px 24px 20px;background:var(--surface);overflow:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
 .skill::before{content:"";position:absolute;top:0;left:24px;width:40px;height:5px;border-radius:0 0 5px 5px;background:var(--dot)}
 .skill h3{font-size:20px}
 .skill h3::before{display:none}
@@ -47,7 +43,7 @@ main > section + section{border-top:0}
 }
 
 /* belief: a pool of light behind the line */
-.manifesto{position:relative;overflow:hidden;padding:150px 0}
+.manifesto{position:relative;overflow:hidden}
 .manifesto::before{content:"";position:absolute;inset:0;background:
   radial-gradient(44% 80% at 82% 50%,color-mix(in srgb,var(--c-rag) 22%,transparent),transparent 72%),
   radial-gradient(30% 60% at 60% 90%,color-mix(in srgb,var(--c-eval) 18%,transparent),transparent 72%)}
@@ -65,7 +61,6 @@ main > section + section{border-top:0}
 @media screen and (max-width:860px){.timeline .current .body{margin-top:8px;padding:22px 20px}}
 @media screen and (max-width:640px){
   .skill{padding:22px 18px}
-  .manifesto{padding:96px 0}
   .card:hover{transform:none}
 }
 
@@ -74,7 +69,6 @@ main > section + section{border-top:0}
 /* demos: the window glows in the colour of the app inside it */
 .stage-wrap{position:relative}
 .stage-wrap::before{content:"";position:absolute;inset:-6% -3% -9%;border-radius:80px;filter:blur(56px);pointer-events:none;opacity:.26;transition:background-color .6s;background-color:color-mix(in srgb,var(--dot) 55%,transparent);background-image:radial-gradient(50% 60% at 92% 8%,color-mix(in srgb,var(--c-rag) 70%,transparent),transparent),radial-gradient(46% 60% at 6% 96%,color-mix(in srgb,#FF7A59 55%,transparent),transparent)}
-:root[data-theme="dark"] .stage-wrap::before{opacity:.15}
 .stage{position:relative;border-color:color-mix(in srgb,var(--ink) 10%,transparent);box-shadow:0 60px 110px -60px rgba(10,20,20,.55)}
 .stage-screen img{animation:shot-in .6s cubic-bezier(.2,.8,.2,1)}
 @keyframes shot-in{from{opacity:0;transform:scale(1.025)}}
@@ -98,7 +92,7 @@ main > section + section{border-top:0}
 
 /* the headline result gets a stage of its own */
 .card.flag{border:0;box-shadow:0 50px 90px -60px rgba(20,35,100,.7)}
-.card.flag .card-body{border:1px solid var(--line);border-right:0;border-radius:22px 0 0 22px}
+.card.flag .card-body{border:1px solid var(--line);border-right:0}
 .card.flag .compare{border:0;color:#EEF2FF;background:radial-gradient(80% 120% at 100% 0%,#3E63E6,transparent 70%),radial-gradient(70% 90% at 0% 100%,#A34B5C,transparent 72%),#17235A}
 .card.flag .compare h4{color:#fff;font-size:18px}
 .card.flag .compare .note,.card.flag .bar-row .lbl{color:#C9D4FA}
@@ -139,7 +133,7 @@ main > section + section{border-top:0}
 @media screen and (min-width:761px){
   .stage-go{inset:auto 0 0;padding:0 0 34px;background:none}
 }
-@media screen and (max-width:980px){.card.flag .card-body{border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0}}
+@media screen and (max-width:980px){.card.flag .card-body{border:1px solid var(--line);border-bottom:0}}
 @media screen and (max-width:760px){.visual.framed :is(a,.frame){inset:20px 20px -8px}}
 
 @media screen and (max-width:380px){.card-foot a,.toggle{font-size:13px}.card-foot,.card-foot .links{gap:0 9px}}

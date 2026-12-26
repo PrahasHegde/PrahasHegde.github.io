@@ -1,11 +1,11 @@
 /* Live demos: one window for every deployed app. */
 @media screen{
-.stage{display:grid;grid-template-columns:264px minmax(0,1fr);border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow)}
+.stage{display:grid;grid-template-columns:264px minmax(0,1fr);border:1px solid var(--line);overflow:hidden;background:var(--surface)}
 .stage-side{display:flex;flex-direction:column;border-right:1px solid var(--line);background:var(--bg-2);min-width:0}
 .stage-status{margin:0;padding:18px 20px 14px;font-size:13.5px;line-height:1.4;color:var(--muted);min-height:4.6em}
 .stage-status b{color:var(--ink)}
 .stage-list{display:flex;flex-direction:column;flex:1;padding:0 10px 12px}
-.stage-list button{display:flex;align-items:center;gap:11px;flex:1;min-height:46px;padding:0 12px;border:0;border-radius:10px;background:none;color:var(--ink-2);font:500 15px var(--body);text-align:left;cursor:pointer}
+.stage-list button{display:flex;align-items:center;gap:11px;flex:1;min-height:46px;padding:0 12px;border:0;background:none;color:var(--ink-2);font:500 15px var(--body);text-align:left;cursor:pointer}
 .stage-list button:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 4%,transparent)}
 .stage-list button[aria-pressed=true]{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:0 0 0 1px var(--line-2)}
 .stage-list span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -26,7 +26,7 @@
 .stage-screen iframe.ready{opacity:1}
 .stage-go,.stage-load{position:absolute;inset:auto 0 0;display:flex;justify-content:center;margin:0;padding:90px 20px 30px;background:linear-gradient(transparent,rgba(8,10,14,.62))}
 .stage-load{color:#fff;font-weight:600}
-.stage-go .btn{padding:14px 26px;font-size:16.5px}
+.stage-go .btn{font-size:16.5px}
 .stage-go .in-tab{display:none}
 .stage-foot{border-top:1px solid var(--line);justify-content:space-between;min-height:69px}
 .stage-foot p{margin:0;font-size:14.5px;color:var(--muted);text-wrap:pretty}
@@ -54,7 +54,7 @@
 @media print{#demos{display:none!important}}
 @media screen and (min-width:761px){
 #demos{padding-top:64px}
-.stage-go{inset:0;align-items:center;padding:0 0 60px;background:rgba(8,10,14,.28)}
+.stage-go{align-items:center}
 .stage-go .btn{box-shadow:0 14px 40px -10px rgba(0,0,0,.5)}
 }
 /* phones: the About cards repeat the projects above */

@@ -10,8 +10,7 @@
 
 @media screen{
   .print-url{display:none}
-  #work{overflow-x:clip}
-  .cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start}
+  .cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
   .card,.card.flag{padding:0;overflow:hidden;box-shadow:none;border:1px solid var(--line);background:var(--surface);backdrop-filter:none;-webkit-backdrop-filter:none}
   .card::after{display:none}
   .card-body{display:flex;flex-direction:column;padding:22px 24px 24px}
@@ -23,10 +22,10 @@
   .card.flag .card-body{padding:40px;justify-content:center}
   .card.flag h3{font-size:clamp(30px,3.2vw,40px)}
   .card.flag .what{font-size:19px;min-height:0;max-width:34ch}
-  .card.flag .compare{align-self:stretch;display:flex;flex-direction:column;justify-content:center;border:0;border-left:1px solid var(--line);border-radius:0;padding:40px;background:var(--bg-2)}
+  .card.flag .compare{align-self:stretch;display:flex;flex-direction:column;justify-content:center;border-left:1px solid var(--line);border-radius:0;padding:40px}
   .card.flag .bar-row:last-child{margin:0}
 
-  .visual{position:relative;aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line);background:var(--bg-2)}
+  .visual{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--bg-2)}
   .visual a,.frame{display:block;height:100%}
   .visual img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
   .card:hover .visual img{transform:scale(1.02)}
@@ -50,8 +49,6 @@
   .item:hover h4{color:var(--accent)}
   .item .line{color:var(--muted);font-size:15.5px}
   .item .live{color:var(--ink-2)}
-  .chev{width:8px;height:8px;border-right:1.6px solid var(--muted);border-bottom:1.6px solid var(--muted);transform:rotate(-45deg);transition:transform .2s}
-  .item:hover .chev{transform:translateX(3px) rotate(-45deg)}
 }
 @media screen and (max-width:980px){
   .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -82,7 +79,7 @@
   html .stack{margin-bottom:0}
   html .metrics{margin:0}
   html .item p,html .skill li{line-height:1.28}
-  .kick,.item .line,.state,.chev,.toggle,.visual,.card-foot,.try,.pj{display:none!important}
+  .kick,.item .line,.state,.toggle,.visual,.card-foot,.try,.pj{display:none!important}
   .item h4 button,.card h3 button{all:unset}
   .item .detail,.item .detail > div{display:inline}
 }

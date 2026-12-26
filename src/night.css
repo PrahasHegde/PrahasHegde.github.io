@@ -46,7 +46,7 @@
 :root[data-theme="dark"] .dusk .low-sun{fill:#FFEBC2}
 :root[data-theme="dark"] .dusk .back{fill:#4A2A20}
 :root[data-theme="dark"] .dusk .front{fill:#0B0B0D}
-:root[data-theme="dark"] :is(.contact p,.brief dt){color:#DDD8CD}
+:root[data-theme="dark"] .contact p{color:#DDD8CD}
 :root[data-theme="dark"] .foot{color:#BDB7AB}
 :root[data-theme="dark"] .foot a{color:#F6F3EC}
 :root[data-theme="dark"] .contact .btn.primary{color:#17161A}

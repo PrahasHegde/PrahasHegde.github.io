@@ -1,6 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { experience, featured, more, profile } from '../data/content';
+import { allProjects, experience, profile } from '../data/content';
 import { details } from '../data/details';
 import { copyEmail, copySummary, jump, mailto, printCV, toggleTheme } from '../lib/ui';
 
@@ -27,7 +26,7 @@ export function CommandPalette({ open, setOpen }: { open: boolean; setOpen: (v: 
     { t: 'GitHub', g: 'Link', run: go(profile.github) },
     { t: 'LinkedIn', g: 'Link', run: go(profile.linkedin) },
     { t: 'Kaggle', g: 'Link', run: go(profile.kaggle) },
-    ...[...featured, ...more].map((p) => ({
+    ...allProjects.map((p) => ({
       t: p.title, g: 'Project',
       k: [p.kicker, ...p.tags, ...(p.stack ?? details[p.id]?.stack ?? []), ...(details[p.id]?.points ?? []), ...p.body.filter((b) => typeof b === 'string')].join(' '),
       run: () => jump(p.id),
@@ -82,51 +81,44 @@ export function CommandPalette({ open, setOpen }: { open: boolean; setOpen: (v: 
     c.run();
   };
 
+  if (!open) return null;
   return (
-    <AnimatePresence>
-      {open && (
-        <motion.div
-          className="cmdk"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Search the site"
-          onClick={(e) => e.target === e.currentTarget && setOpen(false)}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.15 }}
-        >
-          <motion.div className="panel" initial={{ y: -10, scale: 0.98 }} animate={{ y: 0, scale: 1 }} exit={{ y: -6, scale: 0.98 }} transition={{ duration: 0.18 }}>
-            <input
-              ref={inputRef}
-              type="text"
-              placeholder="Jump to a project, section or action…"
-              autoComplete="off"
-              spellCheck={false}
-              aria-controls="cmdList"
-              aria-activedescendant={shown.length ? `cmd-${sel}` : undefined}
-              value={q}
-              onChange={(e) => { setQ(e.target.value); setSel(0); }}
-              onKeyDown={(e) => {
-                const n = Math.max(1, shown.length);
-                if (e.key === 'ArrowDown') { e.preventDefault(); setSel((sel + 1) % n); }
-                else if (e.key === 'ArrowUp') { e.preventDefault(); setSel((sel - 1 + n) % n); }
-                else if (e.key === 'Enter') { e.preventDefault(); run(sel); }
-                else if (e.key === 'Escape') { e.preventDefault(); setOpen(false); }
-                else if (e.key === 'Tab') { e.preventDefault(); }
-              }}
-            />
-            <ul id="cmdList" role="listbox" ref={listRef}>
-              {shown.length ? shown.map((c, i) => (
-                <li key={c.g + c.t} id={`cmd-${i}`} role="option" aria-selected={i === sel} onMouseMove={() => i !== sel && setSel(i)} onClick={() => run(i)}>
-                  <span>{c.t}</span><span className="g">{c.g}</span>
-                </li>
-              )) : <li style={{ color: 'var(--muted)' }}>No matches</li>}
-            </ul>
-            <div className="hint"><span><kbd>↑↓</kbd>move</span><span><kbd>Enter</kbd>open</span><span><kbd>Esc</kbd>close</span></div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <div
+      className="cmdk"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Search the site"
+      onClick={(e) => e.target === e.currentTarget && setOpen(false)}
+    >
+      <div className="panel">
+        <input
+          ref={inputRef}
+          type="text"
+          placeholder="Jump to a project, section or action…"
+          autoComplete="off"
+          spellCheck={false}
+          aria-controls="cmdList"
+          aria-activedescendant={shown.length ? `cmd-${sel}` : undefined}
+          value={q}
+          onChange={(e) => { setQ(e.target.value); setSel(0); }}
+          onKeyDown={(e) => {
+            const n = Math.max(1, shown.length);
+            if (e.key === 'ArrowDown') { e.preventDefault(); setSel((sel + 1) % n); }
+            else if (e.key === 'ArrowUp') { e.preventDefault(); setSel((sel - 1 + n) % n); }
+            else if (e.key === 'Enter') { e.preventDefault(); run(sel); }
+            else if (e.key === 'Escape') { e.preventDefault(); setOpen(false); }
+            else if (e.key === 'Tab') { e.preventDefault(); }
+          }}
+        />
+        <ul id="cmdList" role="listbox" ref={listRef}>
+          {shown.length ? shown.map((c, i) => (
+            <li key={c.g + c.t} id={`cmd-${i}`} role="option" aria-selected={i === sel} onMouseMove={() => i !== sel && setSel(i)} onClick={() => run(i)}>
+              <span>{c.t}</span><span className="g">{c.g}</span>
+            </li>
+          )) : <li style={{ color: 'var(--muted)' }}>No matches</li>}
+        </ul>
+        <div className="hint"><span><kbd>↑↓</kbd>move</span><span><kbd>Enter</kbd>open</span><span><kbd>Esc</kbd>close</span></div>
+      </div>
+    </div>
   );
 }

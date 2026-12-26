@@ -3,7 +3,8 @@
 import type { ReactNode } from 'react';
 
 export type Tag = 'agents' | 'rag' | 'eval' | 'cv' | 'robotics' | 'data';
-export type Hue = 'agents' | 'rag' | 'eval' | 'cv' | 'robotics' | 'data';
+/** Every focus area has its own colour. */
+export type Hue = Tag;
 
 export const profile = {
   name: 'Prahas Hegde',
@@ -168,7 +169,6 @@ export const tiebreakChart = {
     { label: 'From memory', value: 43, good: false },
     { label: 'With the rule text', value: 91, good: true },
   ],
-  foot: <>On the 8 hardest tasks: <b>0 of 128</b> correct from memory, <b>119 of 128</b> with the rules. 684 graded responses in total.</>,
 };
 
 const gh = (repo: string) => `https://github.com/PrahasHegde/${repo}`;
@@ -187,7 +187,7 @@ export const more: Project[] = [
     links: [{ label: 'Read the write-up', href: 'https://www.kaggle.com/prahashegde/writeups' }] },
   { id: 'p-wikipilot', title: 'WikiPilot', kicker: 'Time-travel RAG', when: 'Junction 2026', hue: 'rag', tags: ['rag', 'data'],
     line: 'Ask Wikipedia as it stood on any day since 2003',
-    body: ['Ask Wikipedia a question as it stood on any day since 2003. Vector search, full-text match and system-versioned history fused in one MariaDB query over 862,076 article versions, plus sentence-level blame and edit-war detection.'],
+    body: ['Vector search, full-text match and system-versioned history fused in one MariaDB query over 862,076 Wikipedia article versions since 2003, plus sentence-level blame and edit-war detection.'],
     links: [{ label: 'View code', href: gh('wiki_pilot_junction_2026') }] },
   { id: 'p-pulse', title: 'Social Pulse', kicker: 'NLP + evaluation', when: 'Dec 2026', hue: 'eval', tags: ['eval', 'data'],
     line: 'Sentiment ensemble, benchmarked on 12,284 tweets',
@@ -220,7 +220,7 @@ export const more: Project[] = [
   { id: 'p-hexapod', title: 'Hexapod Rescue Robot', kicker: 'Robotics + computer vision', when: 'Aug 2023 – Jun 2024', hue: 'robotics', tags: ['robotics', 'cv'],
     line: 'A six-legged robot that scouts for trapped workers',
     what: 'A six-legged robot for search and rescue in quarries and excavation sites. It streams live camera video with object detection and reports environmental readings to help rescuers judge survival chances.',
-    body: ["When workers are trapped in a quarry or excavation site, rescuers often know little about the conditions inside. This six-legged robot is designed to go in first, over rough, confined ground that wheeled and tracked robots can't reach. A team project at Goa College of Engineering, Aug 2023 – Jun 2024.",
+    body: ["When workers are trapped in a quarry or excavation site, rescuers often know little about the conditions inside. This six-legged robot is designed to go in first, over rough, confined ground that wheeled and tracked robots can't reach. A team project at Goa College of Engineering.",
       "I built the computer vision, which detects and recognises objects on the robot's camera feed, and worked on its movement using ROS.",
       'Live “Hexa Cam” video runs in a Flask web page with people, vehicles and laptops labelled. Temperature, humidity, gas and distance sensors feed a survival-chance rating, and a Blynk dashboard shows live gauges and history charts.'],
     stack: ['Python', 'ROS', 'OpenCV', 'Object detection', 'Machine learning', 'Flask', 'Arduino', 'Blynk', 'Embedded systems'],
@@ -248,7 +248,7 @@ export const more: Project[] = [
     links: [{ label: 'Live demo', href: live('f1-analytics-indol') }, { label: 'View code', href: gh('F1') }] },
   { id: 'p-worldcup', title: 'World Cup 2026 predictor', kicker: 'Machine learning', when: 'Jul 2026', hue: 'data', tags: ['data'],
     line: 'Scorelines from 150 years of results',
-    body: ['Predicts scorelines from 150 years of results: time-decayed Elo ratings, engineered form and fatigue features, dual Poisson XGBoost models and Monte Carlo simulation of the tournament.'],
+    body: ['Combines time-decayed Elo ratings, engineered form and fatigue features, dual Poisson XGBoost models and Monte Carlo simulation of the tournament.'],
     links: [{ label: 'View code', href: gh('FIFA_WC_prediction_EDA') }] },
   { id: 'p-careerforge', title: 'CareerForge AI', kicker: 'RAG platform', when: 'THWS · team of 4', hue: 'rag', tags: ['rag'],
     line: 'Resume matching, skill gaps and mock interviews',
@@ -256,15 +256,15 @@ export const more: Project[] = [
     links: [{ label: 'View code', href: gh('CareerForge_AI') }] },
   { id: 'p-rivalsense', title: 'RivalSense', kicker: 'Web intelligence', when: 'Junction 2026', hue: 'rag', tags: ['rag', 'agents'],
     line: 'Competitor research with cited answers',
-    body: ['Market and competitor research with cited answers. Extracts and compares product listings from URLs, keeping uncertain product matches apart instead of presenting unsupported comparisons.'],
+    body: ['Extracts and compares product listings from URLs, keeping uncertain product matches apart instead of presenting unsupported comparisons.'],
     links: [{ label: 'View code', href: gh('Rivalsense') }] },
   { id: 'p-trainer', title: 'AI personal trainer', kicker: 'Pose estimation', when: 'MediaPipe', hue: 'cv', tags: ['cv'],
     line: 'Rep counting and form feedback at 30+ FPS on a CPU',
-    body: ['Tracks 33 body landmarks at 30+ FPS on a CPU, measures the elbow angle and counts reps with a state machine and live form feedback.'],
+    body: ['Tracks 33 body landmarks, measures the elbow angle and counts reps with a state machine.'],
     links: [{ label: 'View code', href: gh('AI-Personal-Trainer-Bicep-Curl-Counter') }] },
   { id: 'p-sahi', title: 'Small-object detection', kicker: 'Small objects', when: 'SAHI', hue: 'cv', tags: ['cv'],
     line: 'Finds objects that standard detectors miss',
-    body: ['Slicing-aided hyper inference to find objects that standard detectors miss in high-resolution images.'],
+    body: ['Uses slicing-aided hyper inference (SAHI): the detector runs on every slice of a high-resolution image, then the results are merged.'],
     links: [{ label: 'View code', href: gh('smallObjectDetection-using-SAHI') }] },
   { id: 'p-particle', title: 'Particle-filter tracking', kicker: 'State estimation', when: 'Jun 2025', hue: 'data', tags: ['data'],
     line: 'Follows several balls through noise and sensor dropouts',
@@ -294,6 +294,8 @@ export const demos: Demo[] = [
   { id: 'p-f1', title: 'APEX F1', href: live('f1-analytics-indol'), shot: '/demos/f1.webp', tryThis: 'compare two laps', embed: true },
   { id: 'p-quillo', title: 'Quillo', href: live('quillo-rho'), shot: '/demos/quillo.webp', tryThis: 'upload a spreadsheet and open Analytics', signIn: true },
 ];
+
+export const allProjects = [...featured, ...more];
 
 // "What are you hiring for?": each role points to the evidence for it. `id` is where the proof lives on the page.
 export type Fit = { id: string; role: string; hue: Hue; pitch: string; proof: { id: string; label: string; text: string }[]; stack: string[] };
@@ -381,12 +383,6 @@ export const about = {
     "I'm from Goa, a place people save up all year to visit. I left it for German winters and an MSc in Artificial Intelligence at THWS. Now I'm at BMW in Munich, working on AI that can back up what it says.",
     "The demo is the easy half of AI. I like the other half: checking the sources, testing the code and asking a very confident model how it knows. It makes me slightly annoying at demos and quite useful before a launch.",
     'I learn by shipping. My football habit became a knowledge graph, F1 became a dashboard, and unfair letters got an AI agent that argues back. If something bothers me for long enough, it tends to end up with a repository.',
-  ],
-  stats: [
-    { v: String(demos.length), l: 'apps live right now', s: 'Go on, try to break one' },
-    { v: '120,496', l: 'nodes in my football graph', s: 'It started as a small side project' },
-    { v: '30+', l: 'FPS pose tracking on a CPU', s: 'No GPUs were harmed' },
-    { v: '684', l: 'model answers graded', s: 'None of them by another AI' },
   ],
   focusTitle: "Three things I'll happily talk about for too long",
   focus: [

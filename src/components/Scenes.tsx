@@ -234,5 +234,4 @@ const scenes: Record<string, ReactNode> = {
   ),
 };
 
-export const hasScene = (id: string) => id in scenes;
 export const sceneOf = (id: string) => scenes[id] ?? null;

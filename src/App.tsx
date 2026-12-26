@@ -1,5 +1,5 @@
-import { startTransition, useEffect, useState } from 'react';
-import { MotionConfig, motion, useScroll, useSpring } from 'framer-motion';
+import { startTransition, useCallback, useEffect, useRef, useState } from 'react';
+import { useOnScroll } from './lib/motion';
 import { Nav } from './components/Nav';
 import { Hero } from './components/Hero';
 import { Work } from './components/Work';
@@ -28,9 +28,12 @@ function Toast() {
 }
 
 function ScrollProgress() {
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, { stiffness: 200, damping: 40, restDelta: 0.001 });
-  return <motion.div className="progress" style={{ scaleX }} aria-hidden="true" />;
+  const ref = useRef<HTMLDivElement>(null);
+  useOnScroll(useCallback(() => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    if (ref.current) ref.current.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+  }, []));
+  return <div ref={ref} className="progress" aria-hidden="true" />;
 }
 
 /** One pointer listener drives the cursor spotlight on every card. */
@@ -78,7 +81,7 @@ export default function App() {
   useSectionLinks();
   useSpotlight();
   return (
-    <MotionConfig reducedMotion="user">
+    <>
       <a className="skip" href="#work">Skip to work</a>
       <ScrollProgress />
       <Nav ready={rest} onSearch={() => setCmdOpen(true)} />
@@ -99,6 +102,6 @@ export default function App() {
       {rest && <Contact />}
       <CommandPalette open={cmdOpen} setOpen={setCmdOpen} />
       <Toast />
-    </MotionConfig>
+    </>
   );
 }

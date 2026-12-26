@@ -1,43 +1,40 @@
-import { Fragment, useRef } from 'react';
-import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion';
+import { Fragment, useCallback, useRef } from 'react';
+import { useOnScroll } from '../lib/motion';
 
 /* ---------------- manifesto: words light up as you scroll ---------------- */
 
-// `accentFrom`: index of the first word shown in the accent colour.
-const QUOTES = [
-  { kicker: 'What I believe', text: 'Models learn what’s likely. I engineer for what’s true.', accentFrom: 4 },
-];
-
-function Word({ w, i, n, p, em }: { w: string; i: number; n: number; p: MotionValue<number>; em: boolean }) {
-  const start = i / n, end = start + 1.5 / n;
-  const opacity = useTransform(p, [start, end], [0.14, 1]);
-  return <motion.span style={{ opacity }} className={em ? 'em' : undefined}>{w} </motion.span>;
-}
+const KICKER = 'What I believe';
+const TEXT = 'Models learn what’s likely. I engineer for what’s true.';
+const WORDS = TEXT.split(' ');
+const ACCENT_FROM = 4; // index of the first word shown in the accent colour
 
 export function Manifesto() {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.85', 'end 0.6'] });
-  const total = QUOTES.reduce((n, q) => n + q.text.split(' ').length, 0);
-  let k = 0; // words light up in order, across both quotes
+  const box = useRef<HTMLDivElement>(null);
+  const words = useRef<HTMLSpanElement>(null);
+  // Starts when the top is 85% down the window, all lit when the bottom is 60% down it.
+  useOnScroll(useCallback(() => {
+    if (!box.current || !words.current) return;
+    const r = box.current.getBoundingClientRect(), vh = window.innerHeight;
+    const p = (0.85 * vh - r.top) / (r.height + 0.25 * vh) * (WORDS.length + 0.5);
+    words.current.querySelectorAll('span').forEach((w, i) => { w.style.opacity = String(0.14 + 0.86 * Math.min(1, Math.max(0, (p - i) / 1.5))); });
+  }, []));
   return (
-    <section className="manifesto" aria-label="What I believe">
-      <div className="wrap" ref={ref}>
-        {QUOTES.map((q) => (
-          <div className="m-quote" key={q.kicker}>
-            <p className="mono m-kicker"><span className="slash">//</span> {q.kicker}</p>
-            <div className="m-text">
-              <span className="sr-only">{q.text}</span>
-              <span aria-hidden="true">
-                {q.text.split(' ').map((w, i) => (
-                  <Fragment key={i}>
-                    {i === q.accentFrom && <br />}
-                    <Word w={w} i={k++} n={total} p={scrollYProgress} em={i >= q.accentFrom} />
-                  </Fragment>
-                ))}
-              </span>
-            </div>
+    <section className="manifesto" aria-label={KICKER}>
+      <div className="wrap" ref={box}>
+        <div className="m-quote">
+          <p className="mono m-kicker"><span className="slash">//</span> {KICKER}</p>
+          <div className="m-text">
+            <span className="sr-only">{TEXT}</span>
+            <span aria-hidden="true" ref={words}>
+              {WORDS.map((w, i) => (
+                <Fragment key={i}>
+                  {i === ACCENT_FROM && <br />}
+                  <span className={i >= ACCENT_FROM ? 'em' : undefined}>{w} </span>
+                </Fragment>
+              ))}
+            </span>
           </div>
-        ))}
+        </div>
       </div>
     </section>
   );

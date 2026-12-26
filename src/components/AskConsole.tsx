@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
 import { ask, indexStats, suggestions, type Answer } from '../lib/ask';
 import { jump, prefersReducedMotion } from '../lib/ui';
 
@@ -57,15 +56,8 @@ export function AskConsole() {
   return (
     <div className="ask">
       <div className="ask-log" ref={scroller} aria-live="polite">
-        <AnimatePresence initial={false}>
           {msgs.map((m) => (
-            <motion.div
-              key={m.id}
-              className={`msg ${m.role}`}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.25 }}
-            >
+            <div key={m.id} className={`msg ${m.role}`}>
               {m.role === 'bot' && m.answer && (
                 <div className="trace-line mono">
                   <span className={`led${m.done ? '' : ' busy'}`} />
@@ -119,9 +111,8 @@ export function AskConsole() {
                   )}
                 </>
               )}
-            </motion.div>
+            </div>
           ))}
-        </AnimatePresence>
       </div>
 
       {remaining.length > 0 && (

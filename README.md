@@ -1,7 +1,7 @@
 # prahashegde.github.io
 
 Personal portfolio of Prahas Hegde, AI engineer.
-Built with **React 18 + TypeScript + Vite**, **Framer Motion** for animation and **d3-force** for the interactive work map.
+Built with **React 18 + TypeScript + Vite** and **d3-force** for the interactive work map.
 
 ## Editing content
 

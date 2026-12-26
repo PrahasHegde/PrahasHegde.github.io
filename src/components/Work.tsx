@@ -1,19 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
-import { useInView } from 'framer-motion';
-import { copyProjectLink, projectUrl, withTransition } from '../lib/ui';
-import { demos, featured, filters, more, MORE_SHOWN, profile, tiebreakChart, type Filter, type Project } from '../data/content';
+import { useSeen } from '../lib/motion';
+import { copyProjectLink, dot, ext, projectUrl, withTransition } from '../lib/ui';
+import { allProjects, demos, featured, filters, more, MORE_SHOWN, tiebreakChart, type Filter, type Project } from '../data/content';
 import { details } from '../data/details';
 import { Arrow } from './Icons';
 import { Diagram } from './Diagrams';
 import { Rail } from './Rail';
 import { takeTurns } from '../lib/order';
 import { SectionHead } from './SectionHead';
+import { TryThis } from './TryThis';
 
-const all = [...featured, ...more];
 const demoOf = (p: Project) => demos.find((d) => d.id === p.id);
 const matches = (p: Project, f: Filter) => f === 'all' || p.tags.includes(f);
-const ext = { target: '_blank', rel: 'noopener' } as const;
 
 function Links({ p }: { p: Project }) {
   if (!p.links?.length) return p.note ? <div className="note">{p.note}</div> : null;
@@ -24,21 +23,13 @@ function Links({ p }: { p: Project }) {
   );
 }
 
-function TryThis({ p }: { p: Project }) {
-  const d = demoOf(p);
-  if (!d) return null;
-  return d.signIn
-    ? <p className="try"><b>Private workspace:</b> <a href={`mailto:${profile.email}?subject=${encodeURIComponent(`Access to ${d.title}`)}`}>email me for access</a>, then {d.tryThis}.</p>
-    : <p className="try"><b>Try this:</b> {d.tryThis}.</p>;
-}
-
 function Shot({ src, sizes, alt = '', w = 1200 }: { src: string; sizes: string; alt?: string; w?: number }) {
   return <img src={src} srcSet={`${src.replace('.webp', '-720.webp')} 720w, ${src} ${w}w`} sizes={sizes} alt={alt} decoding="async" width={w} height={Math.round(w * 0.625)} loading="lazy" />;
 }
 
 function Compare() {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: '0px 0px -10% 0px' });
+  const inView = useSeen(ref, '-10%');
   return (
     <div ref={ref} className={`compare${inView ? ' in' : ''}`}>
       <h4>{tiebreakChart.title}</h4>
@@ -54,8 +45,6 @@ function Compare() {
     </div>
   );
 }
-
-const dot = (p: Project) => ({ ['--dot' as string]: `var(--c-${p.hue})` });
 
 function Metrics({ p }: { p: Project }) {
   return p.metrics ? <div className="metrics">{p.metrics.map((m) => <div key={m.v}><b>{m.v}</b><span>{m.l}</span></div>)}</div> : null;
@@ -103,7 +92,7 @@ function Card({ p, flag, onOpen }: { p: Project; flag?: boolean; onOpen: () => v
     </div>
   );
   return (
-    <article id={p.id} className={`card${flag ? ' flag' : ''}`} style={{ ...dot(p), ['--vt' as string]: p.id }}>
+    <article id={p.id} className={`card${flag ? ' flag' : ''}`} style={{ ...dot(p.hue), ['--vt' as string]: p.id }}>
       {flag ? <>{main}<Compare /></> : <><Visual p={p} sizes="(max-width:640px) 92vw, (max-width:980px) 46vw, 30vw" />{main}</>}
     </article>
   );
@@ -112,7 +101,7 @@ function Card({ p, flag, onOpen }: { p: Project; flag?: boolean; onOpen: () => v
 /** Everything else: a small picture in a sliding row, opens the same pop-up. */
 function Tile({ p, onOpen }: { p: Project; onOpen: () => void }) {
   return (
-    <li id={p.id} className="tile-p" style={dot(p)}>
+    <li id={p.id} className="tile-p" style={dot(p.hue)}>
       <Visual p={p} sizes="300px" />
       <div className="tile-t">
         <span className="kick mono">{p.kicker}</span>
@@ -164,9 +153,10 @@ function ProjectDialog({ p, onClose }: { p: Project; onClose: () => void }) {
   }, [p]);
   const close = () => ref.current?.close();
   const more = details[p.id];
+  const demo = demoOf(p);
   const full = { ...p, stack: p.stack ?? more?.stack, metrics: p.metrics ?? more?.metrics };
   return (
-    <dialog ref={ref} className="pj" style={dot(p)} aria-labelledby="pj-title" onClose={onClose}
+    <dialog ref={ref} className="pj" style={dot(p.hue)} aria-labelledby="pj-title" onClose={onClose}
       onClick={(e) => e.target === e.currentTarget && close()}
       onKeyDown={(e) => e.stopPropagation() /* the site search would open behind the pop-up */}>
       <div className="pj-in">
@@ -181,7 +171,7 @@ function ProjectDialog({ p, onClose }: { p: Project; onClose: () => void }) {
           <p className="pj-what">{p.what ?? `${p.line}.`}</p>
           {p.body.map((b, i) => <p key={i}>{b}</p>)}
           <Metrics p={full} />
-          <TryThis p={p} />
+          {demo && <p className="try"><TryThis d={demo} /></p>}
           <Links p={p} />
         </div>
         {more && <div className="pj-more"><h4>Highlights</h4><CopyLink key={p.id} p={p} /><ul className="pj-points">{more.points.map((x) => <li key={x}>{x}</li>)}</ul></div>}
@@ -193,7 +183,7 @@ function ProjectDialog({ p, onClose }: { p: Project; onClose: () => void }) {
 export function Work() {
   const [filter, setFilter] = useState<Filter>('all');
   // ?project=garmi opens that project, so it can be linked from an application
-  const [shown, setShown] = useState<Project | null>(() => all.find((p) => p.id === `p-${new URLSearchParams(location.search).get('project')}`) ?? null);
+  const [shown, setShown] = useState<Project | null>(() => allProjects.find((p) => p.id === `p-${new URLSearchParams(location.search).get('project')}`) ?? null);
   useEffect(() => {
     const u = new URL(location.href);
     if (shown) u.searchParams.set('project', shown.id.slice(2)); else u.searchParams.delete('project');
@@ -202,7 +192,7 @@ export function Work() {
 
   useEffect(() => {
     const onReveal = (e: Event) => {
-      const p = all.find((x) => x.id === (e as CustomEvent<string>).detail);
+      const p = allProjects.find((x) => x.id === (e as CustomEvent<string>).detail);
       if (!p) return;
       if (!matches(p, filter)) setFilter('all');
       setShown(p);
@@ -222,7 +212,7 @@ export function Work() {
   }, [filter]);
 
   // "All" stays short: the featured cards, then the sliding rows. A filter goes deep: every match gets a card.
-  const cards = filter === 'all' ? featured : all.filter((p) => matches(p, filter));
+  const cards = filter === 'all' ? featured : allProjects.filter((p) => matches(p, filter));
 
   return (
     <section id="work">

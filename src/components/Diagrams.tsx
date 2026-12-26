@@ -1,7 +1,7 @@
 // Small animated architecture diagrams for the featured project cards.
 // Each one shows how the system actually works, in the project's own terms.
 import type { ReactNode } from 'react';
-import { hasScene, sceneOf } from './Scenes';
+import { sceneOf } from './Scenes';
 
 const Node = ({ x, y, w = 74, label, kind = '' }: { x: number; y: number; w?: number; label: string; kind?: string }) => (
   <g className={`dg-node ${kind}`} transform={`translate(${x},${y})`}>
@@ -81,7 +81,6 @@ const diagrams: Record<string, ReactNode> = {
   ),
 };
 
-export const hasDiagram = (id: string) => id in diagrams || hasScene(id);
 export function Diagram({ id }: { id: string }) {
   return diagrams[id] ?? sceneOf(id);
 }
