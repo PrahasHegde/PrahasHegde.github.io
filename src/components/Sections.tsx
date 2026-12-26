@@ -110,20 +110,17 @@ export function About() {
           </Reveal>
         </div>
         <dl className="facts">
-          <div>
-            <dt className="mono">Education</dt>
-            <dd>
-              {about.education.map((e) => (
-                <div className="edu" key={e.degree}>
-                  <b>{e.degree}</b><span className="year">{e.year}</span><span>{e.school}</span>
-                </div>
-              ))}
-            </dd>
-          </div>
+          {about.education.map((e) => (
+            <div key={e.degree}>
+              <dt className="mono">Education · {e.year}</dt>
+              <dd><b>{e.degree}</b><span>{e.school}</span></dd>
+            </div>
+          ))}
           <div>
             <dt className="mono">Languages</dt>
             <dd className="langs">
-              {about.languages.map((l) => <span key={l.name}><b>{l.name}</b>{l.level && ` ${l.level}`}</span>)}
+              {about.languages.filter((l) => l.level).map((l) => <span key={l.name}><b>{l.name}</b><i>{l.level}</i></span>)}
+              <b>{about.languages.filter((l) => !l.level).map((l) => l.name).join(' · ')}</b>
             </dd>
           </div>
         </dl>
@@ -161,7 +158,7 @@ export function Interests() {
                 {it.credit && <a className="credit" href={it.credit.href}>{it.credit.text}</a>}
                 <div className="art" aria-hidden="true"><Icon /></div>
                 <div className="body">
-                  <span className="chip-ic"><Icon /></span>
+                  {!it.photo && <span className="chip-ic"><Icon /></span>}
                   <h3>{it.title}</h3>
                   <p>{it.line}</p>
                   {it.link && <div className="links"><a href={it.link.href}>{it.link.label}</a></div>}

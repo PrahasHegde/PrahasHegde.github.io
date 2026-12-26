@@ -422,7 +422,7 @@ export type Interest = {
 
 export const interests: Interest[] = [
   { id: 'hiking', title: 'Hiking', icon: 'mountain', hue: 'cv',
-    photo: '/interests/hiking-summit.webp', pos: '50% 58%', alt: 'Prahas standing on a rocky summit above forested valleys and Alpine peaks',
+    photo: '/interests/hiking-summit.webp', pos: '50% 78%', alt: 'Prahas standing on a rocky summit above forested valleys and Alpine peaks',
     line: 'Long trails, early starts and no notifications. The best place I know to think a problem through.' },
   { id: 'football', title: 'Football', icon: 'ball', hue: 'data',
     photo: '/interests/football-messi.webp', pos: '50% 45%', alt: 'Lionel Messi dribbling past AS Roma defenders in a 2015 pre-season match',
@@ -432,9 +432,9 @@ export const interests: Interest[] = [
     photo: '/interests/mountain-lake.webp', pos: '50% 50%', alt: 'A turquoise mountain lake seen from a grassy slope, with snowy peaks behind',
     line: 'From Goa to Germany and onward. New cities, new food, and a lot of trains.' },
   { id: 'blog', title: 'Travel writing', icon: 'pen', hue: 'agents',
-    photo: '/interests/alpine-sunset.webp', pos: '50% 62%', alt: 'Sunset over a ridge of Alpine peaks with streaks of cloud',
-    line: 'I write up my trips on my travel blog: the places, the people and the small details worth remembering.' },
+    photo: '/interests/paris-night.webp', pos: '50% 100%', alt: 'Glowing street lamps on the Pont Alexandre III in Paris at night, with the lit dome of Les Invalides behind',
+    line: 'My travel blog: the places, the people and the small details worth remembering.' },
   { id: 'running', title: 'Running', icon: 'run', hue: 'eval',
-    photo: '/interests/valley-view.webp', pos: '50% 60%', alt: 'Prahas crouching on a mountain viewpoint above a town in a wide Alpine valley',
-    line: 'Steady kilometres before the day starts. Consistency beats intensity, in training and in engineering.' },
+    photo: '/interests/valley-view.webp', pos: '50% 74%', alt: 'Prahas crouching on a mountain viewpoint above a town in a wide Alpine valley',
+    line: 'Steady kilometres before the day starts. Consistency beats intensity, in engineering too.' },
 ];

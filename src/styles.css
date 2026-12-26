@@ -45,7 +45,8 @@ a{color:inherit}
   .nav ul.open a{display:block;padding:15px 0;font-size:17px;font-weight:600;color:var(--ink)}
 }
 @media (max-width:400px){.search-btn{display:none}}
-@media (max-width:560px){.search-btn .lbl,.search-btn kbd,.brand span{display:none}}
+@media (max-width:680px),(min-width:901px) and (max-width:1000px){.search-btn kbd,.brand span{display:none}} /* room for the buttons, and for the full menu above 900px */
+@media (max-width:560px){.search-btn .lbl{display:none}}
 
 /* ---------- hero ---------- */
 .hero{position:relative;overflow:hidden}
@@ -215,22 +216,20 @@ main > section + section{border-top:1px solid var(--line)}
 .portrait figcaption{margin-top:10px;font-size:13.5px;color:var(--muted)}
 .about .text p{max-width:70ch;margin:0 0 18px;font-size:18px;color:var(--ink-2)}
 .about .text p.big{font-family:var(--display);font-weight:700;font-size:clamp(28px,3.6vw,44px);line-height:1.1;letter-spacing:-.03em;max-width:24ch;color:var(--ink)}
-.facts{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1.1fr);margin:72px 0 0;padding:36px 0;border-top:1px solid var(--line)}
-.facts > div{padding:0 40px}
-.facts > div:first-child{padding-left:0}
-.facts > div:last-child{padding-right:0}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:64px 0 0;padding:30px 0;border:1px solid var(--line);border-radius:28px;background:var(--surface)}
+.facts > div{padding:0 30px}
 .facts > div + div{border-left:1px solid var(--line)}
-.facts dt{color:var(--muted);margin-bottom:16px}
-.facts dd{margin:0;font-size:16.5px;line-height:26px;color:var(--muted)}
-.facts b{font-weight:600;color:var(--ink)}
-.facts .edu{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px}
-.facts .edu + .edu{margin-top:16px}
-.facts .year{font-variant-numeric:tabular-nums;white-space:nowrap}
-.facts .langs{display:flex;flex-wrap:wrap;gap:10px 28px}
-.facts .langs span{white-space:nowrap}
+.facts dt{margin-bottom:14px;color:var(--muted);white-space:nowrap}
+.facts dd{display:grid;gap:4px;margin:0;font-size:16px;line-height:1.45;color:var(--muted)}
+.facts b{font-weight:600;color:var(--ink);text-wrap:balance}
+.facts dd > b:first-child{font-size:18px}
+.facts .langs{gap:8px}
+.facts .langs b{font-size:16px}
+.facts .langs span{display:flex;align-items:center;gap:10px}
+.facts .langs i{padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent-ink);font:600 12px/1.4 var(--mono)}
+@media (max-width:1000px){.facts > div{padding:0 18px}}
+@media (max-width:860px){.facts{grid-template-columns:minmax(0,1fr);margin-top:48px;padding:0 24px}.facts > div{padding:24px 0}.facts > div + div{border-left:0;border-top:1px solid var(--line)}.facts dt{margin-bottom:10px}}
 @media (max-width:860px){.portrait{max-width:280px}}
-@media (max-width:860px){.facts{display:block;margin-top:48px;padding:0}.facts > div{padding:24px 0}.facts > div + div{border-left:0;border-top:1px solid var(--line)}.facts dt{margin-bottom:10px}}
-@media (max-width:560px){.facts .edu{grid-template-columns:1fr}.facts .year{order:3}}
 /* the portrait gets its own detection box */
 .portrait .shot{position:relative}
 .detect{position:absolute;left:26%;top:8%;width:46%;height:50%;border:2px solid #5EE0B5;border-radius:6px}
@@ -293,8 +292,8 @@ main > section + section{border-top:1px solid var(--line)}
 @media print{.progress{display:none}}
 
 /* ---------- interests ---------- */
-.interests{display:grid;gap:16px;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(312px,auto));
-  grid-template-areas:"hiking football football running" "hiking travel blog running"} /* areas are the interest ids; portrait photos get the tall outer cards */
+.interests{display:grid;gap:20px;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:400px;
+  grid-template-areas:"hiking football football" "travel blog running"} /* areas are the interest ids; the one landscape photo gets the wide card */
 .interest{position:relative;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;background:var(--surface);border:1px solid var(--line);isolation:isolate}
 .interest .art{position:absolute;inset:0;z-index:-1;background:
   radial-gradient(120% 90% at 85% 10%,color-mix(in srgb,var(--dot) 30%,transparent),transparent 60%),
@@ -303,10 +302,9 @@ main > section + section{border-top:1px solid var(--line)}
 .interest:hover .art svg{transform:rotate(-6deg) scale(1.05)}
 .interest img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
 .interest:hover img{transform:scale(1.04)}
-.interest.has-photo .art{background:linear-gradient(to top,rgba(6,9,16,.9) 0,rgba(6,9,16,.55) 130px,transparent 250px)}
+.interest.has-photo .art{background:linear-gradient(to top,rgba(6,9,16,.88) 0,rgba(6,9,16,.6) 100px,transparent 200px)}
 .interest.has-photo .art svg{display:none}
 .interest.has-photo .body,.interest.has-photo .body p{color:#fff}
-.interest.has-photo .chip-ic{background:rgba(255,255,255,.16);color:#fff}
 .interest .body{padding:22px 22px 22px}
 .interest .chip-ic{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:color-mix(in srgb,var(--dot) 18%,transparent);color:var(--dot);margin-bottom:14px}
 .interest .chip-ic svg{width:21px;height:21px}
@@ -315,8 +313,8 @@ main > section + section{border-top:1px solid var(--line)}
 .interest .links{margin-top:12px}
 .interest.has-photo .links a{color:#fff}
 .interest.has-photo{border-color:transparent}
-@media (max-width:980px){.interests{grid-template-columns:1fr 1fr;grid-template-rows:460px repeat(2,minmax(300px,auto));grid-template-areas:"hiking running" "football football" "travel blog"}}
-@media (max-width:560px){.interests{grid-template-columns:1fr;grid-template-rows:none;grid-auto-rows:minmax(300px,auto);grid-template-areas:"hiking" "football" "travel" "blog" "running"}.interest:first-child,.interest:last-child{min-height:420px}}
+@media (max-width:980px){.interests{gap:16px;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:360px;grid-template-areas:"hiking running" "football football" "travel blog"}}
+@media (max-width:560px){.interests{grid-template-columns:minmax(0,1fr);grid-auto-rows:320px;grid-template-areas:"hiking" "football" "travel" "blog" "running"}}
 
 /* ---------- command palette ---------- */
 .cmdk{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-start;justify-content:center;padding:12vh 16px 16px;background:rgba(6,9,16,.5);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
