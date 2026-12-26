@@ -5,17 +5,17 @@ import type { Hue, Tag } from '../data/content';
 
 type Kind = 'me' | 'hub' | 'leaf';
 type GNode = SimulationNodeDatum & {
-  id: string; label: string; lines?: string[]; kind: Kind; g?: Hue; g2?: Hue; target?: string; desc?: string;
+  id: string; label: string; lines?: string[]; kind: Kind; g?: Hue; target?: string; desc?: string;
   ang: number; tx: number; ty: number;
 };
 
 const W = 760, H = 640, CX = W / 2, CY = H / 2;
-// Two orbits: focus areas on the inner one, projects evenly spaced on the outer one. Phones get bigger spheres.
+// Two orbits: focus areas on the inner one, projects evenly spaced on the outer one. Phones get bigger circles.
 const orbits = (narrow: boolean) => (narrow
-  ? { hub: [150, 148], leaf: [254, 244], rHub: 55, rMe: 46 }
-  : { hub: [152, 136], leaf: [246, 224], rHub: 47, rMe: 45 }) as { hub: [number, number]; leaf: [number, number]; rHub: number; rMe: number };
+  ? { hub: [150, 148], leaf: [254, 244], rHub: 52, rMe: 45 }
+  : { hub: [152, 136], leaf: [246, 224], rHub: 43, rMe: 42 }) as { hub: [number, number]; leaf: [number, number]; rHub: number; rMe: number };
 
-// Focus areas in the order they sit around the circle. The name is set in one to three lines inside the sphere.
+// Focus areas in the order they sit around the circle. The name is set in one to three lines inside the circle.
 const HUBS: { id: Hue; lines: string[] }[] = [
   { id: 'data', lines: ['Graphs', '& data'] },
   { id: 'rag', lines: ['RAG &', 'retrieval'] },
@@ -54,7 +54,7 @@ const hubAngle = (h: Hue) => {
   return own.reduce((x, y) => x + y, 0) / own.length;
 };
 
-// Links that would run into a sphere bend around it (control points as a share of the hub orbit, from the centre).
+// Links that would run into a circle bend around it (control points as a share of the hub orbit, from the centre).
 const BENDS: Record<string, [number, number][]> = {
   'agents-footballkg': [[-0.26, -0.62], [-1.15, 0.33]],
   'cv-garmi': [[-0.4, 1.54]],
@@ -74,7 +74,7 @@ function build(narrow: boolean) {
   LEAVES.forEach((l, i) => {
     const ang = leafAngle(i), [tx, ty] = at(ang, o.leaf);
     const from = still ? 1 : 0.8; // drift outward onto the orbit
-    nodes.push({ id: l.id, label: l.label, kind: 'leaf', g: l.hubs[0], g2: l.hubs[1], ang, tx, ty, x: CX + (tx - CX) * from, y: CY + (ty - CY) * from, target: l.target, desc: l.desc });
+    nodes.push({ id: l.id, label: l.label, kind: 'leaf', g: l.hubs[0], ang, tx, ty, x: CX + (tx - CX) * from, y: CY + (ty - CY) * from, target: l.target, desc: l.desc });
   });
   const links: [string, string][] = [
     ...HUBS.map((h) => ['me', h.id] as [string, string]),
@@ -200,45 +200,21 @@ export function WorkGraph() {
         role="group"
         aria-label="A map of Prahas's work: six focus areas (agents, retrieval, evals and post-training, robotics, computer vision, knowledge graphs and data) connected to the projects and roles behind them."
       >
-        <defs>
-          {HUBS.map(({ id }) => (
-            <g key={id} style={hue(id)}>
-              <radialGradient id={`kg-orb-${id}`} cx="50%" cy="50%" r="50%" fx="36%" fy="16%"><stop className="o1" /><stop className="o2" offset=".5" /><stop className="o3" offset="1" /></radialGradient>
-              <radialGradient id={`kg-glow-${id}`}><stop className="g1" /><stop className="g2" offset="1" /></radialGradient>
-            </g>
-          ))}
-          <radialGradient id="kg-orb-me" cx="50%" cy="50%" r="50%" fx="36%" fy="16%"><stop className="m1" /><stop className="m2" offset=".6" /><stop className="m3" offset="1" /></radialGradient>
-          <radialGradient id="kg-glow-me"><stop className="c1" offset=".4" /><stop className="c2" offset=".58" /><stop className="c3" offset="1" /></radialGradient>
-          <linearGradient id="kg-rim" x1="0" y1="0" x2="1" y2="1"><stop className="r1" /><stop className="r2" offset=".5" /><stop className="r3" offset="1" /></linearGradient>
-        </defs>
-        <g className="sky" aria-hidden="true">
-          <ellipse className="orbit" cx={CX} cy={CY} rx={o.hub[0]} ry={o.hub[1]} />
-          <ellipse className="orbit outer" cx={CX} cy={CY} rx={o.leaf[0]} ry={o.leaf[1]} />
-          <circle cx={CX} cy={CY} r={o.rMe * 2.3} fill="url(#kg-glow-me)" />
-          {nodes.filter((n) => n.kind === 'hub').map((n) => (
-            <circle key={n.id} className={`glow${set && !set.has(n.id) ? ' off' : ''}`} cx={n.x} cy={n.y! + o.rHub * 0.16} r={o.rHub * 1.6} fill={`url(#kg-glow-${n.id})`} />
-          ))}
-        </g>
+        <ellipse className="orbit" cx={CX} cy={CY} rx={o.leaf[0]} ry={o.leaf[1]} />
         <g>
           {links.map(([a, b]) => {
             const on = focus === a || focus === b;
-            const d = path(a, b);
-            return (
-              <g key={a + b} style={hue(byId[a].g ?? byId[b].g!)}>
-                <path className={`link${on ? ' on' : ''}`} d={d} />
-                {on && <path className="flow" d={d} pathLength={100} />}
-              </g>
-            );
+            return <path key={a + b} className={`link${on ? ' on' : ''}`} style={hue(byId[a].g ?? byId[b].g!)} d={path(a, b)} />;
           })}
         </g>
         <g>
           {nodes.map((n) => {
-            const r = n.kind === 'me' ? o.rMe : n.kind === 'hub' ? o.rHub : 7;
+            const r = n.kind === 'me' ? o.rMe : n.kind === 'hub' ? o.rHub : 7.5;
             return (
               <g
                 key={n.id}
                 className={`node ${n.kind}${set?.has(n.id) ? ' on' : ''}${focus === n.id ? ' now' : ''}`}
-                style={n.g && { ...hue(n.g), ['--hue2' as string]: `var(--c-${n.g2 ?? n.g})` }}
+                style={n.g && hue(n.g)}
                 transform={`translate(${n.x},${n.y})`}
                 tabIndex={n.kind === 'me' ? undefined : 0}
                 role={n.kind === 'me' ? undefined : 'link'}
@@ -253,25 +229,14 @@ export function WorkGraph() {
                 onPointerCancel={() => onCancel(n)}
                 onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(n); } }}
               >
-                {n.kind === 'leaf' ? <>
-                  <circle className="hit" r={narrow ? 23 : 16} />
-                  <circle className="back" r={12} />
-                  <circle className="ring" r={12} />
-                  {/* a project in two areas wears both colours */}
-                  <circle className="dot" r={r} />
-                  {n.g2 && <path className="half" d={`M0,${-r}A${r},${r} 0 0 1 0,${r}Z`} />}
-                  <text {...labelProps(n)}>{n.label}</text>
-                </> : <>
-                  {n.kind === 'me' && <circle className="pulse" r={r} />}
-                  <circle className="back" r={r} />
-                  <g className="orb">
-                    <circle className="dot" r={r} fill={`url(#kg-orb-${n.id})`} />
-                    <circle className="rim" r={r - 1} />
-                    <text textAnchor="middle">
-                      {(n.lines ?? [n.label]).map((t, i, all) => <tspan key={t} x={0} y={5.5 + (i - (all.length - 1) / 2) * (narrow ? 19 : 17)}>{t}</tspan>)}
-                    </text>
-                  </g>
-                </>}
+                {n.kind === 'leaf' && <circle className="hit" r={narrow ? 23 : 16} />}
+                <circle className="back" r={r} />
+                <circle className="dot" r={r} />
+                {n.kind === 'leaf' ? <text {...labelProps(n)}>{n.label}</text> : (
+                  <text textAnchor="middle">
+                    {(n.lines ?? [n.label]).map((t, i, all) => <tspan key={t} x={0} y={5.5 + (i - (all.length - 1) / 2) * (narrow ? 19 : 17)}>{t}</tspan>)}
+                  </text>
+                )}
               </g>
             );
           })}
