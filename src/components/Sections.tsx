@@ -1,5 +1,5 @@
-import { about, educationText, experience, interests, languagesText, profile, skills } from '../data/content';
-import { copyEmail, copySummary, dot, mailto, printCV, showWork } from '../lib/ui';
+import { about, experience, interests, profile, skills } from '../data/content';
+import { CV_FILE, copyEmail, copySummary, dot, mailto, showWork } from '../lib/ui';
 import { Arrow, interestIcon } from './Icons';
 import { Reveal } from './Reveal';
 import { FooterScenery } from './Scenery';
@@ -94,7 +94,7 @@ export function About() {
   return (
     <section id="about">
       <div className="wrap">
-        <SectionHead n="06" kicker="About" print="Education and languages" title="Human, in the loop" />
+        <SectionHead n="06" kicker="About" title="Human, in the loop" />
         <div className="about">
           <Reveal as="figure" className="portrait">
             <div className="shot">
@@ -103,12 +103,8 @@ export function About() {
             </div>
           </Reveal>
           <Reveal className="text">
-            <p className="big no-print">{about.lead}</p>
-            {about.paragraphs.map((p) => <p key={p} className="no-print">{p}</p>)}
-            <p className="print-only">
-              <b>Education:</b> {educationText}.{' '}
-              <b>Languages:</b> {languagesText}. <b>Interests:</b> {interests.map((i) => i.title.toLowerCase()).join(', ')}.
-            </p>
+            <p className="big">{about.lead}</p>
+            {about.paragraphs.map((p) => <p key={p}>{p}</p>)}
           </Reveal>
         </div>
         <dl className="facts">
@@ -193,7 +189,7 @@ export function Contact() {
         </div>
         <div className="cta-row">
           <a className="btn primary" href={profile.linkedin}>Connect on LinkedIn</a>
-          <button className="btn" type="button" onClick={printCV}>Save CV as PDF</button>
+          <a className="btn" href={CV_FILE} download>Save CV as PDF</a>
           <button className="btn" type="button" onClick={() => void copySummary()}>Copy summary for a colleague</button>
         </div>
         </div>

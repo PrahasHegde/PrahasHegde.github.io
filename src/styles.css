@@ -15,7 +15,7 @@ a{color:inherit}
 .mono{font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;text-transform:uppercase}
 .skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;z-index:100}
 .skip:focus{left:12px}
-.print-only{display:none}
+
 
 /* ---------- nav ---------- */
 .nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:border-color .2s,background-color .25s}
@@ -226,7 +226,6 @@ main > section + section{border-top:1px solid var(--line)}
 .focus-card button:hover svg{transform:translate(2px,-2px)}
 @media (max-width:1040px){.about{grid-template-columns:280px minmax(0,1fr);gap:44px}}
 @media (max-width:860px){.about{grid-template-columns:1fr;gap:32px}.focus{margin-top:48px}.focus-grid{grid-template-columns:1fr}.focus-art{height:148px}}
-@media print{.focus{display:none}}
 
 /* ---------- contact ---------- */
 .contact{color:#E8ECF4;padding:104px 0 40px;position:relative;overflow:hidden}
@@ -260,7 +259,6 @@ main > section + section{border-top:1px solid var(--line)}
 @keyframes panel{from{transform:translateY(-10px) scale(.98)}}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1}}
 .progress{position:fixed;top:0;left:0;right:0;height:2.5px;transform-origin:0 50%;z-index:40;transition:transform .12s linear}
-@media print{.progress{display:none}}
 
 /* ---------- interests ---------- */
 .interests{display:grid;gap:18px;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:380px;
@@ -302,64 +300,6 @@ main > section + section{border-top:1px solid var(--line)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* ---------- print: the page doubles as a one-page CV ---------- */
-@media print{
-  @page{margin:13mm 14mm}
-  body{font-size:10pt;line-height:1.38}
-  .nav,.graph-wrap,.actions,.filters,.cmdk,.toast,.hero::before,.skip,.status,.glance,.compare,.portrait,.links,.item .note,.timeline .stack,#about .facts,.contact,.sec-head p,.sec-head .mono,.kicker{display:none!important}
-  .print-only{display:block}
-  .reveal,.reveal *{opacity:1!important;transform:none!important}
-  #interests{display:none!important}
-  .wrap{padding:0;max-width:none}
-  .hero{overflow:visible}
-  .hero .wrap{display:block}
-  .hero h1{margin:0 0 3pt;line-height:1}
-  .hero .lede{font-size:11.5pt;max-width:none;margin:0 0 3pt}
-  .print-contact{font-size:9pt;color:#333;border-bottom:1px solid #999;padding-bottom:5pt;margin:0}
-  section{padding:8pt 0 0!important}
-  .sec-head{display:block;margin-bottom:5pt}
-  .sec-head h2{font-size:13pt;border-bottom:1.5px solid #000;padding-bottom:2pt;letter-spacing:0}
-  .cards{display:block}
-  .card,.card.flag{display:block;padding:0 0 6pt;border-radius:0;break-inside:avoid}
-  .card .top,.item .top{margin-bottom:0;font-size:8pt}
-  .card h3{font-size:11.5pt;margin:0;letter-spacing:0}
-  .card .what{font-size:10pt;margin:0 0 2pt;font-weight:600}
-  .card p{font-size:9.5pt;margin:0 0 2pt}
-  .metrics{gap:2pt 14pt;margin:0 0 2pt}
-  .metrics div{max-width:none;min-width:0}
-  .metrics b{font-size:10.5pt;display:inline}
-  .metrics span{display:inline;font-size:9pt;margin-left:3pt}
-  .stack{margin:0 0 2pt;gap:0 4pt}
-  .stack li{padding:0;font-size:8pt;color:#444}
-  .stack li+li::before{content:"· "}
-  .more{margin-top:4pt}
-  .more h3{font-size:11pt;margin-bottom:2pt}
-  .item{border:0;padding:0 0 3pt;break-inside:avoid;display:block}
-  .item .top{display:none}
-  .item h4{font-size:10pt;display:inline}
-  .item p{display:inline;font-size:9.5pt;margin-left:4pt}
-  .timeline::before,.timeline > li::after{display:none}
-  .timeline > li{display:block;padding:0 0 5pt!important;break-inside:avoid}
-  .timeline h3{font-size:10.5pt;display:inline}
-  .timeline .org{display:inline;margin-left:6pt;color:#000}
-  .timeline .when{float:right;padding:0}
-  .timeline .when .place{display:none}
-  .timeline .body{padding:0}
-  .timeline .body > ul:not(.stack){margin-top:1pt;font-size:9.5pt}
-  .timeline .body > ul:not(.stack) li{padding:0}
-  .skills{display:block}
-  .skill{padding:0 0 2pt;border-radius:0}
-  .skill h3{display:inline;font-size:10pt;margin-right:5pt}
-  .skill h3::before{display:none}
-  .skill h3::after{content:":"}
-  .skill ul{display:inline}
-  .skill li{display:inline;border:0;padding:0;font-size:9.5pt}
-  .skill li+li::before{content:", "}
-  .about{display:block}
-  .about .text p{font-size:9.5pt;margin:0 0 3pt;max-width:none}
-  .about .text p.big{font-size:10.5pt;max-width:none}
-  .about .text p.print-only{display:block}
-  a{text-decoration:none}
-}
 
 /* ---------- design polish ---------- */
 .interest:not(.has-photo) .art{background:linear-gradient(160deg,color-mix(in srgb,var(--dot) 10%,var(--surface)) 0%,var(--surface) 70%)}
@@ -374,7 +314,6 @@ main > section + section{border-top:1px solid var(--line)}
 .card .what,.card p{text-wrap:pretty}
 .glance .cell{padding-top:26px;padding-bottom:26px}
 .about .text p.big{text-wrap:balance}
-@media print{main > section + section{border-top:0}.status .av{display:none}}
 
 /* ---------- phones: shorter page, same content ---------- */
 @media (max-width:640px){

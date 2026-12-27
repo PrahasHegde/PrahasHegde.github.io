@@ -109,13 +109,3 @@ body{background:var(--bg)}
 @media (max-width:960px){.panel-win{height:560px}.hero .wrap{gap:28px}}
 @media (max-width:560px){.panel-win{height:540px;border-radius:16px}.win-meta{display:none}.tabs button{padding:6px 9px;font-size:12.5px}.msg p{font-size:14.5px}}
 
-@media print{
-  html:root[data-theme]{--bg:#fff;--bg-2:#fff;--surface:#fff;--ink:#000;--ink-2:#222;--muted:#555;--line:#ccc;--line-2:#bbb;--accent:#1A36B0;--glass:transparent;--glass-line:transparent;--grad:none;color-scheme:light}
-  html,body{background:#fff!important;color:#000!important}
-  .card,.card.flag,.skill,.compare,.stack li{background:none!important;border:0!important;box-shadow:none!important}
-  .card h3,.sec-head h2,.timeline h3,.item h4,.skill h3,.about .text p.big{color:#000!important}
-  .panel-win{display:none!important}
-  .hero h1,.hero .lede em,.kicker,.sec-head .mono,.metrics b{background:none!important;color:#000!important;-webkit-text-fill-color:#000}
-  .card,.skill{backdrop-filter:none;background:none}
-  .card::after,.skill::after{display:none}
-}

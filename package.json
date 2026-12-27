@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "cv": "node scripts/cv-pdf.mjs"
   },
   "dependencies": {
     "d3-force": "3.0.0",

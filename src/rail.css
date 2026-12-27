@@ -1,6 +1,6 @@
-/* More projects: two rows of small pictures that slide sideways (Rail.tsx). The PDF CV prints .cv-rows instead. */
+/* More projects: two rows of small pictures that slide sideways (Rail.tsx). */
 @media screen{
-.cv-rows{display:none}
+
 #work{overflow-x:clip}
 .rails{margin-top:64px;display:grid;grid-template-columns:minmax(0,1fr);gap:36px}
 .rail{--edge:max(clamp(24px,4.4vw,64px),calc((100% - var(--wrap))/2 + clamp(24px,4.4vw,64px)))}
@@ -51,5 +51,4 @@
   .tile-p{width:min(68vw,264px)}
 }
 @media (prefers-reduced-motion:reduce){.tile-p,.tile-p:hover{transition:none;transform:none}}
-@media print{.rails{display:none!important}}
 @media screen and (max-width:560px){.rail{--edge:16px}} /* same as .wrap */

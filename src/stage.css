@@ -54,6 +54,5 @@
 .stage-go .in-page{display:none}
 .stage-go .in-tab{display:inline-flex}
 }
-@media print{#demos{display:none!important}}
 /* phones: the About cards repeat the projects above */
 @media screen and (max-width:640px){.about .focus,.focus{display:none}}

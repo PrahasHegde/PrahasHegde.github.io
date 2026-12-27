@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { useSeen } from '../lib/motion';
 import { copyProjectLink, dot, ext, projectUrl, withTransition } from '../lib/ui';
-import { allProjects, demos, featured, filters, more, MORE_SHOWN, tiebreakChart, type Filter, type Project } from '../data/content';
+import { allProjects, demos, featured, filters, more, tiebreakChart, type Filter, type Project } from '../data/content';
 import { details } from '../data/details';
 import { Arrow } from './Icons';
 import { Diagram } from './Diagrams';
@@ -72,19 +72,13 @@ function Visual({ p, sizes, link }: { p: Project; sizes: string; link?: boolean 
   );
 }
 
-/** A project card: one picture, one sentence. A click opens the pop-up; `.detail` is only for the PDF CV. */
+/** A project card: one picture, one sentence. A click opens the pop-up; */
 function Card({ p, flag, onOpen }: { p: Project; flag?: boolean; onOpen: () => void }) {
-  const url = demoOf(p)?.href ?? p.links?.[0]?.href; // printed next to the title in the PDF CV
   const main = (
     <div className="card-body">
       <span className="kick mono">{p.kicker}</span>
-      <h3><button type="button" aria-haspopup="dialog" onClick={onOpen}>{p.title}</button>{url && <a className="print-url" href={url}>{url.replace('https://', '')}</a>}</h3>
+      <h3><button type="button" aria-haspopup="dialog" onClick={onOpen}>{p.title}</button></h3>
       <p className="what">{p.what ?? `${p.line}.`}</p>
-      <div className="detail">
-        {p.body.map((b, i) => <p key={i}>{b}</p>)}
-        <Metrics p={p} />
-        <Stack p={p} />
-      </div>
       <div className="card-foot">
         <Links p={p} />
         <button type="button" className="toggle" aria-haspopup="dialog" aria-label={`How it works: ${p.title}`} onClick={onOpen}>How it works</button>
@@ -198,16 +192,11 @@ export function Work() {
       setShown(p);
     };
     const onFilter = (e: Event) => setFilter((e as CustomEvent<Filter>).detail);
-    const showAll = () => { setFilter('all'); setShown(null); };
     window.addEventListener('portfolio:reveal', onReveal);
     window.addEventListener('portfolio:filter', onFilter);
-    window.addEventListener('portfolio:print', showAll);
-    window.addEventListener('beforeprint', showAll);
     return () => {
       window.removeEventListener('portfolio:reveal', onReveal);
       window.removeEventListener('portfolio:filter', onFilter);
-      window.removeEventListener('portfolio:print', showAll);
-      window.removeEventListener('beforeprint', showAll);
     };
   }, [filter]);
 
@@ -217,7 +206,7 @@ export function Work() {
   return (
     <section id="work">
       <div className="wrap">
-        <SectionHead n="03" kicker="Selected work" print="Projects" title="Things I’ve built">
+        <SectionHead n="03" kicker="Selected work" title="Things I’ve built">
           My top {featured.length} first, then {more.length} more to slide through. Click any picture for the full story.
         </SectionHead>
 
@@ -229,12 +218,6 @@ export function Work() {
 
         <div className="cards">
           {cards.map((p) => <Card key={p.id} p={p} flag={p.id === 'p-tiebreak'} onOpen={() => setShown(p)} />)}
-        </div>
-
-        {/* the PDF CV lists these as text */}
-        <div className="more cv-rows">
-          <h3>More projects</h3>
-          {more.slice(0, MORE_SHOWN).map((p) => <div key={p.id} className="item"><h4>{p.title}</h4><div className="detail"><div>{p.body.map((b, i) => <p key={i}>{b}</p>)}</div></div></div>)}
         </div>
       </div>
       {filter === 'all' && (

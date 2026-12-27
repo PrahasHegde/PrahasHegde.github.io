@@ -90,9 +90,14 @@ export async function copyProjectLink(id: string): Promise<boolean> {
   }
 }
 
-export function printCV() {
-  window.dispatchEvent(new Event('portfolio:print'));
-  setTimeout(() => window.print(), 80);
+/** Made by `npm run cv` from the print layout in Cv.tsx. */
+export const CV_FILE = '/Prahas-Hegde-CV.pdf';
+
+export function downloadCV() {
+  const a = document.createElement('a');
+  a.href = CV_FILE;
+  a.download = '';
+  a.click();
 }
 
 export function currentTheme(): 'light' | 'dark' {

@@ -8,6 +8,7 @@ import { CommandPalette } from './components/CommandPalette';
 import { Manifesto } from './components/Showcase';
 import { Stage } from './components/Stage';
 import { Numbers } from './components/Numbers';
+import { Cv } from './components/Cv';
 import { RoleFit } from './components/Recruiter';
 
 function Toast() {
@@ -102,6 +103,7 @@ export default function App() {
       {rest && <Contact />}
       <CommandPalette open={cmdOpen} setOpen={setCmdOpen} />
       <Toast />
+      {rest && <Cv />}
     </>
   );
 }

@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { allProjects, experience, profile } from '../data/content';
 import { details } from '../data/details';
-import { copyEmail, copySummary, jump, mailto, printCV, toggleTheme } from '../lib/ui';
+import { copyEmail, copySummary, jump, downloadCV, mailto, toggleTheme } from '../lib/ui';
 
 type Cmd = { t: string; g: string; k?: string; run: () => void };
 
@@ -18,7 +18,7 @@ export function CommandPalette({ open, setOpen }: { open: boolean; setOpen: (v: 
     { t: 'Email Prahas', g: 'Action', run: go(mailto) },
     { t: 'Copy email address', g: 'Action', run: () => void copyEmail() },
     { t: 'Copy candidate summary', g: 'Action', run: () => void copySummary() },
-    { t: 'Save CV as PDF', g: 'Action', run: printCV },
+    { t: 'Save CV as PDF', g: 'Action', run: downloadCV },
     { t: 'Ask my portfolio', g: 'Action', run: () => { setTimeout(() => window.dispatchEvent(new Event('portfolio:ask')), 0); } },
     { t: 'Switch light / dark theme', g: 'Action', run: toggleTheme },
     ...[['demos', 'Live demos'], ['experience', 'Experience'], ['work', 'Selected work'], ['fit', 'What are you hiring for?'], ['numbers', 'By the numbers'], ['skills', 'Skills'], ['about', 'About'], ['interests', 'Beyond work'], ['contact', 'Contact']]

@@ -22,9 +22,9 @@ Components in `src/components/` only handle layout and behaviour.
 - **Live demos** (`demos`): the window in `Stage.tsx`. `embed: true` runs the app inside the page and only works if the app sends no `X-Frame-Options` / `frame-ancestors` that blocks this site. Every app is contacted once from the visitor's browser to show its response time. Screenshots live in `public/demos/` as `name.webp` (1200×750) plus `name-720.webp` (720×450).
 - **What are you hiring for?** (`fits`): proof for each role.
 - With a filter on, every match that has a screenshot or a drawing (`Scenes.tsx`, `Diagrams.tsx`) becomes a card; the rest stay as lines.
-- `more` fills the two sliding rows under the cards (`Rail.tsx`, `src/rail.css`); the first `MORE_SHOWN` entries are also printed in the PDF CV.
+- `more` fills the two sliding rows under the cards (`Rail.tsx`, `src/rail.css`).
 - **Copy summary for a colleague** (contact section): a plain-text candidate summary for an email or ATS.
-- `src/polish.css` holds the final layer of depth, spacing and hover effects; it is screen only, so it never affects the PDF.
+- `src/polish.css` holds the final layer of depth, spacing and hover effects.
 - `Scenery.tsx` and `src/scenery.css` draw the opening scene (a gold-lit sphere) and the dusk scene in the contact section. Colours live in `src/palette.css`.
 - **Map of my work** (hero, default tab): an interactive, draggable map. Click a project or role to open it,
   or a focus area to filter the project list.
@@ -35,7 +35,8 @@ Components in `src/components/` only handle layout and behaviour.
 - Filterable project grid with layout animations
 - Command palette: `Ctrl K`, `⌘K` or `/`
 - Light and dark theme (`?theme=light` / `?theme=dark` forces one)
-- **Save CV as PDF:** a print stylesheet turns the page into a clean multi-page CV
+- **Save CV:** downloads `public/Prahas-Hegde-CV.pdf`, a two-page CV laid out in `Cv.tsx` and `src/cv.css`. After changing
+  experience, education, skills or `cv` in `content.tsx`, run `npm run cv` to rebuild the PDF, then commit it
 - Scroll progress bar, reduced-motion support, keyboard navigation
 - SEO: JSON-LD `Person` schema, Open Graph tags, `sitemap.xml`, `robots.txt`, `<noscript>` fallback
 

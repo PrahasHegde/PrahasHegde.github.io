@@ -173,9 +173,7 @@ export const tiebreakChart = {
 
 const gh = (repo: string) => `https://github.com/PrahasHegde/${repo}`;
 
-/** All of these slide by in the "more projects" rows. The first MORE_SHOWN also go into the PDF CV. */
-export const MORE_SHOWN = 7;
-
+/** All of these slide by in the "more projects" rows. */
 export const more: Project[] = [
   { id: 'p-football', title: 'Edge Football Analytics', kicker: 'Computer vision', when: 'Dec 2026', hue: 'cv', tags: ['cv', 'data'],
     line: 'Match video in, tactical analysis out, on a 4 GB laptop GPU',
@@ -406,9 +404,45 @@ export const about = {
   ],
 };
 
-// One-line versions for the PDF CV, the copyable summary and the chat.
+// One-line versions for the copyable summary and the chat.
 export const educationText = about.education.map((e) => `${e.degree}, ${e.school} (${e.year})`).join('; ');
 export const languagesText = about.languages.map((l) => `${l.name} (${l.level})`).join(', ');
+
+// The PDF CV (Cv.tsx). Experience, education, skills and languages come from the lists above.
+// It is meant to fill exactly two pages. Run `npm run cv` after changing any of them.
+export const cv: { headline: string; profile: string; projects: { title: string; when: string; what: string; points: string[]; tech: string; link?: string }[] } = {
+  headline: 'AI Engineer | LLM systems, agents, evals and knowledge graphs',
+  profile: 'AI engineer who builds systems you can check: agents that cite their sources, RAG that respects permissions, and evals that catch what models get wrong. Currently an AI Intern at BMW Group in Munich and an MSc Artificial Intelligence student at THWS. Open to full-time AI/ML roles.',
+  projects: [
+    { title: 'Tiebreak: LLM evaluation', when: 'Nov 2026', what: 'An eval that tests whether models apply the new 2026 World Cup tie-break rules.',
+      points: [
+        'Wrote 19 tasks with exact, hand-derived answers and a deterministic grader, and ran 8 open-weight models.',
+        'Six large open models scored 43% from memory and 91% with the rule text. 93% of wrong closed-book answers matched the old rules, which points to stale knowledge rather than poor reasoning.',
+      ],
+      tech: 'Eval design, deterministic grading, failure diagnosis', link: gh('Micro1_Eval') },
+    { title: 'Permission-aware RAG', when: '2026', what: 'Multi-tenant document search where unauthorized text never reaches the model.',
+      points: [
+        'Filters retrieval by user, re-checks every passage, and records each question in a hash-chained audit log.',
+        'Runs 193 test cases on every push, including prompt injection and a deliberately broken index.',
+      ],
+      tech: 'Qdrant, BM25, FastAPI, PostgreSQL, OpenID Connect, React', link: live('permission-rag') },
+    { title: 'GARMI care robot, robo.innovate hackathon', when: 'Oct 2026', what: 'Computer vision for TUM’s research robot for elderly care, in a team of five.',
+      points: [
+        'Built face recognition, person tracking and a follow controller that ran on the real robot.',
+        'Added hand signs to start or stop following and to trigger a (simulated) emergency alert.',
+      ],
+      tech: 'YOLOv8, ByteTrack, MediaPipe, OpenCV, ROS 2, Python' },
+    { title: 'Football Knowledge Graph', when: 'Dec 2026', what: 'Men’s international football since 1872 as one graph, with an agent that answers from it.',
+      points: ['Connected 50,099 matches into 120,496 nodes and 421,592 edges. The agent searches entities, writes read-only SQL and finds paths between players.'],
+      tech: 'Knowledge graph, tool-calling agent, SQL', link: live('footballkg') },
+    { title: 'Pushback, Junction hackathon', when: '2026', what: 'An AI advocate that checks unfair letters claim by claim against current law.',
+      points: ['Researches official sources live, gives each claim a verdict and drafts a reply. Citations the model invents are removed automatically.'],
+      tech: 'Exa search, Gemini vision, citation grounding', link: live('pushback-junction-2026') },
+    { title: 'RAG Cost Router', when: 'Dec 2026', what: 'Uses the large model only when the small one isn’t good enough.',
+      points: ['On 500 SQuAD questions, a learned verifier cut the cost to 52% of always using the large model, with 68% correct against 76%.'],
+      tech: 'Semantic cache, learned verifier, Qdrant, FastAPI, Docker', link: gh('Cost_Router') },
+  ],
+};
 
 // Interests. To add a photo, put an image in public/interests/ and set `photo`,
 // e.g. photo: '/interests/hiking.jpg'; `pos` is the CSS object-position for the crop.

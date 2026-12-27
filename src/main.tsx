@@ -15,6 +15,7 @@ import './dialog.css';
 import './night.css';
 import './rail.css';
 import './graph.css';
+import './cv.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

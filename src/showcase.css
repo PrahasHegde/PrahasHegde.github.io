@@ -90,17 +90,6 @@ main > section#fit{border-top:0;padding-top:0;scroll-margin-top:100px}
 @media (max-width:860px){.fit{grid-template-columns:1fr}.fit-pick{padding:26px 22px;border-right:0;border-bottom:1px solid var(--line)}.fit-panel{padding:26px 22px}}
 @media (max-width:560px){.fit-proof button{grid-template-columns:1fr}}
 
-@media print{
-  #fit,.no-print{display:none!important}
-  .sec-head h2 .print-only{display:inline}
-  html .hero{padding:0!important}
-  html .hero h1{font-size:24pt}
-  html main > section{padding:7pt 0 0!important}
-  html .card .top{display:none}
-  html .card p,html .item p,html .about .text p,html .skill li,html .timeline .body > ul:not(.stack){font-size:9pt;line-height:1.32}
-  .lede-kinetic,.manifesto,.diagram{display:none!important}
-  .lede-static{position:static!important;width:auto;height:auto;clip:auto;white-space:normal;overflow:visible}
-}
 
 /* ---------- touch and small screens: cheaper to paint, easier to tap ---------- */
 @media (max-width:900px),(hover:none){

@@ -1,0 +1,41 @@
+/* The CV: hidden on screen, and the only thing that prints. Its content is `cv` in content.tsx. */
+.cv{display:none}
+/* Fixed weights of the site's fonts: PDFs embed these as real text fonts, which variable fonts are not. Only fetched for print. */
+@font-face{font-family:'CV Sans';font-weight:400;src:url(/fonts/cv-400.woff2) format('woff2')}
+@font-face{font-family:'CV Sans';font-weight:600;src:url(/fonts/cv-600.woff2) format('woff2')}
+@font-face{font-family:'CV Display';font-weight:700;src:url(/fonts/cv-display.woff2) format('woff2')}
+@page{size:A4;margin:15mm 18mm 13mm}
+@media print{
+  html,body{background:#fff!important;color-scheme:light!important}
+  html::before,html::after,body::before,body::after{display:none!important}
+  #root > :not(.cv){display:none!important}
+  .cv{display:block;color:#1d2329;font:400 9.8pt/1.42 'CV Sans',var(--body)}
+  .cv :is(h1,h2,h3,p,ul,dl,dd){margin:0;padding:0}
+  .cv a{color:#1f4e79;text-decoration:none}
+
+  .cv h1{font:700 27pt/1.05 'CV Display',var(--display);letter-spacing:-.02em;color:#111}
+  .cv-role{margin-top:4pt!important;font-size:12pt;font-weight:400;color:#1f4e79}
+  .cv-contact{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2pt 8pt;margin-top:7pt!important;font-size:9pt}
+
+  .cv section{padding:0!important;margin-top:13pt}
+  .cv .cv-page{break-before:page;margin-top:0}
+  .cv h2{margin-bottom:7pt;padding-bottom:3pt;border-bottom:.75pt solid #b9c4cf;font:700 12pt/1.2 'CV Display',var(--display);letter-spacing:0;color:#1f4e79;break-after:avoid}
+
+  .cv-entry{break-inside:avoid}
+  .cv-entry + .cv-entry{margin-top:9pt}
+  .cv-page .cv-entry + .cv-entry{margin-top:16pt}
+  .cv-row{display:flex;justify-content:space-between;align-items:baseline;gap:12pt}
+  .cv h3{font:600 10.5pt/1.35 'CV Sans',var(--body);letter-spacing:0;color:#111}
+  .cv-when{flex:none;font-size:9pt;color:#56616c}
+  .cv-sub b{font-weight:600}
+  .cv ul{list-style:disc;margin-top:2pt;padding-left:12pt}
+  .cv li{margin-top:1.5pt}
+  .cv li::marker{color:#8a96a3}
+  .cv-meta{display:flex;justify-content:space-between;gap:12pt;margin-top:2.5pt!important;font-size:9pt;color:#56616c}
+  .cv-meta a{flex:none}
+  .cv-end{margin-top:14pt!important;font-size:9.5pt}
+
+  .cv dl > div{display:grid;grid-template-columns:34mm 1fr;gap:8pt}
+  .cv dl > div + div{margin-top:3pt}
+  .cv dt{font-weight:600;color:#111}
+}

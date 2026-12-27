@@ -9,7 +9,7 @@
 .try a{color:var(--ink);text-underline-offset:3px}
 
 @media screen{
-  .print-url{display:none}
+
   .cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
   .card,.card.flag{padding:0;overflow:hidden;box-shadow:none;border:1px solid var(--line);background:var(--surface);backdrop-filter:none;-webkit-backdrop-filter:none}
   .card::after{display:none}
@@ -32,7 +32,7 @@
   .visual .live{position:absolute;left:14px;bottom:14px;padding:6px 10px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff}
   .visual .diagram{height:100%;margin:0;padding:12px;border:0;border-radius:0;display:grid;align-items:center}
 
-  .detail{display:none}
+
   .card-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
   .card-foot .links{margin:0}
   .toggle{margin-left:auto;padding:4px 0;border:0;background:none;color:var(--muted);font:500 14.5px var(--body);cursor:pointer}
@@ -71,17 +71,6 @@
   .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*clamp(16px,4.4vw,24px));padding-inline:clamp(16px,4.4vw,24px)}
   .filters::-webkit-scrollbar{display:none}
   .chip{flex:none}
-}
-@media print{
-  .print-url{float:right;height:8pt;font:400 8pt/1 var(--mono);letter-spacing:0;color:#1A36B0}
-  @page{margin:11mm 13mm}
-  html .card,html .card.flag{padding-bottom:4pt}
-  html .stack{margin-bottom:0}
-  html .metrics{margin:0}
-  html .item p,html .skill li{line-height:1.28}
-  .kick,.item .line,.state,.toggle,.visual,.card-foot,.try,.pj{display:none!important}
-  .item h4 button,.card h3 button{all:unset}
-  .item .detail,.item .detail > div{display:inline}
 }
 /* Drawn scenes for projects without a screenshot (Scenes.tsx) */
 @media screen{

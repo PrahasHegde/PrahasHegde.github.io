@@ -1,4 +1,4 @@
-// Extra facts for the project pop-ups, taken from each project's README. Not printed in the PDF CV.
+// Extra facts for the project pop-ups, taken from each project's README.
 export type Details = { points: string[]; stack?: string[]; metrics?: { v: string; l: string }[] };
 
 export const details: Record<string, Details> = {

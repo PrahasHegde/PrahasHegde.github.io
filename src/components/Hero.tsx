@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { glance, profile } from '../data/content';
-import { mailto, prefersReducedMotion, printCV, jump } from '../lib/ui';
+import { mailto, prefersReducedMotion, CV_FILE, jump } from '../lib/ui';
 import { HeroScenery } from './Scenery';
 import { Download, GitHub, LinkedIn, Mail } from './Icons';
 import { WorkGraph } from './WorkGraph';
@@ -82,13 +82,10 @@ export function Hero() {
               <span className="lk-lead">I build AI systems you can check:</span>
               <Rotator />
             </div>
-            <p className="print-only print-contact">
-              {profile.status} · {profile.email} · {profile.site} · github.com/PrahasHegde · linkedin.com/in/prahaas-baburai-hegdae-4a2464255 · Munich, Germany
-            </p>
             <div className="actions rise" style={rise(4)}>
               <a className="btn primary" href={mailto}><Mail />Email me</a>
               <button className="btn" type="button" onClick={() => jump('demos')}>Try the demos</button>
-              <button className="btn" type="button" onClick={printCV}><Download />Save CV</button>
+              <a className="btn" href={CV_FILE} download><Download />Save CV</a>
               <a className="btn sq" href={profile.github} aria-label="GitHub"><GitHub /></a>
               <a className="btn sq" href={profile.linkedin} aria-label="LinkedIn"><LinkedIn /></a>
             </div>
