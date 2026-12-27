@@ -67,7 +67,7 @@ section{padding:92px 0;scroll-margin-top:72px}
 .manifesto{padding:118px 0}
 }
 @media screen and (min-width:1360px){
-  .hero .lede-kinetic{max-width:none}
+  .hero .lede-kinetic{max-width:none;margin-bottom:32px}
   .hero .lede-kinetic .lk-rot{min-height:1.5em;white-space:nowrap}
 }
 @media screen and (max-width:640px){

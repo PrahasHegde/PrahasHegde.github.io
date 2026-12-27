@@ -62,7 +62,6 @@ a{color:inherit}
 .hero h1{font-family:var(--display);font-weight:800;line-height:.9;margin:0 0 24px}
 .hero .lede{font-size:clamp(20px,2.1vw,23px);line-height:1.42;max-width:31ch;margin:0 0 14px;font-weight:500;letter-spacing:-.005em}
 .hero .lede em{font-style:normal}
-.hero .sub{color:var(--muted);max-width:46ch;margin:0 0 30px}
 .actions{display:flex;flex-wrap:wrap;gap:10px}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid var(--line-2);color:var(--ink);cursor:pointer;font-family:var(--body);transition:transform .15s,background-color .15s,border-color .15s,color .15s}
 .btn:hover{border-color:var(--ink);transform:translateY(-1px)}
@@ -315,7 +314,6 @@ main > section + section{border-top:1px solid var(--line)}
   .hero .wrap{display:block}
   .hero h1{margin:0 0 3pt;line-height:1}
   .hero .lede{font-size:11.5pt;max-width:none;margin:0 0 3pt}
-  .hero .sub{max-width:none;margin:0 0 5pt;color:#333}
   .print-contact{font-size:9pt;color:#333;border-bottom:1px solid #999;padding-bottom:5pt;margin:0}
   section{padding:8pt 0 0!important}
   .sec-head{display:block;margin-bottom:5pt}
