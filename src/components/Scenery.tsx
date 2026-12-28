@@ -1,19 +1,34 @@
-/** The opening scene: light breaking over a curved horizon, bright in light mode and just before dawn in dark mode. All CSS, see scenery.css. */
+/** The site's motif: a rounded square and nested arches. Colours are the --shape tokens in palette.css. */
+function Motif({ id }: { id: string }) {
+  const u = (n: string) => `url(#${id}-${n})`;
+  const stops = (a: string, b: string, end = 1) => <><stop offset="0" style={{ stopColor: a }} /><stop offset="1" style={{ stopColor: b }} stopOpacity={end} /></>;
+  return (
+    <svg className="motif" viewBox="0 0 570 520" aria-hidden="true">
+      <defs>
+        <linearGradient id={`${id}-sq`} x1="0" y1="0" x2="1" y2="1">{stops('var(--shape-2)', 'var(--shape-1)', 0.15)}</linearGradient>
+        <linearGradient id={`${id}-top`} x1=".1" y1="0.1" x2="1" y2="1">{stops('var(--shape-2)', 'var(--shape-1)')}</linearGradient>
+        <linearGradient id={`${id}-low`} x1="0" y1="0" x2="1" y2="0">{stops('var(--shape-2)', 'var(--shape-1)', 0.1)}</linearGradient>
+      </defs>
+      <rect x="0" y="130" width="245" height="262" rx="26" fill={u('sq')} opacity=".7" />
+      <path d="M22 392A380 380 0 0 1 245 165V392Z" fill={u('top')} />
+      <path d="M0 520A380 380 0 0 1 22 392H245V520Z" fill={u('low')} />
+      <path d="M190 520A190 190 0 0 1 570 520Z" style={{ fill: 'var(--deep)' }} />
+      <path d="M265 520A115 115 0 0 1 495 520Z" fill={u('low')} />
+    </svg>
+  );
+}
+
+/** The opening scene behind the hero. See theme.css. */
 export function HeroScenery() {
   return (
     <div className="scenery" aria-hidden="true">
-      <div className="limb"><i /></div>
+      <Motif id="mh" />
+      <i className="pill" />
     </div>
   );
 }
 
-/** The page ends at dusk: a low sun behind quiet hills. */
+/** The same motif closes the page. */
 export function FooterScenery() {
-  return (
-    <svg className="dusk" viewBox="0 0 1600 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <circle className="low-sun" cx="800" cy="214" r="78" />
-      <path className="back" d="M0 244C190 214 330 226 520 236c160 8 270-2 380-22l66-46 40 26 78-72 58 50 44-28 92 70 80-52 88 58 154-30V340H0Z" />
-      <path className="front" d="M0 262C240 238 420 250 640 254s560-12 960 0V340H0Z" />
-    </svg>
-  );
+  return <Motif id="mf" />;
 }

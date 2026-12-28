@@ -21,8 +21,6 @@
 .rail.fits ul{cursor:auto}.rail.fits :is(.rail-nav,.rail-bar){display:none}
 
 .tile-p{position:relative;flex:none;width:clamp(232px,20.5vw,300px);display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:var(--surface);border:1px solid var(--line);scroll-snap-align:start;scroll-margin-top:100px;transition:transform .32s cubic-bezier(.2,.8,.2,1),box-shadow .32s,border-color .32s}
-:root[data-theme="dark"] .tile-p{background:linear-gradient(#1B1B1F,#161619)}
-:root[data-theme="light"] .tile-p{box-shadow:0 1px 2px rgba(6,38,45,.05),0 14px 28px -20px rgba(6,38,45,.3)}
 .tile-p .visual.framed :is(a,.frame){inset:14px 14px -8px}
 .tile-p .visual.framed .live{left:6px;bottom:18px}
 .tile-p .visual .live{left:10px;bottom:10px;padding:4px 9px;font-size:12px}

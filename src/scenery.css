@@ -1,29 +1,13 @@
 /* =====================================================================
-   Scenery and shape: light on a curved horizon at the top, dusk at the end.
-   Loaded last, screen only, so the PDF CV is untouched.
+   Shape: the floating nav, rounder surfaces and phone fixes. Colours and scenes are in theme.css.
+   Screen only, so the PDF CV is untouched.
    ===================================================================== */
 @media screen{
-
-/* ---------- the opening scene ---------- */
-.horizon{position:relative;isolation:isolate;overflow:hidden;margin-top:-84px;padding:84px 0 0;background:var(--sky)}
-.scenery{position:absolute;inset:0;z-index:-1;pointer-events:none}
-/* the edge of the world; at night the sun is still just below it */
-.limb{position:absolute;inset:auto 0 0;height:100%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent)}
-.limb i{position:absolute;left:50%;top:calc(100% - 128px);width:max(260vw,1500px);aspect-ratio:1;border-radius:50%;transform:translateX(-50%);background:var(--bg);box-shadow:0 -1px 1px #FFE3D2,0 -3px 14px rgba(255,170,130,.85),0 -14px 60px rgba(255,130,95,.38),0 -50px 170px rgba(120,120,235,.26)}
-.horizon::after{content:"";position:absolute;inset:auto 0 0;height:40px;z-index:-1;background:linear-gradient(transparent,var(--bg))}
-
-/* a lagoon sphere behind the map with gold light on its edge */
-:root[data-theme] .limb{-webkit-mask-image:none;mask-image:none}
-:root[data-theme] .limb i{left:54%;top:-250px;width:max(1240px,50vw);transform:none;background:
-  radial-gradient(circle at 30% 84%,rgba(120,222,214,.42),transparent 40%),
-  radial-gradient(circle at 30% 20%,rgba(74,190,190,.55),transparent 42%),
-  linear-gradient(200deg,#07343D 10%,#0A5E69 52%,#0E8088);
-  box-shadow:inset 4px -1px 3px -1px #FFD27A,inset 16px -4px 34px -14px rgba(255,236,196,.75),0 0 0 1px rgba(245,165,36,.45),-10px 8px 80px rgba(245,165,36,.28)}
 
 /* ---------- nav: a floating glass bar ---------- */
 .nav,.nav.scrolled{top:12px;margin-top:12px;background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none}
 .nav .wrap{position:relative;width:calc(100% - 2*clamp(10px,3vw,42px));max-width:calc(var(--wrap) - 44px);height:60px;padding:0 11px 0 24px;border-radius:999px;border:1px solid transparent;transition:background-color .3s,box-shadow .3s,border-color .3s}
-.nav.scrolled .wrap{background:color-mix(in srgb,var(--surface) 82%,transparent);border-color:var(--glass-line);backdrop-filter:saturate(1.5) blur(16px);-webkit-backdrop-filter:saturate(1.5) blur(16px);box-shadow:0 16px 40px -24px rgba(8,14,40,.5)}
+.nav.scrolled .wrap{background:color-mix(in srgb,var(--surface) 82%,transparent);border-color:var(--glass-line);backdrop-filter:saturate(1.5) blur(16px);-webkit-backdrop-filter:saturate(1.5) blur(16px);box-shadow:0 16px 40px -24px rgba(42,13,22,.5)}
 .nav ul a{color:var(--ink-2)}
 .icon-btn,.hire,.btn,.copy{border-radius:999px}
 .icon-btn{background:var(--glass);border-color:var(--glass-line)}
@@ -37,7 +21,7 @@
 .graph-note,.win-body .graph-note{font-size:14px;color:var(--ink-2)}
 .hero .status{background:var(--glass)}
 .btn.primary:hover{transform:translateY(-2px)}
-.panel-win{border-radius:30px;box-shadow:0 50px 90px -50px rgba(16,28,68,.55)}
+.panel-win{border-radius:30px;box-shadow:0 50px 90px -50px rgba(42,13,22,.55)}
 .panel-win{background:color-mix(in srgb,var(--surface) 90%,transparent)}
 .glance .cell,.glance .cell + .cell{border-radius:22px;background:color-mix(in srgb,var(--surface) 88%,transparent)}
 
@@ -47,93 +31,20 @@
 .portrait img{border-radius:28px}
 .stage-list button{border-radius:14px}
 #experience,#skills{border-radius:clamp(28px,5vw,72px)}
-.manifesto{margin:0;background:linear-gradient(var(--bg),color-mix(in srgb,var(--sun) 15%,var(--bg)) 55%,var(--bg))}
-.manifesto::before{opacity:.5;-webkit-mask-image:linear-gradient(transparent,#000 35%,#000 65%,transparent);mask-image:linear-gradient(transparent,#000 35%,#000 65%,transparent)}
-
-/* ---------- the page ends at dusk ---------- */
-.contact,:root[data-theme="dark"] .contact{border:0;border-radius:clamp(28px,5vw,72px) clamp(28px,5vw,72px) 0 0;padding:112px 0 34px;color:#fff;isolation:isolate;background:linear-gradient(#16215A 0%,#33337F 38%,#6C4488 calc(100% - 330px),#D0687A calc(100% - 190px),#FF9C72 calc(100% - 110px))}
-.contact::before,.contact::after{display:none}
-.dusk{position:absolute;left:0;bottom:-1px;width:100%;height:max(330px,20.7vw);z-index:-1}
-.dusk .low-sun{fill:#FFD9A6}
-.dusk .back{fill:#5B3B77}
-.dusk .front{fill:#141C48}
-.contact-main{margin-bottom:300px}
-.contact .mono,.contact .mono .slash{color:#FFC9AC}
-.contact p{color:#D9DEF8}
-.copy{color:#fff;border-color:rgba(255,255,255,.34)}
-.foot{border-top:0;color:#B4BEE6}
-.foot a{color:#DCE2FA}
-.contact .email{border-bottom-color:#FF9C7C}
-.contact .email:hover{color:#FFD6C2}
-.contact .btn{color:#fff;border-color:rgba(255,255,255,.34)}
-.contact .btn:hover{border-color:#fff}
-.contact .btn.primary{background:#fff;color:#16215A}
-.contact .btn.primary:hover{background:#FFD6C2;color:#16215A}
-.contact :focus-visible{outline-color:#FFC9AC}
 }
 @media screen and (min-width:961px){.hero .panel-win{height:clamp(480px,calc(100svh - 350px),600px)}}
 @media screen and (max-width:980px){.card.flag .card-body{border-radius:28px 28px 0 0}}
-@media screen and (max-width:960px){
-  :root[data-theme] .limb i{left:auto;right:-130px;top:-215px;width:375px}
-}
-/* ---------- both modes: petrol, lagoon for actions, gold for light ---------- */
-@media screen{
-:root[data-theme="light"] .nav .wrap{background:rgba(255,255,255,.9);border-color:var(--glass-line);box-shadow:0 14px 34px -22px rgba(6,38,45,.45)}
-:root[data-theme="light"] :is(.panel-win,.stage,.fit){border-color:rgba(6,38,45,.1);box-shadow:0 2px 4px rgba(6,38,45,.05),0 24px 48px -20px rgba(6,38,45,.22),0 70px 110px -60px rgba(10,94,105,.5)}
-:root[data-theme="light"] :is(.card:not(.flag),.skill,.focus-card,.timeline .current .body,.glance .cell){background:#fff;border-color:rgba(6,38,45,.1);box-shadow:0 1px 2px rgba(6,38,45,.05),0 16px 32px -20px rgba(6,38,45,.24)}
-:root[data-theme="light"] .panel-win{background:#fff}
-:root[data-theme] .stage-wrap::before{background-color:rgba(10,128,136,.5);background-image:none;inset:14% 4% -4%;opacity:.22}
-:root[data-theme="light"] .stage-list{background:#F1F7F6}
-:root[data-theme] :is(.kicker,.sec-head .mono,.m-kicker){background:none;color:var(--label);-webkit-text-fill-color:currentColor}
-:root[data-theme] :is(.sec-head .mono .slash,.m-kicker .slash){color:inherit}
-/* the deep panels share one petrol, lit from a corner */
-:root[data-theme] :is(.fit-pick,.card.flag .compare,.manifesto){background:radial-gradient(80% 110% at 100% 0%,rgba(22,140,146,.85),transparent 70%),radial-gradient(70% 80% at 0% 100%,rgba(14,104,112,.6),transparent 72%),#062F38}
-:root[data-theme] .fit-pick{--ink:#fff;--ink-2:#D3E6E6;--muted:#D0E4E4;--surface:rgba(255,255,255,.14);--line:rgba(255,255,255,.16);--line-2:rgba(255,255,255,.34);--c-agents:#FF9E7A;--c-rag:#7ADCE0;--c-eval:#FFCB6B;--c-cv:#B5DE86;--c-robotics:#F5AEDA;--c-data:#B3BEFF;color:#fff}
-:root[data-theme="light"] .card.flag{box-shadow:0 1px 2px rgba(6,38,45,.05),0 50px 90px -56px rgba(6,60,70,.7)}
-:root[data-theme="light"] .card.flag .card-body{border-color:rgba(6,38,45,.1)}
-:root[data-theme] .card.flag .compare .note,:root[data-theme] .card.flag .bar-row .lbl,:root[data-theme] .card.flag .bar-row:not(:last-child) .lbl b{color:#C4DCDD}
-:root[data-theme] .card.flag .bar i{background:#8FB9BC}
-:root[data-theme] .card.flag .bar.good i{background:linear-gradient(90deg,#F5A524,#FFD27A)}
-:root[data-theme="light"] #skills{background:#F6F1E6}
-:root[data-theme="light"] .visual{background:radial-gradient(90% 90% at 88% 0%,color-mix(in srgb,var(--dot) 42%,transparent),transparent 76%),color-mix(in srgb,var(--dot) 14%,#fff)}
-:root[data-theme] .manifesto{--ink:#fff;--accent:#FFC765;--label:#FFC765;margin:44px clamp(12px,3vw,42px) 0;border-radius:clamp(28px,4vw,56px)}
-:root[data-theme] .manifesto::before{inset:auto -9% auto auto;top:42%;width:min(480px,33vw);aspect-ratio:1;border-radius:50%;opacity:1;-webkit-mask-image:none;mask-image:none;background:linear-gradient(200deg,#0A5E69,#0E8088 40%,#083F49);box-shadow:inset 3px 4px 3px -1px #FFD27A,inset 12px 16px 34px -14px rgba(255,236,196,.6),0 0 80px rgba(245,165,36,.22)}
-:root[data-theme] .portrait .shot::before{opacity:.34;background:linear-gradient(200deg,#0E8088,#F5A524)}
-:root[data-theme="light"] .btn:not(.primary):not(.contact .btn){background:#fff;border-color:rgba(6,38,45,.18);box-shadow:0 1px 2px rgba(6,38,45,.05)}
-:root[data-theme="light"] .btn:not(.primary):not(.contact .btn):hover{border-color:var(--ink)}
-:root[data-theme] main .btn.primary{color:#fff;background:linear-gradient(#0D7C88,#085C67);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 12px 24px -12px rgba(8,92,103,.8)}
-:root[data-theme] main .btn.primary:hover{color:#fff;background:linear-gradient(#0A6C78,#064A54)}
-/* the page ends over the water: petrol sky, pale dawn band, gold sun */
-:root[data-theme] .contact{background:linear-gradient(#062F38 0%,#0A4C57 45%,#126069 calc(100% - 330px),#8CC3B9 calc(100% - 215px),#FBDDA4 calc(100% - 140px),#FFC565 calc(100% - 100px))}
-:root[data-theme] .dusk .low-sun{fill:#FFF3D6}
-:root[data-theme] .dusk .back{fill:#2B7D80}
-:root[data-theme] .dusk .front{fill:#062F38}
-:root[data-theme] :is(.contact .mono,.contact .mono .slash){color:#FFC765}
-:root[data-theme] .contact p{color:#D6E8E8}
-:root[data-theme] .foot{color:#B3CDCE}
-:root[data-theme] .foot a{color:#DCEBEB}
-:root[data-theme] .contact .email{border-bottom-color:#F5A524}
-:root[data-theme] .contact .email:hover{color:#FFE0A3}
-:root[data-theme] .contact .btn.primary{background:#fff;color:#062F38;box-shadow:none}
-:root[data-theme] .contact .btn.primary:hover{background:#FFE0A3}
-}
 @media screen and (max-width:900px){
-  .nav ul.open{top:calc(100% + 8px);padding:8px 24px 12px;border:1px solid var(--glass-line);border-radius:28px;background:var(--surface);box-shadow:0 30px 60px -30px rgba(8,14,40,.6)}
+  .nav ul.open{top:calc(100% + 8px);padding:8px 24px 12px;border:1px solid var(--glass-line);border-radius:28px;background:var(--surface);box-shadow:0 30px 60px -30px rgba(42,13,22,.6)}
 }
 @media screen and (max-width:560px){
   .nav .wrap{height:56px;padding:0 9px 0 18px}
-  .contact-main{margin-bottom:0}
-  .contact,:root[data-theme="dark"] .contact{padding-bottom:26px;background:linear-gradient(#16215A 0%,#33337F 38%,#6C4488 calc(100% - 330px),#D0687A calc(100% - 220px),#FF9C72 calc(100% - 128px),#141C48 calc(100% - 128px))}
-  :root[data-theme] .contact{background:linear-gradient(#062F38 0%,#0A4C57 42%,#126069 calc(100% - 330px),#8CC3B9 calc(100% - 245px),#FBDDA4 calc(100% - 170px),#FFC565 calc(100% - 128px),#062F38 calc(100% - 128px))}
-  .dusk{height:47vw;bottom:127px}
-  .foot{margin-top:calc(47vw + 70px);padding-top:0;min-height:100px;align-content:center}
 }
 @media screen and (max-width:350px){
   .nav .wrap{padding:0 7px 0 14px;gap:8px}.nav-tools{gap:5px}.brand b{font-size:16px}.nav .icon-btn{min-width:34px;padding:0 8px}.hire{padding:0 11px;font-size:13px;white-space:nowrap}
 }
 /* phones */
 @media screen and (max-width:640px){
-  :root[data-theme] .manifesto::before{top:76%;right:-14%;width:56vw}
   :root[data-theme] .manifesto .m-text{font-size:min(7.1vw,40px)}
 }
 @media screen{.hire{white-space:nowrap}}
@@ -141,7 +52,7 @@
 @media screen and (max-width:900px){
   .nav ul.open{max-height:calc(100dvh - 96px);overflow-y:auto;overscroll-behavior:contain} /* a phone held sideways can scroll the menu */
 }
-@media screen and (min-width:561px) and (max-width:960px){.contact{padding-bottom:24px}.foot{padding-top:44px;align-items:center}.contact-main{margin-bottom:270px}}
+@media screen and (min-width:561px) and (max-width:960px){.foot{align-items:center}}
 @media (hover:none){
   .item:not(.open) h4 button::after{height:100%;max-height:none} /* the whole line opens a project */
   .brand,.foot a{padding:9px 0}

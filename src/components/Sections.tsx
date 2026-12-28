@@ -173,9 +173,9 @@ export function Contact() {
   const [copied, setCopied] = useState(false);
   return (
     <footer className="contact" id="contact">
-      <FooterScenery />
       <div className="wrap">
         <div className="contact-main">
+        <FooterScenery />
         <span className="mono"><span className="slash">//</span> 08 · Contact</span>
         <Reveal>
           <h2>Let’s build something you can trust.</h2>

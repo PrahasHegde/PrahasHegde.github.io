@@ -1,0 +1,99 @@
+/* =====================================================================
+   Theme: "Rosewood". Grainy wine gradients, quarter circles and a pill for the big moments
+   (hero, deep panels, contact); quiet ivory or plum-black everywhere else.
+   Colours are tokens in palette.css. Loaded late, screen only, so the PDF CV is untouched.
+   ===================================================================== */
+@media screen{
+
+/* ---------- the hero: always deep, so its text is always light ---------- */
+.horizon{position:relative;isolation:isolate;overflow:hidden;margin-top:-84px;padding-top:84px;border-radius:0 0 clamp(28px,4vw,56px) clamp(28px,4vw,56px);background:var(--grain),var(--wine);background-color:var(--deep)}
+.scenery{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.motif{display:block;overflow:visible}
+.scenery .motif{position:absolute;left:44%;bottom:0;height:min(72%,640px);width:auto}
+.scenery .pill{position:absolute;right:0;top:66%;width:21%;height:74px;border-radius:99px 0 0 99px;background:linear-gradient(90deg,var(--shape-1),var(--shape-2))}
+.horizon :is(.hero-copy,.glance){--ink:#FFFFFF;--ink-2:#F6E3E1;--muted:#F0D5D4;--label:#FBE3DF;--line:rgba(255,240,236,.2);--line-2:rgba(255,240,236,.36);color:#fff}
+:root[data-theme] .hero h1{width:fit-content;font-weight:600;line-height:.93;letter-spacing:-.05em;color:transparent;-webkit-text-fill-color:transparent;background:linear-gradient(100deg,#FFEFB5 5%,#FFF7E6 55%,#FBE1E1);-webkit-background-clip:text;background-clip:text;padding:0 .06em .1em 0;margin-bottom:16px}
+.hero .lede em{text-decoration-color:rgba(255,239,181,.6)}
+:root[data-theme] .hero .lk-rot{color:#FFE9A8}
+:root[data-theme] .hero .status{background:rgba(255,240,236,.12);border-color:var(--line-2);color:#fff}
+.hero-copy :focus-visible{outline-color:#FFEFB5}
+:root[data-theme] main .hero-copy .btn{color:#fff;background:rgba(255,240,236,.1);border-color:var(--line-2);box-shadow:none}
+:root[data-theme] main .hero-copy .btn:hover{background:rgba(255,240,236,.2);border-color:#fff}
+:root[data-theme] main .hero-copy .btn.primary{color:#4A0C1D;background:#FFF4DC;border-color:transparent}
+:root[data-theme] main .hero-copy .btn.primary:hover{color:#4A0C1D;background:#fff}
+:root[data-theme] .glance :is(.cell,.cell + .cell){background:color-mix(in srgb,var(--deep) 58%,transparent);border:1px solid var(--line);box-shadow:none;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+
+/* ---------- clean surfaces ---------- */
+:root[data-theme] .nav .wrap,:root[data-theme] .nav.scrolled .wrap{background:var(--glass);border-color:var(--glass-line);box-shadow:0 14px 34px -22px rgba(30,4,12,.6)}
+:root[data-theme] .panel-win{background:var(--surface);border-color:var(--glass-line);box-shadow:0 40px 80px -36px rgba(20,2,8,.75)}
+:root[data-theme] :is(.stage,.fit){border-color:var(--line);box-shadow:var(--lift)}
+:root[data-theme] :is(.card:not(.flag),.skill,.focus-card,.timeline .current .body,.tile:not(.t-big),.tile-p){background:var(--surface);border-color:var(--line);box-shadow:var(--shadow)}
+:root[data-theme] .stage-list{background:var(--bg-2)}
+:root[data-theme] :is(#experience,#skills){background:var(--bg-2);--muted:var(--ink-2)}
+:root[data-theme] .stage-wrap::before{background:var(--shape-1);inset:16% 5% -3%;opacity:.14}
+:root[data-theme] .visual{background:radial-gradient(90% 90% at 88% 0%,color-mix(in srgb,var(--dot) 34%,transparent),transparent 76%),color-mix(in srgb,var(--dot) 11%,var(--surface))}
+:root[data-theme="light"] main section .btn:not(.primary){background:#fff}
+:root[data-theme] main .btn.primary{color:var(--on-accent);background:var(--accent);box-shadow:0 12px 24px -14px var(--accent)}
+:root[data-theme] main .btn.primary:hover{color:var(--on-accent);background:var(--accent-ink)}
+
+/* section heads: a plain label instead of code-style type */
+:root[data-theme] :is(.kicker,.sec-head .mono,.m-kicker,.contact-main > .mono){font:600 15px/1.4 var(--body);letter-spacing:0;text-transform:none;background:none;color:var(--label);-webkit-text-fill-color:currentColor}
+:is(.sec-head,.m-kicker,.contact-main) .slash{display:none}
+.sec-head h2{margin-top:10px;font-weight:600;letter-spacing:-.042em}
+.sec-head h2,.contact h2{width:fit-content;max-width:100%;padding-bottom:.12em;margin-bottom:-.12em;color:transparent;background:var(--title);-webkit-background-clip:text;background-clip:text;text-wrap:balance}
+/* small labels and tags in the text face: quieter than code type */
+:root[data-theme] .mono{font-family:var(--body);font-weight:600;letter-spacing:.005em;text-transform:none}
+:root[data-theme] :is(.k,.kick,.t-k,.win-meta,.brand span).mono{font-size:13.5px}
+:root[data-theme] .tile-t .kick{font-size:12.5px}
+:root[data-theme] :is(.pj h4,.cmdk li span.g){font-family:var(--body);font-weight:600;font-size:13.5px;letter-spacing:0;text-transform:none}
+:root[data-theme] .stack li{font-family:var(--body);font-weight:500;font-size:13px;letter-spacing:0;border-radius:99px;padding:4px 12px}
+
+/* ---------- deep panels: the same grain, lit from a corner ---------- */
+:root[data-theme] :is(.fit-pick,.card.flag .compare,.manifesto,.t-big){background:var(--grain),var(--panel)}
+/* a cream hairline, like foil on a card */
+:root[data-theme] :is(.manifesto,.t-big,.card.flag .compare){box-shadow:inset 0 0 0 1px rgba(255,239,205,.2)}
+:root[data-theme] :is(.fit-pick,.t-big){--ink:#fff;--ink-2:#F6E3E1;--muted:#EFD3D2;color:#fff}
+:root[data-theme] .fit-pick{--surface:rgba(255,240,236,.13);--line:rgba(255,240,236,.18);--line-2:rgba(255,240,236,.34);--c-agents:#FFBE8F;--c-rag:#FFB3BC;--c-eval:#FFE39B;--c-cv:#C3E3A8;--c-robotics:#EBBCF0;--c-data:#C6CEFF}
+:root[data-theme] .card.flag{box-shadow:var(--lift)}
+:root[data-theme] .card.flag .card-body{background:var(--surface);border-color:var(--line)}
+:root[data-theme] :is(.card.flag .compare .note,.card.flag .bar-row .lbl,.card.flag .bar-row:not(:last-child) .lbl b){color:#F3D9D8}
+:root[data-theme] .card.flag .bar i{background:#D99AA2}
+:root[data-theme] .card.flag .bar.good i{background:linear-gradient(90deg,#FFE08A,#FFF4D2)}
+
+:root[data-theme] .manifesto{--ink:#fff;--accent:#FFE9A8;--label:#FBE3DF;--line-2:rgba(255,240,236,.3);margin:44px clamp(12px,3vw,42px) 0;border-radius:clamp(28px,4vw,56px)}
+.manifesto .m-text{font-weight:600}
+:root[data-theme] .manifesto::before{inset:auto 0 0 auto;width:min(360px,27vw);aspect-ratio:1;opacity:.8;border-radius:100% 0 0 0;background:radial-gradient(circle at 100% 100%,var(--deep) 0 50%,transparent 50.3%),linear-gradient(135deg,var(--shape-2),var(--shape-1) 75%)}
+:root[data-theme] .portrait .shot::before{opacity:.26;background:linear-gradient(200deg,var(--shape-1),var(--shape-2))}
+
+/* ---------- contact: the hero's bookend ---------- */
+:root[data-theme] .contact{position:relative;overflow:hidden;isolation:isolate;border:0;border-radius:clamp(28px,5vw,72px) clamp(28px,5vw,72px) 0 0;padding:112px 0 30px;color:#fff;--label:#FBE3DF;background:var(--grain),var(--wine-end);background-color:var(--deep)}
+.contact::before,.contact::after{display:none}
+.contact-main{position:relative;margin-bottom:0;padding-bottom:96px}
+.contact-main > :not(.motif){position:relative;z-index:1}
+.contact .motif{position:absolute;right:0;bottom:0;height:min(100%,430px);width:auto}
+.contact h2{font-weight:600;--title:linear-gradient(100deg,#FFEFB5 5%,#FFF7E6 50%,#FBE1E1);max-width:15ch;margin-bottom:16px}
+:root[data-theme] .contact p{color:#F6E3E1}
+:root[data-theme] .contact .email{border-bottom-color:#FFE9A8}
+:root[data-theme] .contact .email:hover{color:#FFE9A8}
+.contact .copy,:root[data-theme] .contact .btn{color:#fff;background:rgba(255,240,236,.1);border-color:rgba(255,240,236,.36);box-shadow:none}
+:root[data-theme] .contact .btn:hover{border-color:#fff}
+:root[data-theme] .contact .btn.primary{color:#4A0C1D;background:#FFF4DC;border-color:transparent}
+:root[data-theme] .contact .btn.primary:hover{color:#4A0C1D;background:#fff}
+.contact :focus-visible{outline-color:#FFEFB5}
+:root[data-theme] .foot{margin-top:0;padding-top:26px;border-top:1px solid rgba(255,240,236,.24);color:#EFD3D2}
+:root[data-theme] .foot a{color:#fff}
+}
+@media screen and (max-width:960px){
+  .horizon{background:var(--grain),var(--wine-end);background-color:var(--deep)} /* text spans the full width here, so less light */
+  .scenery .motif{left:auto;right:-60px;bottom:0;height:420px}
+  .scenery .pill{top:92px;width:110px;height:46px;opacity:.7}
+  .contact-main{padding-bottom:300px}
+  .contact .motif{height:250px}
+}
+@media screen and (max-width:560px){
+  .scenery .pill{display:none}
+  :root[data-theme] .manifesto::before{width:92px}
+  .contact-main{padding-bottom:250px}
+  .contact .motif{height:205px}
+}
+@media print{.motif{display:none}}

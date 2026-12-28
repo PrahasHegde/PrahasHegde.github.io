@@ -125,7 +125,7 @@ export function toggleTheme() {
   }
   const next = currentTheme() === 'dark' ? 'light' : 'dark';
   withTransition(() => document.documentElement.setAttribute('data-theme', next), 'theme');
-  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', next === 'dark' ? '#0B0B0D' : '#F1F7F6'));
+  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', next === 'dark' ? '#35091A' : '#6A162D'));
   try {
     localStorage.setItem('theme', next);
   } catch {

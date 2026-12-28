@@ -12,9 +12,10 @@ import './polish.css';
 import './scenery.css';
 import './numbers.css';
 import './dialog.css';
-import './night.css';
+import './layout.css';
 import './rail.css';
 import './graph.css';
+import './theme.css';
 import './cv.css';
 
 createRoot(document.getElementById('root')!).render(
