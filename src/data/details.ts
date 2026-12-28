@@ -13,6 +13,12 @@ export const details: Record<string, Details> = {
     'It can follow one enrolled person only, and waits instead of switching to a bystander.',
     'Speed changes are limited, and an old command counts as “stop”.',
   ] },
+  'p-selfdriving': { points: [
+    'The driving code can’t reach the simulator’s hidden data, and a test checks that.',
+    'Version 2 brakes hard about half as often as version 1, but it is not measurably safer.',
+    'The lane network scores 0.935 mean IoU in the unseen town, against 0.779 for a classical OpenCV method.',
+    'Simulation only. The video is replayed in HD, its pedestrian scene is staged, and its Munich landmarks were not in any test. Simulator and 3D assets: CARLA team (CC-BY).',
+  ] },
   'p-permrag': { points: [
     'Classification levels, roles and individual grants decide who can read what.',
     'Losing access to a document also hides older answers that were based on it.',

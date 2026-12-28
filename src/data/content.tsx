@@ -88,6 +88,27 @@ export const featured: Project[] = [
     photo: { src: '/assets/garmi-team.webp', alt: 'Prahas and four teammates standing around GARMI, a white two-armed robot with a screen for a face' },
   },
   {
+    id: 'p-selfdriving',
+    title: 'Self-driving car in CARLA',
+    kicker: 'Autonomous driving',
+    when: 'Dec 2026',
+    hue: 'robotics',
+    tags: ['robotics', 'cv'],
+    what: 'A simulated car that keeps its lane, stops at red lights and brakes for people, using one camera.',
+    body: [
+      'I built the whole chain: a dataset with automatic labels, a lane network, an object detector, distance and tracking, decisions, steering and speed control. Lanes, traffic and light colours come only from the camera. The route and the car’s own position and speed come from the simulator.',
+      'I trained and tuned it in one town, froze the code, then tested it on 50 new routes in another, in clear weather, rain and at night. Every run counts. It still had 4 collisions in 19.6 km, and I examined each failure using the video and the log.',
+    ],
+    metrics: [
+      { v: '48 of 50', l: 'unseen routes completed' },
+      { v: '43 of 50', l: 'completed with no collision or red-light violation' },
+    ],
+    stack: ['PyTorch', 'YOLO11n', 'LR-ASPP lane network', 'OpenCV', 'Pure Pursuit + PID', 'CARLA', 'pytest'],
+    links: [{ label: 'View code', href: 'https://github.com/PrahasHegde/Auto_car' }],
+    video: { src: '/assets/selfdriving-demo', label: 'The simulated car stops at a red light, keeps its lane, brakes for a pedestrian and follows a car at night, then the test results and two failures (no sound)', length: '54 sec', silent: true },
+    photo: { src: '/assets/selfdriving.webp', alt: 'View from the simulated car: its lane marked in green, with a red light and pedestrians boxed and labelled with their distance' },
+  },
+  {
     id: 'p-permrag',
     title: 'Permission-aware RAG',
     kicker: 'Enterprise RAG',
@@ -142,24 +163,6 @@ export const featured: Project[] = [
     stack: ['Nemotron 3 Ultra + Nano', 'Tool calling', 'FastAPI', 'SSE', 'React + TS', 'Tavily'],
     links: [{ label: 'Live demo', href: live('patchpilot-mu') }, { label: 'View code', href: 'https://github.com/PrahasHegde/Patch_Pilot' }],
   },
-  {
-    id: 'p-costrouter',
-    title: 'RAG Cost Router',
-    kicker: 'LLM infrastructure',
-    when: 'Dec 2026',
-    hue: 'rag',
-    tags: ['rag', 'eval'],
-    what: 'Uses the large model only when the small one isn\'t good enough.',
-    body: [
-      'Reuses confirmed earlier answers, sends simple questions to a small model, verifies the result and escalates when it falls short. On 500 SQuAD questions a learned verifier halved the cost and gave up 8 points of accuracy. The report shows that trade-off, with confidence intervals and what didn\'t work.',
-    ],
-    metrics: [
-      { v: '52%', l: 'of the cost of always using the large model' },
-      { v: '68%', l: 'correct, vs. 76% large-only and 61% small-only' },
-    ],
-    stack: ['Semantic cache', 'Learned verifier', 'Qdrant', 'FastAPI', 'Prometheus + Grafana', 'Docker'],
-    links: [{ label: 'View code', href: 'https://github.com/PrahasHegde/Cost_Router' }],
-  },
 ];
 
 export const tiebreakChart = {
@@ -175,6 +178,25 @@ const gh = (repo: string) => `https://github.com/PrahasHegde/${repo}`;
 
 /** All of these slide by in the "more projects" rows. */
 export const more: Project[] = [
+  {
+    id: 'p-costrouter',
+    title: 'RAG Cost Router',
+    kicker: 'LLM infrastructure',
+    when: 'Dec 2026',
+    hue: 'rag',
+    tags: ['rag', 'eval'],
+    line: 'Half the cost of the large model, with the trade-off measured',
+    what: 'Uses the large model only when the small one isn\'t good enough.',
+    body: [
+      'Reuses confirmed earlier answers, sends simple questions to a small model, verifies the result and escalates when it falls short. On 500 SQuAD questions a learned verifier halved the cost and gave up 8 points of accuracy. The report shows that trade-off, with confidence intervals and what didn\'t work.',
+    ],
+    metrics: [
+      { v: '52%', l: 'of the cost of always using the large model' },
+      { v: '68%', l: 'correct, vs. 76% large-only and 61% small-only' },
+    ],
+    stack: ['Semantic cache', 'Learned verifier', 'Qdrant', 'FastAPI', 'Prometheus + Grafana', 'Docker'],
+    links: [{ label: 'View code', href: 'https://github.com/PrahasHegde/Cost_Router' }],
+  },
   { id: 'p-football', title: 'Edge Football Analytics', kicker: 'Computer vision', when: 'Dec 2026', hue: 'cv', tags: ['cv', 'data'],
     line: 'Match video in, tactical analysis out, on a 4 GB laptop GPU',
     body: ['Detects and tracks every player and the ball, splits teams by kit colour and corrects for camera movement. A homography maps the video onto a real 105 × 68 m pitch, which gives true speeds, pass networks, pressing and space control. Without calibration, the dashboard labels its distances as estimates. A 15-second clip takes about a minute on an RTX 3050 Ti laptop.'],
@@ -321,7 +343,7 @@ export const fits: Fit[] = [
     proof: [
       { id: 'p-secure', label: 'Secure AI smart lock', text: 'Stereo depth on a Raspberry Pi 5, so a photo can’t unlock it' },
       { id: 'p-garmi', label: 'GARMI care robot', text: 'Face recognition, person following and emergency hand signs, running on TUM’s care robot' },
-      { id: 'p-drowsy', label: 'DrowsyGuard', text: 'Live: driver monitoring in the browser, about 1 ms per model on a laptop CPU' },
+      { id: 'p-selfdriving', label: 'Self-driving car in CARLA', text: 'One camera, from perception to control: 48 of 50 routes completed in an unseen town' },
       { id: 'x-next24', label: 'NEXT24Tech', text: 'Real-time lane detection on custom datasets, from preprocessing to evaluation' },
     ],
     stack: ['PyTorch', 'OpenCV', 'YOLO', 'ONNX Runtime', 'MediaPipe', 'ROS 2', 'Stereo vision', 'Grad-CAM'] },

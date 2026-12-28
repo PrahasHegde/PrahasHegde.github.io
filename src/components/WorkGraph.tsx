@@ -40,6 +40,7 @@ const LEAVES: { id: string; label: string; hubs: Hue[]; target: string; desc: st
   { id: 'pulse', label: 'Social Pulse', hubs: ['eval'], target: 'p-pulse', desc: 'Transformer ensemble, benchmarked on 12,284 tweets' },
   { id: 'garmi', label: 'GARMI robot', hubs: ['robotics', 'cv'], target: 'p-garmi', desc: 'Vision for a care robot: recognises people, follows them and acts on hand signs' },
   { id: 'hexapod', label: 'Hexapod', hubs: ['robotics', 'cv'], target: 'p-hexapod', desc: 'Six-legged rescue robot: object detection, plus movement with ROS' },
+  { id: 'selfdriving', label: 'Self-driving car', hubs: ['robotics', 'cv'], target: 'p-selfdriving', desc: 'One camera, 50 unseen routes in the CARLA simulator, 48 completed' },
   { id: 'air', label: 'AirTouchpad', hubs: ['cv'], target: 'p-airtouchpad', desc: 'Live: handwriting in the air, read by CNNs in your browser' },
   { id: 'secure', label: 'Secure AI lock', hubs: ['cv'], target: 'p-secure', desc: 'Stereo-vision anti-spoofing smart lock' },
   { id: 'drowsy', label: 'DrowsyGuard', hubs: ['cv'], target: 'p-drowsy', desc: 'Live: driver fatigue detection in the browser' },
