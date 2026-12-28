@@ -106,7 +106,7 @@ export const featured: Project[] = [
     stack: ['PyTorch', 'YOLO11n', 'LR-ASPP lane network', 'OpenCV', 'Pure Pursuit + PID', 'CARLA', 'pytest'],
     links: [{ label: 'View code', href: 'https://github.com/PrahasHegde/Auto_car' }],
     video: { src: '/assets/selfdriving-demo', label: 'The simulated car stops at a red light, keeps its lane, brakes for a pedestrian and follows a car at night, then the test results and two failures (no sound)', length: '54 sec', silent: true },
-    photo: { src: '/assets/selfdriving.webp', alt: 'View from the simulated car: its lane marked in green, with a red light and pedestrians boxed and labelled with their distance' },
+    photo: { src: '/assets/selfdriving.webp', alt: 'Illustrated cover: “One camera. Drives itself. 48 of 50 routes completed in simulation”, over a simulated Munich street at dusk with the lane glowing and a red light and pedestrians boxed' },
   },
   {
     id: 'p-permrag',
