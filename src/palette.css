@@ -12,28 +12,28 @@
 
 :root,
 :root[data-theme="light"] {
-  --bg: #FDFBF9;          /* ivory */
-  --bg-2: #F8F1EE;        /* blush */
-  --surface: #FFFFFF;
+  --bg: #F8ECE7;          /* blush cream */
+  --bg-2: #F1DDD8;        /* rose sand */
+  --surface: #FFFAF6;     /* ivory cards */
   --ink: #2A0D16;         /* deepest wine */
-  --ink-2: #573A43;
-  --muted: #755A62;
-  --line: #EDE1DE;
-  --line-2: #D3BEBC;
+  --ink-2: #54363F;
+  --muted: #6E505A;
+  --line: #E8D3CD;
+  --line-2: #CBABA8;
 
   --accent: #9B1B36;      /* wine: links and actions */
   --accent-ink: #7A1229;
-  --accent-soft: #F9E7E7;
+  --accent-soft: #F6DADB;
   --on-accent: #FFFFFF;
   --sun: #D9808C;         /* rose, the soft end of the accent */
   --label: #9B1B36;
-  --live: #0B7A55;
+  --live: #0A6F4D;
   --live-soft: rgba(11, 122, 85, .14);
 
-  --c-agents: #BF5518;
+  --c-agents: #B04A10;
   --c-rag: #A81E3C;
-  --c-eval: #8A6A0E;
-  --c-cv: #547A2B;
+  --c-eval: #7D5E08;
+  --c-cv: #4B6F24;
   --c-robotics: #8A3F92;
   --c-data: #4F5FB0;
 
@@ -46,9 +46,9 @@
 
   --title: linear-gradient(100deg, #2A0D16 20%, #8E1A34);
   --grad: linear-gradient(var(--accent), var(--accent));
-  --glass: rgba(255, 255, 255, .94);
+  --glass: rgba(255, 250, 246, .94);
   --glass-line: rgba(42, 13, 22, .1);
-  --shadow: 0 1px 2px rgba(42, 13, 22, .04), 0 14px 30px -22px rgba(42, 13, 22, .26);
+  --shadow: 0 1px 2px rgba(42, 13, 22, .04), 0 18px 34px -22px rgba(92, 20, 40, .34);
   --lift: 0 1px 2px rgba(42, 13, 22, .05), 0 40px 70px -44px rgba(74, 12, 29, .5);
   color-scheme: light;
 }

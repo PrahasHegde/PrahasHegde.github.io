@@ -32,7 +32,10 @@
 :root[data-theme] :is(#experience,#skills){background:var(--bg-2);--muted:var(--ink-2)}
 :root[data-theme] .stage-wrap::before{background:var(--shape-1);inset:16% 5% -3%;opacity:.14}
 :root[data-theme] .visual{background:radial-gradient(90% 90% at 88% 0%,color-mix(in srgb,var(--dot) 34%,transparent),transparent 76%),color-mix(in srgb,var(--dot) 11%,var(--surface))}
-:root[data-theme="light"] main section .btn:not(.primary){background:#fff}
+:root[data-theme="light"] main section .btn:not(.primary){background:var(--surface)}
+/* light mode: rose light drifts across the page, and the bands deepen towards one corner */
+:root[data-theme="light"] main{background:radial-gradient(60vw 620px at 100% 700px,rgba(222,140,150,.3),transparent) 0 700px/100% 2400px,radial-gradient(56vw 640px at 0% 1700px,rgba(240,190,150,.32),transparent) 0 700px/100% 2400px}
+:root[data-theme="light"] :is(#experience,#skills){background:radial-gradient(70% 90% at 100% 0%,#E9C0C0,transparent),radial-gradient(60% 80% at 0% 100%,#F6E0D0,transparent),var(--bg-2)}
 :root[data-theme] main .btn.primary{color:var(--on-accent);background:var(--accent);box-shadow:0 12px 24px -14px var(--accent)}
 :root[data-theme] main .btn.primary:hover{color:var(--on-accent);background:var(--accent-ink)}
 

@@ -8,11 +8,11 @@
   html:has(.pj[open]),html.searching{overflow:hidden}
   html:has(.pj[open]) body,html.searching body{padding-right:var(--sbw,0)} /* the scrollbar's width, so nothing shifts */
   .pj{width:min(1180px,calc(100vw - 48px));max-width:none;height:min(740px,calc(100dvh - 32px));max-height:none;margin:auto;padding:0;border:1px solid var(--line-2);border-radius:28px;background:var(--surface);color:var(--ink);overflow:auto;overscroll-behavior:contain;box-shadow:0 40px 100px -30px rgba(0,0,0,.6);animation:pj-in .24s cubic-bezier(.2,.8,.2,1)}
-  :root[data-theme="light"] .pj{background:#fff}
+  :root[data-theme="light"] .pj{background:var(--surface)}
   .pj::backdrop{background:rgba(8,8,10,.66);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);animation:pj-fade .2s}
   .pj-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0 40px;padding:32px 36px;align-items:start}
   .pj-x{position:sticky;top:16px;grid-column:1/-1;grid-row:1;justify-self:end;z-index:3;width:44px;height:44px;margin:-16px -16px -44px 0;display:grid;place-items:center;border:1px solid var(--line-2);border-radius:50%;background:var(--surface);color:var(--ink);cursor:pointer}
-  :root[data-theme="light"] .pj-x{background:#fff}
+  :root[data-theme="light"] .pj-x{background:var(--surface)}
   .pj-x:hover{border-color:var(--ink)}
   .pj-x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
   .pj-media,.pj-text{grid-row:2;min-width:0}
