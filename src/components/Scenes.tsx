@@ -197,16 +197,6 @@ const scenes: Record<string, ReactNode> = {
       <T x={102} y={268}>résumé</T><circle className="sc-hit" cx="244" cy="263" r="7" /><T x={258} y={268} a="start">has</T><circle className="sc-miss" cx="322" cy="263" r="7" /><T x={336} y={268} a="start">missing</T>
     </Scene>
   ),
-  'p-rivalsense': (
-    <Scene label="Two matching products compared side by side, with an uncertain match kept apart">
-      {[40, 178, 326].map((x, i) => <g key={x}>
-        <rect className={i < 2 ? 'sc-out' : 'sc-panel'} x={x} y="54" width="114" height="156" rx="13" strokeDasharray={i === 2 ? '6 6' : undefined} />
-        <rect className="sc-flat" x={x + 14} y="68" width="86" height="58" rx="8" /><circle className={i < 2 ? 'sc-joint' : 'sc-dot'} cx={x + 57} cy="97" r="14" />
-        <path className={i < 2 ? 'sc-text on' : 'sc-text'} d={`M${x + 16} 146H${x + 92}M${x + 16} 162H${x + 70}`} /><T x={x + 16} y={194} a="start" c="on">{i < 2 ? '€ · [1]' : '?'}</T>
-      </g>)}
-      <path className="sc-wire on" d="M154 132H178" /><T x={166} y={250} c="on">confirmed match</T><T x={383} y={250}>kept apart</T>
-    </Scene>
-  ),
   'p-sahi': (
     <Scene label="A large image cut into slices, with small objects found inside single slices">
       <rect className="sc-panel" x="40" y="36" width="400" height="216" rx="8" /><path className="sc-line" d="M140 36V252M240 36V252M340 36V252M40 108H440M40 180H440" strokeDasharray="6 7" />

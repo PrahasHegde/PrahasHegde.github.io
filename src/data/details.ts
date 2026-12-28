@@ -153,12 +153,6 @@ export const details: Record<string, Details> = {
     'Collects a company’s values, news and tech stack from the web.',
     'Exports a PDF report.',
   ] },
-  'p-rivalsense': { stack: ['React', 'FastAPI', 'Context.dev', 'Supabase'], points: [
-    'Ask about companies and markets, then open the source behind each claim.',
-    'Compares products only when their identity is confirmed and the currencies match.',
-    'A pricing simulator estimates gross profit from price, cost and units.',
-    'Saved answers keep their citations and the time they were retrieved.',
-  ] },
   'p-trainer': { stack: ['MediaPipe Pose', 'OpenCV', 'NumPy', 'Python'], metrics: [{ v: '30+', l: 'FPS on a CPU' }, { v: '33', l: 'body landmarks' }], points: [
     'The elbow angle comes from the shoulder, elbow and wrist positions.',
     'A rep counts only after a full move between “down” and “up”.',
