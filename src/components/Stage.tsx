@@ -92,16 +92,18 @@ export function Stage() {
           <div className="stage-list" role="group" aria-label="Choose an app" ref={list}>
             {demos.map((x, i) => (
               <button key={x.id} type="button" aria-pressed={i === sel} onClick={() => pick(i)}>
-                <span>{x.title}</span>
+                <span>{x.title}<em>{projectOf(x.id).kicker}</em></span>
                 {pings[x.id] === false && <small>offline</small>}
                 {tour && i === sel && <b className="stage-time" aria-hidden="true" onAnimationEnd={() => show((sel + 1) % n)} />}
               </button>
             ))}
           </div>
           <div className="stage-win" ref={win}>
+            <div className="stage-frame">
+            <div className="stage-bar" aria-hidden="true"><i /><i /><i /><span>{new URL(d.href).host}</span></div>
             <div className="stage-screen" ref={screen}>
               {shots.map((i) => (
-                <img key={demos[i].shot} src={demos[i].shot} srcSet={`${demos[i].shot.replace('.webp', '-720.webp')} 720w, ${demos[i].shot} 1200w`} sizes="(max-width:1300px) 94vw, 1240px"
+                <img key={demos[i].shot} src={demos[i].shot} srcSet={`${demos[i].shot.replace('.webp', '-720.webp')} 720w, ${demos[i].shot} 1200w${demos[i].small ? '' : `, ${demos[i].shot.replace('.webp', '-2400.webp')} 2400w`}`} sizes="(max-width:980px) 88vw, (max-width:1480px) 64vw, 960px"
                   className={i === sel ? 'now' : i === prev ? 'was' : 'next'} alt={i === sel ? `Screenshot of ${d.title}` : ''} width={1200} height={750} loading="lazy" decoding="async" />
               ))}
               {running && <>
@@ -109,6 +111,8 @@ export function Stage() {
                 <iframe key={d.id} src={d.href} title={`${d.title}, running live`} allow="camera; clipboard-write; fullscreen" className={ready ? 'ready' : ''} onLoad={() => setReady(true)} />
               </>}
             </div>
+            </div>
+          </div>
             <div className="stage-foot">
               <div className="stage-what">
                 <span className="kick mono">{p.kicker}</span>
@@ -126,7 +130,6 @@ export function Stage() {
                 </>}
               </div>
             </div>
-          </div>
         </Reveal>
         </div>
       </div>

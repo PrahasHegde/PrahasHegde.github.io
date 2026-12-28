@@ -297,7 +297,9 @@ export type Demo = { id: string; title: string; href: string; shot: string; tryT
   /** The app allows other sites to frame it, so it can run inside the page. */
   embed?: boolean;
   /** Set when visitors can't get in on their own. */
-  signIn?: boolean };
+  signIn?: boolean;
+  /** There is no -2400.webp version of the screenshot. */
+  small?: boolean };
 export const demos: Demo[] = [
   { id: 'p-footballkg', title: 'Football Graph', href: live('footballkg'), shot: '/demos/footballkg.webp', tryThis: 'ask how Pelé and Messi are connected', embed: true },
   { id: 'p-permrag', title: 'Permission RAG', href: live('permission-rag'), shot: '/demos/permrag.webp', tryThis: 'ask about salary bands as Alice from HR, then as Dave the intern' },
@@ -308,7 +310,7 @@ export const demos: Demo[] = [
   { id: 'p-vidsum', title: 'VidSum', href: live('ai-video-summarizer-nu'), shot: '/demos/vidsum.webp', tryThis: 'paste a talk you never finished', embed: true },
   { id: 'p-drowsy', title: 'DrowsyGuard', href: live('driver-drowsiness-detection-system-red'), shot: '/demos/drowsyguard.webp', tryThis: 'start a drive and fake a yawn' },
   { id: 'p-f1', title: 'APEX F1', href: live('f1-analytics-indol'), shot: '/demos/f1.webp', tryThis: 'compare two laps', embed: true },
-  { id: 'p-quillo', title: 'Quillo', href: live('quillo-rho'), shot: '/demos/quillo.webp', tryThis: 'upload a spreadsheet and open Analytics', signIn: true },
+  { id: 'p-quillo', title: 'Quillo', href: live('quillo-rho'), shot: '/demos/quillo.webp', tryThis: 'upload a spreadsheet and open Analytics', signIn: true, small: true },
 ];
 
 export const allProjects = [...featured, ...more];
