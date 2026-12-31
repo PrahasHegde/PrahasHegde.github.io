@@ -6,7 +6,7 @@ import { Reveal } from './Reveal';
 import { SectionHead } from './SectionHead';
 
 /** Counts up once, when it scrolls into view. Screen readers get the final value straight away. */
-function CountUp({ to, suffix = '' }: { to: number; suffix?: string }) {
+function CountUp({ to, prefix = '', suffix = '', decimals = 0 }: { to: number; prefix?: string; suffix?: string; decimals?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useSeen(ref, '-10%');
   const [v, setV] = useState(() => (prefersReducedMotion() ? to : 0));
@@ -16,16 +16,17 @@ function CountUp({ to, suffix = '' }: { to: number; suffix?: string }) {
     const t0 = performance.now();
     const tick = (t: number) => {
       const k = Math.min(1, Math.max(0, (t - t0) / 1400));
-      setV(Math.round(to * (1 - Math.pow(1 - k, 4))));
+      setV(k < 1 ? to * (1 - Math.pow(1 - k, 4)) : to);
       if (k < 1) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [inView, to]);
+  const show = (n: number) => prefix + n.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) + suffix;
   return (
     <span ref={ref} className="num">
-      <span className="sr-only">{to.toLocaleString('en-US')}{suffix}</span>
-      <span aria-hidden="true">{v.toLocaleString('en-US')}{suffix}</span>
+      <span className="sr-only">{show(to)}</span>
+      <span aria-hidden="true">{show(v)}</span>
     </span>
   );
 }
@@ -92,9 +93,9 @@ export function Numbers() {
             <CountUp to={demos.length} />
             <span className="t-l">apps live right now. Go on, try to break one.</span>
           </Tile>
-          <Tile i={6} to="p-trainer" kicker="Pose tracking">
-            <CountUp to={30} suffix="+" />
-            <span className="t-l">FPS on a CPU. No GPUs were harmed.</span>
+          <Tile i={6} to="p-gpt" kicker="GPT from scratch">
+            <CountUp to={6.41} prefix="$" decimals={2} />
+            <span className="t-l">of cloud GPU time to train a 110M-parameter model and teach it to chat</span>
           </Tile>
           <Tile i={7} to="experience" kicker="Internships" className="t-wide">
             <CountUp to={experience.length} />
