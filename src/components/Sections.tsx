@@ -1,5 +1,5 @@
 import { about, experience, interests, profile, skills } from '../data/content';
-import { CV_FILE, copyEmail, copySummary, dot, mailto, showWork } from '../lib/ui';
+import { CV_FILE, copyEmail, copySummary, dot, mailto, showArea } from '../lib/ui';
 import { Arrow, interestIcon } from './Icons';
 import { Reveal } from './Reveal';
 import { FooterScenery } from './Scenery';
@@ -52,7 +52,7 @@ export function Skills() {
 }
 
 /** Small illustrations for the three focus cards: a graph, a claim being checked, a detection box. */
-function FocusArt({ tag }: { tag: 'data' | 'agents' | 'cv' }) {
+export function FocusArt({ tag }: { tag: 'data' | 'agents' | 'cv' }) {
   return (
     <svg className="focus-art" viewBox="0 0 320 120" aria-hidden="true">
       {tag === 'data' && (
@@ -129,7 +129,7 @@ export function About() {
                 <FocusArt tag={f.tag} />
                 <h4>{f.title}</h4>
                 <p>{f.text}</p>
-                <button type="button" onClick={() => showWork(f.tag)}>{f.link}<Arrow /></button>
+                <button type="button" aria-haspopup="dialog" onClick={() => showArea(f.tag)}>{f.link}<Arrow /></button>
               </Reveal>
             ))}
           </div>

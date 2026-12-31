@@ -426,6 +426,8 @@ export const skills: { title: string; hue: Hue; items: string[] }[] = [
   { title: 'Engineering', hue: 'eval', items: ['Python, SQL, C++', 'FastAPI, PostgreSQL', 'React and TypeScript', 'Docker, AWS, Linux', 'ROS 2', 'Palantir Foundry', 'Git and CI/CD'] },
 ];
 
+export type Focus = { tag: 'data' | 'agents' | 'cv'; title: string; link: string; text: string; area: string; groups: { tag: Tag; title?: string }[] };
+
 export const about = {
   lead: 'I enjoy turning good ideas into AI that people can rely on.',
   paragraphs: [
@@ -434,14 +436,18 @@ export const about = {
     'I learn best by building. That has led to a care robot that follows people, an agent that helps with unfair letters and a map of 150 years of football. Several of my projects were team efforts, and those are often the most fun. If you’re working on something interesting, I’d love to hear about it.',
   ],
   focusTitle: "Three things I'll happily talk about for too long",
+  // Each card opens a pop-up with the projects of its `groups`. A project appears once, in the first group it matches.
   focus: [
     { tag: 'data', title: 'Knowledge graphs', link: 'See the graph projects',
+      area: 'Graphs, data and machine learning', groups: [{ tag: 'data' }],
       text: "I studied electronics, where the problem was usually a loose connection. Then I moved to data, and it's still usually a loose connection." },
-    { tag: 'agents', title: 'LLMs and agents', link: 'See the agent projects',
+    { tag: 'agents', title: 'LLMs and agents', link: 'See the LLM projects',
+      area: 'LLMs and agents', groups: [{ tag: 'agents', title: 'Agents' }, { tag: 'rag', title: 'RAG and retrieval' }, { tag: 'eval', title: 'Evals and training' }],
       text: 'That friend with an answer for everything and a source for nothing. I love them. I also check their homework, with tools, citations and evals.' },
     { tag: 'cv', title: 'Computer vision', link: 'See the vision projects',
+      area: 'Computer vision', groups: [{ tag: 'robotics', title: 'Robots and driving' }, { tag: 'cv', title: 'Seeing and understanding' }],
       text: "I built a smart lock that won't open for a photo of you, however good the photo. It has trust issues too. I've never been prouder." },
-  ] as { tag: 'data' | 'agents' | 'cv'; title: string; link: string; text: string }[],
+  ] as Focus[],
   education: [
     { degree: 'MSc Artificial Intelligence', school: 'Technical University of Applied Sciences Würzburg-Schweinfurt (THWS)', year: '2025 – present' },
     { degree: 'BTech Electronics and Computer Engineering', school: 'Goa College of Engineering', year: '2024' },

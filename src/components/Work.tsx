@@ -2,13 +2,14 @@ import { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { useSeen } from '../lib/motion';
 import { copyProjectLink, dot, ext, projectUrl, withTransition } from '../lib/ui';
-import { allProjects, demos, featured, filters, more, gptChart, tiebreakChart, type Filter, type Project } from '../data/content';
+import { about, allProjects, demos, featured, filters, more, gptChart, tiebreakChart, type Filter, type Focus, type Project } from '../data/content';
 import { details } from '../data/details';
 import { Arrow } from './Icons';
 import { Diagram } from './Diagrams';
 import { Rail } from './Rail';
 import { takeTurns } from '../lib/order';
 import { SectionHead } from './SectionHead';
+import { FocusArt } from './Sections';
 import { TryThis } from './TryThis';
 
 const demoOf = (p: Project) => demos.find((d) => d.id === p.id);
@@ -124,9 +125,9 @@ function Card({ p, onOpen }: { p: Project; onOpen: () => void }) {
 }
 
 /** Everything else: a small picture in a sliding row, opens the same pop-up. */
-function Tile({ p, onOpen }: { p: Project; onOpen: () => void }) {
+function Tile({ p, onOpen, copy }: { p: Project; onOpen: () => void; /** Shown a second time, in a pop-up: no id. */ copy?: boolean }) {
   return (
-    <li id={p.id} className="tile-p" style={dot(p.hue)}>
+    <li id={copy ? undefined : p.id} className="tile-p" style={dot(p.hue)}>
       <Visual p={p} sizes="300px" />
       <div className="tile-t">
         <span className="kick mono">{p.kicker}</span>
@@ -143,6 +144,51 @@ const RAILS = [
   { title: 'Computer vision and robotics', items: takeTurns(more.filter(vision), 'vision') },
 ];
 
+/** Opens the dialog. The scrollbar's width is only measured when no other pop-up has hidden it already. */
+function openModal(d: HTMLDialogElement | null) {
+  if (!d || d.open) return;
+  const root = document.documentElement;
+  if (!document.querySelector('.pj[open]')) root.style.setProperty('--sbw', `${window.innerWidth - root.clientWidth}px`);
+  d.showModal();
+}
+const Close = ({ onClick }: { onClick: () => void }) => (
+  <button type="button" className="pj-x" aria-label="Close" onClick={onClick}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+);
+
+/** Every project of one focus card. A project opens on top, so closing it leads back here. */
+function AreaDialog({ f, onOpen, onClose }: { f: Focus; onOpen: (p: Project) => void; onClose: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => openModal(ref.current), []);
+  const close = () => ref.current?.close();
+  const groups = f.groups.map((g, i) => ({
+    ...g, items: allProjects.filter((p) => p.tags.includes(g.tag) && !f.groups.slice(0, i).some((x) => p.tags.includes(x.tag))),
+  }));
+  const all = groups.flatMap((g) => g.items);
+  const live = all.filter(demoOf).length;
+  return (
+    <dialog ref={ref} className="pj area" style={dot(f.tag)} aria-labelledby="area-title" onClose={onClose}
+      onClick={(e) => e.target === e.currentTarget && close()} onKeyDown={(e) => e.stopPropagation()}>
+      <Close onClick={close} />
+      <header className="area-head">
+        <div>
+          <h3 id="area-title">{f.area}</h3>
+          <p>{f.text}</p>
+          <span className="area-n">{all.length} projects{live > 0 && <><i />{live} live</>}</span>
+        </div>
+        <FocusArt tag={f.tag} />
+      </header>
+      <div className="area-body">
+        {groups.map((g) => (
+          <div key={g.tag} role="group" aria-label={g.title ?? f.area}>
+            {g.title && <h4 className="area-t">{g.title}<span>{g.items.length}</span></h4>}
+            <ul role="list">{g.items.map((p) => <Tile key={p.id} p={p} copy onOpen={() => onOpen(p)} />)}</ul>
+          </div>
+        ))}
+      </div>
+    </dialog>
+  );
+}
+
 /** The whole project in a pop-up: picture, text, numbers, stack and links. Esc, the backdrop and the button close it. */
 /** Says so itself: the site's toast would sit behind the pop-up. */
 function CopyLink({ p }: { p: Project }) {
@@ -153,11 +199,7 @@ function CopyLink({ p }: { p: Project }) {
 function ProjectDialog({ p, onClose }: { p: Project; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
-    const root = document.documentElement;
-    if (!ref.current?.open) {
-      root.style.setProperty('--sbw', `${window.innerWidth - root.clientWidth}px`);
-      ref.current?.showModal();
-    }
+    openModal(ref.current);
     ref.current?.scrollTo(0, 0);
   }, [p]);
   // On a low window the content scales down a little, so the whole project shows without scrolling. Phones, also held sideways, scroll as usual.
@@ -185,7 +227,7 @@ function ProjectDialog({ p, onClose }: { p: Project; onClose: () => void }) {
       onClick={(e) => e.target === e.currentTarget && close()}
       onKeyDown={(e) => e.stopPropagation() /* the site search would open behind the pop-up */}>
       <div className="pj-in">
-        <button type="button" className="pj-x" aria-label="Close" onClick={close}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+        <Close onClick={close} />
         <div className="pj-media">
           {p.id === 'p-tiebreak' ? <Compare /> : <Visual p={p} link sizes="(max-width:860px) 94vw, 540px" />}
           {full.stack && <><h4>Built with</h4><Stack p={full} /></>}
@@ -209,6 +251,12 @@ export function Work() {
   const [filter, setFilter] = useState<Filter>('all');
   // ?project=garmi opens that project, so it can be linked from an application
   const [shown, setShown] = useState<Project | null>(() => allProjects.find((p) => p.id === `p-${new URLSearchParams(location.search).get('project')}`) ?? null);
+  const [area, setArea] = useState<Focus | null>(null);
+  useEffect(() => {
+    const on = (e: Event) => setArea(about.focus.find((f) => f.tag === (e as CustomEvent<string>).detail) ?? null);
+    window.addEventListener('portfolio:area', on);
+    return () => window.removeEventListener('portfolio:area', on);
+  }, []);
   useEffect(() => {
     const u = new URL(location.href);
     if (shown) u.searchParams.set('project', shown.id.slice(2)); else u.searchParams.delete('project');
@@ -260,6 +308,7 @@ export function Work() {
           {RAILS.map((r) => <Rail key={r.title} title={r.title} count={r.items.length}>{r.items.map((p) => <Tile key={p.id} p={p} onOpen={() => setShown(p)} />)}</Rail>)}
         </div>
       )}
+      {area && <AreaDialog f={area} onOpen={setShown} onClose={() => setArea(null)} />}
       {shown && <ProjectDialog p={shown} onClose={() => setShown(null)} />}
     </section>
   );

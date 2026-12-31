@@ -56,3 +56,58 @@
   .pj-text{grid-row:auto;padding:6px 6px 0 0}
   .pj-more{grid-row:auto}
 }
+
+/* All projects of one focus card (AreaDialog in Work.tsx): a deep header, then quiet rows of tiles. */
+@media screen{
+  .focus-card{position:relative}
+  .focus-card button::after{content:"";position:absolute;inset:0;border-radius:inherit}
+  .focus-card:has(button:focus-visible){outline:2px solid var(--accent);outline-offset:3px}
+  .focus-card button:focus-visible{outline:none}
+  .focus-card:hover button svg{transform:translate(2px,-2px)}
+
+  :root[data-theme] .pj.area{height:fit-content;max-height:calc(100dvh - 48px);background:var(--bg);scrollbar-width:thin;scrollbar-color:var(--line-2) transparent}
+  .area .pj-x{position:sticky;float:right;top:20px;margin:20px 20px -64px 0}
+  .area-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);align-items:center;gap:40px;padding:44px 88px 40px 44px;color:#fff;background:var(--grain),var(--panel);background-color:var(--deep)}
+  .area-head h3{margin:0 0 12px;font-family:var(--display);font-weight:600;font-size:clamp(30px,3.6vw,46px);line-height:1.04;letter-spacing:-.04em;color:#FFEFB5;text-wrap:balance}
+  .area-head p{margin:0;max-width:50ch;font-size:17px;line-height:1.5;color:#F6E3E1;text-wrap:pretty}
+  .area-n{display:flex;align-items:center;gap:8px;margin-top:20px;font-size:14.5px;font-weight:600;color:#fff}
+  .area-n i{width:7px;height:7px;margin-left:10px;border-radius:50%;background:#4ADE80}
+  .area-head .focus-art{--dot:#FFE3A3;--surface:#5A1226;--ink:#fff;width:100%;margin:0;padding:0;background:none}
+  .area-body{display:grid;gap:36px;padding:32px 44px 44px}
+  :root[data-theme] .pj.area .area-body .area-t{display:flex;align-items:baseline;gap:9px;margin:0 0 16px;font:700 21px/1.2 var(--display);letter-spacing:-.02em;color:var(--ink)}
+  .area-t > span{font:500 14px var(--body);letter-spacing:0;color:var(--muted)}
+  :root[data-theme] .pj.area .tile-t h4{margin:0 0 4px;font:700 17.5px/1.2 var(--display);letter-spacing:-.015em;color:var(--ink)}
+  .area-body ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:0;padding:0;list-style:none}
+  .area-body .tile-p{width:auto;animation:area-in .45s cubic-bezier(.2,.8,.2,1) backwards}
+  .area-body .tile-p:nth-child(4n+2){animation-delay:.04s}
+  .area-body .tile-p:nth-child(4n+3){animation-delay:.08s}
+  .area-body .tile-p:nth-child(4n){animation-delay:.12s}
+  .area-body .tile-p:hover{transform:translateY(-4px)}
+  .scene .tb{fill:var(--surface);font-weight:700}
+  @keyframes area-in{from{opacity:0;transform:translateY(12px)}}
+}
+@media screen and (max-width:1120px){.area-body ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media screen and (max-width:980px){
+  .area-body ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .area-head{grid-template-columns:minmax(0,1fr);padding:36px 84px 32px 32px}
+  .area-head .focus-art{display:none}
+  .area-body{padding:28px 32px 36px}
+}
+@media (prefers-reduced-motion:reduce){.area-body .tile-p{animation:none}.area-body .tile-p:hover{transform:none}}
+/* phones: small picture on the left, text on the right */
+@media screen and (max-width:640px){
+  .focus-card .focus-art{height:112px}
+  :root[data-theme] .pj.area{max-height:calc(100dvh - 20px)}
+  .area .pj-x{top:12px;margin:12px 12px -56px 0}
+  .area-head{padding:28px 20px 24px}
+  .area-head h3{padding-right:48px}
+  .area-head p{font-size:16px}
+  .area-n{margin-top:14px}
+  .area-body{gap:28px;padding:22px 14px 24px}
+  .area-body ul{grid-template-columns:minmax(0,1fr);gap:10px}
+  .area-body .tile-p{flex-direction:row;align-items:stretch;border-radius:18px}
+  .area-body .tile-p .visual{flex:none;width:116px;aspect-ratio:auto;min-height:104px}
+  .area-body .tile-p .visual .diagram{padding:4px}
+  .area-body .tile-p .visual .live{display:none}
+  .area-body .tile-t{flex:1;min-width:0;align-self:center;padding:12px 14px}
+}

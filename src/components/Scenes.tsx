@@ -54,6 +54,23 @@ const scenes: Record<string, ReactNode> = {
       <T x={150} y={200} c="on">small model</T><T x={250} y={226}>verifier</T><T x={396} y={32} c="on">answer</T><T x={396} y={274} c="on">large model</T><T x={300} y={72}>good</T><T x={304} y={252}>weak</T>
     </Scene>
   ),
+  'p-tiebreak': (
+    <Scene label="The same group table ranked twice: with the outdated rules the order is wrong, with the 2026 rules it is right">
+      {[{ x: 48, t: 'old rules', rows: ['B', 'A', 'C'], ok: false }, { x: 256, t: '2026 rules', rows: ['A', 'B', 'C'], ok: true }].map(({ x, t, rows, ok }) => (
+        <g key={t} transform={`translate(${x},0)`}>
+          <rect className={ok ? 'sc-out' : 'sc-panel'} y="52" width="176" height="176" rx="16" />
+          {rows.map((r, i) => (
+            <g key={r}>
+              <T x={26} y={94 + i * 50}>{i + 1}</T><circle className={ok ? 'sc-hit' : 'sc-dot'} cx="56" cy={89 + i * 50} r="15" />
+              <T x={56} y={94 + i * 50} c="tb">{r}</T><path className={ok ? 'sc-text on' : 'sc-text'} d={`M86 ${89 + i * 50}H${150 - i * 14}`} />
+            </g>
+          ))}
+          <g className={ok ? 'sc-yes' : 'sc-no'} transform="translate(170,56)"><circle r="16" /><path d={ok ? 'M-7 0l5 6 9-11' : 'M-5-5 5 5M5-5-5 5'} /></g>
+          <T x={88} y={262} c={ok ? 'on' : ''}>{t}</T>
+        </g>
+      ))}
+    </Scene>
+  ),
   'p-gpt': (
     <Scene label="Text is split into tokens, passes through a stack of transformer blocks, and the model predicts the next token">
       {['The', 'cat', 'sat', 'on'].map((t, i) => (

@@ -40,6 +40,9 @@ export function showWork(tag: Filter) {
   jump('work');
 }
 
+/** Open the pop-up with every project of one focus card. */
+export const showArea = (tag: Hue) => window.dispatchEvent(new CustomEvent('portfolio:area', { detail: tag }));
+
 export function toast(message: string) {
   window.dispatchEvent(new CustomEvent('portfolio:toast', { detail: message }));
 }
