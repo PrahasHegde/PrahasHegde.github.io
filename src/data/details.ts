@@ -7,6 +7,12 @@ export const details: Record<string, Details> = {
     'On 8 of the 19 tasks, none of the 128 answers from memory was correct. With the rule text, 119 of 128 were.',
     'Small 7–8B models fail either way (5–11%), because they can’t reliably build the table.',
   ] },
+  'p-gpt': { points: [
+    'Twelve ablation runs on a laptop picked the design: the GPT-2 recipe was worse than RoPE, RMSNorm and SwiGLU by 0.035 validation loss, about 15 times the seed noise.',
+    'The Rust tokenizer gives the same output as the Python version and runs 23.7 times faster than it does without a cache.',
+    'Interrupted training resumes bit for bit, and a dollar cap inside the trainer stops a run that costs too much.',
+    'Testing every step on a 4 GB laptop first caught 9 bugs before they could cost GPU time. 121 tests run in CI.',
+  ] },
   'p-garmi': { points: [
     'Names are a majority vote over recent frames, so labels don’t flicker.',
     'A gesture only counts once it is held, so a stray hand never triggers an alert.',

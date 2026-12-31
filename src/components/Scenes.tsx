@@ -54,6 +54,26 @@ const scenes: Record<string, ReactNode> = {
       <T x={150} y={200} c="on">small model</T><T x={250} y={226}>verifier</T><T x={396} y={32} c="on">answer</T><T x={396} y={274} c="on">large model</T><T x={300} y={72}>good</T><T x={304} y={252}>weak</T>
     </Scene>
   ),
+  'p-gpt': (
+    <Scene label="Text is split into tokens, passes through a stack of transformer blocks, and the model predicts the next token">
+      {['The', 'cat', 'sat', 'on'].map((t, i) => (
+        <g key={t}>
+          <rect className="sc-panel" x="38" y={66 + i * 44} width="76" height="34" rx="10" /><T x={76} y={88 + i * 44} c="on">{t}</T>
+          <path className="sc-wire" d={`M114 ${83 + i * 44}C146 ${83 + i * 44} 142 150 172 150`} />
+        </g>
+      ))}
+      {[0, 1, 2, 3, 4].map((i) => <rect key={i} className={i === 4 ? 'sc-out' : 'sc-panel'} x={172 + i * 12} y={92 - i * 6} width="78" height="128" rx="14" />)}
+      <path className="sc-text on" d="M238 98H280M238 122H272M238 146H280M238 170H266" />
+      <path className="sc-dots good" d="M298 150H340" />
+      {[['mat', 78], ['sofa', 44], ['roof', 26], ['moon', 10]].map(([t, w], i) => (
+        <g key={t}>
+          <T x={350} y={88 + i * 44} a="start" c={i ? '' : 'on'}>{t}</T>
+          <rect className={i ? 'sc-fill dim' : 'sc-fill'} x="350" y={94 + i * 44} width={w} height="8" rx="4" />
+        </g>
+      ))}
+      <T x={76} y={266}>tokens</T><T x={235} y={266}>transformer</T><T x={390} y={266}>next token</T>
+    </Scene>
+  ),
   'p-grpo': (
     <Scene label="A model samples several answers, each one is scored for format, reasoning and correctness, and the best ones update the model">
       <circle className="sc-orb" cx="78" cy="150" r="42" /><T x={78} y={155} c="on">Gemma 2B</T>

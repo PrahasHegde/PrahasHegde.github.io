@@ -36,6 +36,7 @@ const LEAVES: { id: string; label: string; hubs: Hue[]; target: string; desc: st
   { id: 'money', label: 'MoneyWise', hubs: ['agents'], target: 'p-moneywise', desc: 'Tool-calling agent over your own transactions' },
   { id: 'patch', label: 'PatchPilot', hubs: ['agents', 'eval'], target: 'p-patchpilot', desc: 'Planner + coder agents, verified by independent pytest runs' },
   { id: 'grpo', label: 'Gemma GRPO', hubs: ['eval'], target: 'p-grpo', desc: 'Post-training a 2B model to reason: 55% vs 25% baseline' },
+  { id: 'gpt', label: 'GPT from scratch', hubs: ['eval'], target: 'p-gpt', desc: 'A 110M-parameter model, from tokenizer to chat, for $6.41 of cloud GPU time' },
   { id: 'tiebreak', label: 'Tiebreak eval', hubs: ['eval'], target: 'p-tiebreak', desc: '8 models, 684 graded answers: 43% from memory, 91% with the rules' },
   { id: 'pulse', label: 'Social Pulse', hubs: ['eval'], target: 'p-pulse', desc: 'Transformer ensemble, benchmarked on 12,284 tweets' },
   { id: 'garmi', label: 'GARMI robot', hubs: ['robotics', 'cv'], target: 'p-garmi', desc: 'Vision for a care robot: recognises people, follows them and acts on hand signs' },

@@ -70,6 +70,28 @@ export const featured: Project[] = [
     ],
   },
   {
+    id: 'p-gpt',
+    title: 'GPT from scratch',
+    kicker: 'LLM pretraining',
+    when: 'Dec 2026',
+    hue: 'eval',
+    tags: ['eval'],
+    what: 'A 110M-parameter language model, from tokenizer to chat, for $6.41 of cloud GPU time.',
+    body: [
+      'I wrote every stage in PyTorch, without Hugging Face transformers: a byte-level BPE tokenizer with a Rust encoder, the transformer, the training loop, the evaluation and the chat fine-tuning. The main run trained on 2.5 billion tokens of FineWeb-Edu in 3.27 hours on one A100.',
+      'Scored with the same code on the same web text, it comes within 0.6% of OpenAI’s GPT-2 124M in bits per byte, with 11% fewer parameters. GPT-2 still leads on HellaSwag, 0.297 to 0.278. Six minutes of fine-tuning taught it to answer like an assistant, but not to be reliable: it once called the Sun the largest planet.',
+    ],
+    metrics: [
+      { v: '$6.41', l: 'total cloud cost, of a $50 budget' },
+      { v: '0.6%', l: 'behind GPT-2 124M in bits per byte (1.037 vs 1.031)' },
+    ],
+    stack: ['PyTorch', 'Rust + PyO3', 'BPE tokenizer', 'RoPE + SwiGLU', 'torch.compile', 'SFT', 'Gradio', 'pytest'],
+    links: [
+      { label: 'View code', href: 'https://github.com/PrahasHegde/LLM' },
+      { label: 'Get the model', href: 'https://huggingface.co/prahasH10/gpt2-124m-chat' },
+    ],
+  },
+  {
     id: 'p-garmi',
     title: 'GARMI care robot',
     kicker: 'Robotics + computer vision',
@@ -149,20 +171,6 @@ export const featured: Project[] = [
     ],
     links: [{ label: 'Live demo', href: live('footballkg') }, { label: 'View code', href: 'https://github.com/PrahasHegde/Football_KG' }],
   },
-  {
-    id: 'p-patchpilot',
-    title: 'PatchPilot',
-    kicker: 'Coding agents',
-    when: '2026',
-    hue: 'agents',
-    tags: ['agents'],
-    what: 'Plain-language task in, planned and independently tested Python project out.',
-    body: [
-      'A planner model structures the work, a coding agent writes files and runs tests through a tool loop, and the backend re-runs pytest itself before it reports success. Failures go back to the agent within a bounded turn budget. Imported projects are sandboxed per run, with ZIP checks against unsafe paths and symlinks.',
-    ],
-    stack: ['Nemotron 3 Ultra + Nano', 'Tool calling', 'FastAPI', 'SSE', 'React + TS', 'Tavily'],
-    links: [{ label: 'Live demo', href: live('patchpilot-mu') }, { label: 'View code', href: 'https://github.com/PrahasHegde/Patch_Pilot' }],
-  },
 ];
 
 export const tiebreakChart = {
@@ -178,6 +186,21 @@ const gh = (repo: string) => `https://github.com/PrahasHegde/${repo}`;
 
 /** All of these slide by in the "more projects" rows. */
 export const more: Project[] = [
+  {
+    id: 'p-patchpilot',
+    title: 'PatchPilot',
+    kicker: 'Coding agents',
+    when: '2026',
+    hue: 'agents',
+    tags: ['agents'],
+    line: 'Coding agents whose work is re-tested before it counts',
+    what: 'Plain-language task in, planned and independently tested Python project out.',
+    body: [
+      'A planner model structures the work, a coding agent writes files and runs tests through a tool loop, and the backend re-runs pytest itself before it reports success. Failures go back to the agent within a bounded turn budget. Imported projects are sandboxed per run, with ZIP checks against unsafe paths and symlinks.',
+    ],
+    stack: ['Nemotron 3 Ultra + Nano', 'Tool calling', 'FastAPI', 'SSE', 'React + TS', 'Tavily'],
+    links: [{ label: 'Live demo', href: live('patchpilot-mu') }, { label: 'View code', href: 'https://github.com/PrahasHegde/Patch_Pilot' }],
+  },
   {
     id: 'p-costrouter',
     title: 'RAG Cost Router',
