@@ -8,7 +8,7 @@ Built with **React 18 + TypeScript + Vite** and **d3-force** for the interactive
 All text lives in [`src/data/content.tsx`](src/data/content.tsx): profile, projects, experience, skills, about and interests.
 Components in `src/components/` only handle layout and behaviour.
 
-- **Add a project:** add an entry to `featured` (big cards) or `more` (grid). `tags` controls which filters show it.
+- **Add a project:** add an entry to `featured` (big cards) or `more` (grid). The two lead projects that share the top row, with a chart each, are listed in `LEADS` in `Work.tsx`. `tags` controls which filters show it.
 - **Add it to the hero map:** add a leaf to `LEAVES` in `src/components/WorkGraph.tsx` with an angle between its neighbours.
 - **Interest photos:** put an image in `public/interests/` (e.g. `hiking.jpg`) and set `photo: '/interests/hiking.jpg'` on that interest.
   Landscape images around 1200×900 px work best. Without a photo the card shows an illustration.

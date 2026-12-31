@@ -171,6 +171,20 @@ export const featured: Project[] = [
     ],
     links: [{ label: 'Live demo', href: live('footballkg') }, { label: 'View code', href: 'https://github.com/PrahasHegde/Football_KG' }],
   },
+  {
+    id: 'p-patchpilot',
+    title: 'PatchPilot',
+    kicker: 'Coding agents',
+    when: '2026',
+    hue: 'agents',
+    tags: ['agents'],
+    what: 'Plain-language task in, planned and independently tested Python project out.',
+    body: [
+      'A planner model structures the work, a coding agent writes files and runs tests through a tool loop, and the backend re-runs pytest itself before it reports success. Failures go back to the agent within a bounded turn budget. Imported projects are sandboxed per run, with ZIP checks against unsafe paths and symlinks.',
+    ],
+    stack: ['Nemotron 3 Ultra + Nano', 'Tool calling', 'FastAPI', 'SSE', 'React + TS', 'Tavily'],
+    links: [{ label: 'Live demo', href: live('patchpilot-mu') }, { label: 'View code', href: 'https://github.com/PrahasHegde/Patch_Pilot' }],
+  },
 ];
 
 export const tiebreakChart = {
@@ -182,25 +196,19 @@ export const tiebreakChart = {
   ],
 };
 
+/** HellaSwag score of the GPT from scratch after every 250M training tokens (README, tier 2). The last point is the final report's score. */
+export const gptChart = {
+  title: 'Closing in on GPT-2',
+  note: 'HellaSwag score over 2.5B training tokens',
+  scores: [24.3, 25.1, 25.9, 26.4, 26.3, 27.2, 27.1, 27.5, 27.7, 27.8],
+  gpt2: 29.7,
+  chance: 25,
+};
+
 const gh = (repo: string) => `https://github.com/PrahasHegde/${repo}`;
 
 /** All of these slide by in the "more projects" rows. */
 export const more: Project[] = [
-  {
-    id: 'p-patchpilot',
-    title: 'PatchPilot',
-    kicker: 'Coding agents',
-    when: '2026',
-    hue: 'agents',
-    tags: ['agents'],
-    line: 'Coding agents whose work is re-tested before it counts',
-    what: 'Plain-language task in, planned and independently tested Python project out.',
-    body: [
-      'A planner model structures the work, a coding agent writes files and runs tests through a tool loop, and the backend re-runs pytest itself before it reports success. Failures go back to the agent within a bounded turn budget. Imported projects are sandboxed per run, with ZIP checks against unsafe paths and symlinks.',
-    ],
-    stack: ['Nemotron 3 Ultra + Nano', 'Tool calling', 'FastAPI', 'SSE', 'React + TS', 'Tavily'],
-    links: [{ label: 'Live demo', href: live('patchpilot-mu') }, { label: 'View code', href: 'https://github.com/PrahasHegde/Patch_Pilot' }],
-  },
   {
     id: 'p-costrouter',
     title: 'RAG Cost Router',

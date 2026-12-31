@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { useSeen } from '../lib/motion';
 import { copyProjectLink, dot, ext, projectUrl, withTransition } from '../lib/ui';
-import { allProjects, demos, featured, filters, more, tiebreakChart, type Filter, type Project } from '../data/content';
+import { allProjects, demos, featured, filters, more, gptChart, tiebreakChart, type Filter, type Project } from '../data/content';
 import { details } from '../data/details';
 import { Arrow } from './Icons';
 import { Diagram } from './Diagrams';
@@ -46,6 +46,36 @@ function Compare() {
   );
 }
 
+/** The GPT's benchmark score during training, between random guessing and GPT-2. */
+function Climb() {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useSeen(ref, '-10%');
+  const { scores, gpt2, chance } = gptChart;
+  const y = (v: number) => ((30.5 - v) / 6.7) * 100; // the chart runs from 23.8% to 30.5%
+  const line = scores.map((v, i) => `${(i / (scores.length - 1)) * 100} ${y(v)}`).join('L');
+  const end = scores[scores.length - 1];
+  return (
+    <div ref={ref} className={`compare climb${inView ? ' in' : ''}`}>
+      <h4>{gptChart.title}</h4>
+      <p className="note">{gptChart.note}</p>
+      <div className="climb-plot" role="img" aria-label={`HellaSwag score rising from ${scores[0]}% to ${end}% during training. GPT-2 124M scores ${gpt2}%, random guessing ${chance}%.`}>
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path className="ref" d={`M0 ${y(gpt2)}H100M0 ${y(chance)}H100`} />
+          <path className="area" d={`M${line}L100 100L0 100Z`} />
+          <path className="run" d={`M${line}`} />
+        </svg>
+        <span className="ref-l" style={{ top: `${y(gpt2)}%` }}>GPT-2 124M · {gpt2}%</span>
+        <span className="ref-l under" style={{ top: `${y(chance)}%` }}>Random guessing · {chance}%</span>
+        <i className="tip" style={{ top: `${y(end)}%` }} />
+        <b style={{ top: `${y(end)}%` }}>{end}%</b>
+      </div>
+    </div>
+  );
+}
+
+/** The two lead projects share the top row; each opens with its own result. */
+const LEADS: Record<string, (() => JSX.Element) | undefined> = { 'p-tiebreak': Compare, 'p-gpt': Climb };
+
 function Metrics({ p }: { p: Project }) {
   return p.metrics ? <div className="metrics">{p.metrics.map((m) => <div key={m.v}><b>{m.v}</b><span>{m.l}</span></div>)}</div> : null;
 }
@@ -73,7 +103,8 @@ function Visual({ p, sizes, link }: { p: Project; sizes: string; link?: boolean 
 }
 
 /** A project card: one picture, one sentence. A click opens the pop-up; */
-function Card({ p, flag, onOpen }: { p: Project; flag?: boolean; onOpen: () => void }) {
+function Card({ p, onOpen }: { p: Project; onOpen: () => void }) {
+  const Lead = LEADS[p.id];
   const main = (
     <div className="card-body">
       <span className="kick mono">{p.kicker}</span>
@@ -86,8 +117,8 @@ function Card({ p, flag, onOpen }: { p: Project; flag?: boolean; onOpen: () => v
     </div>
   );
   return (
-    <article id={p.id} className={`card${flag ? ' flag' : ''}`} style={{ ...dot(p.hue), ['--vt' as string]: p.id }}>
-      {flag ? <>{main}<Compare /></> : <><Visual p={p} sizes="(max-width:640px) 92vw, (max-width:980px) 46vw, 30vw" />{main}</>}
+    <article id={p.id} className={`card${Lead ? ' flag' : ''}`} style={{ ...dot(p.hue), ['--vt' as string]: p.id }}>
+      {Lead ? <><Lead />{main}</> : <><Visual p={p} sizes="(max-width:640px) 92vw, (max-width:980px) 46vw, 30vw" />{main}</>}
     </article>
   );
 }
@@ -203,6 +234,9 @@ export function Work() {
   // "All" stays short: the featured cards, then the sliding rows. A filter goes deep: every match gets a card.
   const cards = filter === 'all' ? featured : allProjects.filter((p) => matches(p, filter));
 
+  const card = (p: Project) => <Card key={p.id} p={p} onOpen={() => setShown(p)} />;
+  const leads = cards.filter((p) => LEADS[p.id]);
+
   return (
     <section id="work">
       <div className="wrap">
@@ -217,7 +251,8 @@ export function Work() {
         </div>
 
         <div className="cards">
-          {cards.map((p) => <Card key={p.id} p={p} flag={p.id === 'p-tiebreak'} onOpen={() => setShown(p)} />)}
+          {leads.length > 0 && <div className="duo">{leads.map(card)}</div>}
+          {cards.filter((p) => !LEADS[p.id]).map(card)}
         </div>
       </div>
       {filter === 'all' && (
