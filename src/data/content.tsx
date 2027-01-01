@@ -78,14 +78,15 @@ export const featured: Project[] = [
     tags: ['eval'],
     what: 'A 110M-parameter language model, from tokenizer to chat, for $6.41 of cloud GPU time.',
     body: [
-      'I wrote every stage in PyTorch, without Hugging Face transformers: a byte-level BPE tokenizer with a Rust encoder, the transformer, the training loop, the evaluation and the chat fine-tuning. The main run trained on 2.5 billion tokens of FineWeb-Edu in 3.27 hours on one A100.',
-      'Scored with the same code on the same web text, it comes within 0.6% of OpenAI’s GPT-2 124M in bits per byte, with 11% fewer parameters. GPT-2 still leads on HellaSwag, 0.297 to 0.278. Six minutes of fine-tuning taught it to answer like an assistant, but not to be reliable: it once called the Sun the largest planet.',
+      'I wrote every stage in PyTorch, without Hugging Face transformers: the tokenizer, the transformer, training, evaluation and chat fine-tuning. The main run took 3.27 hours on one A100, for 2.5 billion tokens of web text.',
+      'On the same text it comes within 0.6% of OpenAI’s GPT-2 124M in bits per byte, though GPT-2 still leads on HellaSwag, 0.297 to 0.278. Fine-tuning taught it to answer like an assistant, but not to be reliable: it once called the Sun the largest planet.',
+      'Three more experiments ran on my 4 GB laptop: a scaling law, quantization from scratch and DPO preference tuning.',
     ],
     metrics: [
       { v: '$6.41', l: 'total cloud cost, of a $50 budget' },
       { v: '0.6%', l: 'behind GPT-2 124M in bits per byte (1.037 vs 1.031)' },
     ],
-    stack: ['PyTorch', 'Rust + PyO3', 'BPE tokenizer', 'RoPE + SwiGLU', 'torch.compile', 'SFT', 'Gradio', 'pytest'],
+    stack: ['PyTorch', 'Rust + PyO3', 'BPE tokenizer', 'RoPE + SwiGLU', 'SFT + DPO', 'Quantization', 'Scaling laws', 'pytest'],
     links: [
       { label: 'View code', href: 'https://github.com/PrahasHegde/LLM' },
       { label: 'Get the model', href: 'https://huggingface.co/prahasH10/gpt2-124m-chat' },

@@ -8,10 +8,12 @@ export const details: Record<string, Details> = {
     'Small 7–8B models fail either way (5–11%), because they can’t reliably build the table.',
   ] },
   'p-gpt': { points: [
-    'Twelve ablation runs on a laptop picked the design: the GPT-2 recipe was worse than RoPE, RMSNorm and SwiGLU by 0.035 validation loss, about 15 times the seed noise.',
-    'The Rust tokenizer gives the same output as the Python version and runs 23.7 times faster than it does without a cache.',
-    'Interrupted training resumes bit for bit, and a dollar cap inside the trainer stops a run that costs too much.',
-    'Testing every step on a 4 GB laptop first caught 9 bugs before they could cost GPU time. 121 tests run in CI.',
+    'Scaling law: four models of 5M to 27M parameters predicted the 110M model’s loss within 3.2% (3.42 against 3.31).',
+    'Quantization: int8 weights make the model 4 times smaller for 0.0002 extra loss. Int8 activations cost 0.40, until I traced it to one layer type (now 0.008).',
+    'DPO ranked the preferred reply first in 66% of unseen pairs, but made replies 33% longer and more repetitive, so the chat model doesn’t use it.',
+    'Twelve ablation runs picked the design: RoPE, RMSNorm and SwiGLU beat the GPT-2 recipe by 15 times the seed noise.',
+    'The Rust tokenizer matches the Python version exactly and runs 23.7 times faster than it does uncached.',
+    'Training resumes bit for bit and stops at a dollar cap. 134 tests run in CI.',
   ] },
   'p-garmi': { points: [
     'Names are a majority vote over recent frames, so labels don’t flicker.',
