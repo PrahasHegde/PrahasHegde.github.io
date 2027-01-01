@@ -73,7 +73,7 @@ const intents: Intent[] = [
   { name: 'evals', keys: ['eval', 'evaluation', 'benchmark', 'tiebreak', 'grpo', 'post-training', 'fine-tun', 'finetun', 'rlhf', 'reinforcement', 'lora', 'training'],
     text: 'Tiebreak is an eval he designed: 19 hand-derived tasks with a deterministic grader, run on 8 open-weight models. Large models scored 43% from memory and 91% with the rule text, and 93% of wrong answers matched the outdated rules exactly. For post-training, his team used GRPO and LoRA on Gemma-2 2B and reached 55% accuracy against a 25% random baseline. He also pretrained a 110M-parameter GPT from scratch and fine-tuned it for chat, for $6.41 of cloud GPU time. Social Pulse benchmarks a transformer ensemble on 12,284 tweets with confidence intervals and a contamination check.',
     sources: [S('p-tiebreak', 'Tiebreak'), S('p-grpo', 'Gemma GRPO'), S('p-gpt', 'GPT from scratch'), S('p-pulse', 'Social Pulse')] },
-  { name: 'pretraining', keys: ['from scratch', 'pretrain', 'pre-train', 'gpt', 'gpt-2', 'language model', 'transformer', 'tokenizer', 'hugging face model', 'scaling law', 'quantization', 'quantisation', 'quantize', 'int8', 'dpo', 'preference tuning'],
+  { name: 'pretraining', keys: ['from scratch', 'pretrain', 'pre-train', 'gpt', 'gpt-2', 'language model', 'transformer', 'tokenizer', 'hugging face model', 'scaling law', 'quantization', 'quantisation', 'quantize', 'int8', 'dpo', 'preference tuning', 'trained an llm', 'train an llm', 'trained a model', 'train a model'],
     text: 'He built a GPT-style language model from scratch in PyTorch: a BPE tokenizer with a Rust encoder, the transformer, the training loop, the evaluation and the chat fine-tuning. The 110M-parameter model trained on 2.5 billion tokens in 3.27 hours on one A100, and the whole project cost $6.41 in cloud GPU time. It comes within 0.6% of GPT-2 124M in bits per byte on the same web text, while GPT-2 keeps the lead on HellaSwag (0.297 to 0.278). The chat version learned the format of an assistant, but its facts are often wrong at this size. On his laptop he then fitted a scaling law that predicted the big run’s loss within 3.2%, wrote int8 and int4 quantization from scratch (int8 is 4 times smaller with almost no loss), and tried DPO preference tuning, which improved its metric but made replies longer and more repetitive.',
     sources: [S('p-gpt', 'GPT from scratch'), S('p-grpo', 'Gemma GRPO')] },
   { name: 'best project', keys: ['best', 'proud', 'favourite', 'favorite', 'standout', 'impressive', 'strongest', 'flagship', 'top project'],
@@ -103,12 +103,16 @@ const intents: Intent[] = [
   { name: 'knowledge graphs', keys: ['knowledge graph', 'graph', 'neo4j', 'network'],
     text: "At BMW he builds knowledge graphs that connect multi-source automotive data. In public, his Football Knowledge Graph covers every men's international since 1872 in 120,496 nodes and 421,592 edges, with a tool-calling agent on top. It is live.",
     sources: [S('x-bmw', 'BMW Group'), S('p-footballkg', 'Football Knowledge Graph')] },
-  { name: 'why hire', keys: ['why', 'should we hire', 'strength', 'different', 'unique', 'stand out', 'value', 'pitch', 'summary', 'who is'],
+  { name: 'why hire', keys: ['why', 'should we hire', 'strength', 'different', 'unique', 'stand out', 'value', 'pitch', 'summary'],
     text: "He builds AI you can check. His systems show their evidence: MoneyWise computes numbers with tools, Pushback cites every claim and strips invented citations, PatchPilot verifies code with independent tests, and Tiebreak grades models deterministically. Pair that with production experience at BMW and he's an engineer who ships LLM systems that hold up on real data.",
     sources: [S('work', 'Selected work'), S('p-tiebreak', 'Tiebreak'), S('x-bmw', 'BMW Group')] },
   { name: 'contact', keys: ['contact', 'email', 'reach', 'linkedin', 'github', 'cv', 'resume', 'phone', 'talk', 'call'],
     text: `Email is fastest: ${profile.email}. He's also on LinkedIn and GitHub (PrahasHegde). You can save his CV as a PDF with the "Save CV as PDF" button on this page.`,
     sources: [S('contact', 'Contact')] },
+  // last, so that any more specific answer wins a tie
+  { name: 'introduction', keys: ['who is', 'who are you', 'about him', 'about prahas', 'about you', 'introduce', 'introduction', 'background', 'hello', 'hi', 'hey'],
+    text: `${profile.name} is an AI engineer in Munich. He is an AI Intern at BMW Group, where he builds knowledge graphs and LLM systems for production plants, and he is studying for an MSc in Artificial Intelligence at THWS. He builds AI you can check: agents that cite their sources, RAG that respects permissions, and evals that catch what models get wrong. He is open to full-time AI and ML roles.`,
+    sources: [S('about', 'About'), S('x-bmw', 'BMW Group'), S('work', 'Selected work')] },
 ];
 
 const intentTokens = intents.map((it) => it.keys.map((k) => ({ phrase: k, toks: tokenize(k) })));
@@ -131,7 +135,9 @@ export function ask(question: string): Answer {
     let s = 0;
     const used = new Set<string>();
     for (const k of keys) {
-      if (k.toks.length > 1) {
+      if (!k.toks.length) { // only small words, such as "who is": match them as written
+        if (q.includes(k.phrase)) s += 1;
+      } else if (k.toks.length > 1) {
         if (q.includes(k.phrase)) { s += 2; k.toks.forEach((t) => used.add(t)); }
       } else {
         const hit = qt.find((w) => k.toks.some((t) => w === t || (t.length > 4 && w.startsWith(t))));

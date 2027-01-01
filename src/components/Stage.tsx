@@ -48,7 +48,7 @@ function useOnScreen(ref: RefObject<Element>) {
 /**
  * Every deployed app in one window. The ones that allow it run right here.
  * Until the visitor picks one, a tour moves through them: the bar on the current app is a CSS animation,
- * and its end is the cue for the next one. So hovering, focus or leaving the screen can pause it in CSS,
+ * and its end is the cue for the next one. So the button, focus or leaving the screen can pause it in CSS and it carries on from there,
  * and with reduced motion or on small screens (no bar) it never starts.
  */
 export function Stage() {
@@ -94,7 +94,7 @@ export function Stage() {
               <button key={x.id} type="button" aria-pressed={i === sel} onClick={() => pick(i)}>
                 <span>{x.title}<em>{projectOf(x.id).kicker}</em></span>
                 {pings[x.id] === false && <small>offline</small>}
-                {tour && i === sel && <b className="stage-time" aria-hidden="true" onAnimationEnd={() => show((sel + 1) % n)} />}
+                {!running && i === sel && <b className="stage-time" aria-hidden="true" onAnimationEnd={() => show((sel + 1) % n)} />}
               </button>
             ))}
           </div>

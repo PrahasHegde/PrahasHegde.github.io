@@ -44,6 +44,7 @@ export function CommandPalette({ open, setOpen }: { open: boolean; setOpen: (v: 
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (document.querySelector('dialog[open]')) return; // the search would open behind the pop-up
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setOpen(!open); }
       else if (e.key === '/' && !open && !/INPUT|TEXTAREA/.test((document.activeElement as HTMLElement)?.tagName)) { e.preventDefault(); setOpen(true); }
     };

@@ -18,7 +18,9 @@
 .stage-list small{color:var(--muted);font:400 12px var(--body)}
 .stage-time{position:absolute;inset:auto 16px 0;height:2px;border-radius:2px;background:var(--accent);transform-origin:0 50%;animation:stage-time 7s linear forwards paused}
 .touring .stage-time{animation-play-state:running}
-.touring:is(:hover,:has(:focus-visible)) .stage-time{animation-play-state:paused}
+/* it waits while someone uses the keyboard in it, points at the buttons below (they would change under the cursor) or has a pop-up or the search open */
+.touring:has(:focus-visible) .stage-time,:is(html:has(.pj[open]),html.searching) .touring .stage-time{animation-play-state:paused}
+@media (hover:hover){.touring:has(.stage-foot:hover) .stage-time{animation-play-state:paused}}
 @keyframes stage-time{from{transform:scaleX(0)}}
 .stage-win{display:grid;align-items:center;padding:26px clamp(20px,2vw,30px);background:var(--grain),radial-gradient(46% 60% at 88% 4%,color-mix(in srgb,var(--shape-2) 75%,transparent),transparent),radial-gradient(50% 62% at 6% 100%,color-mix(in srgb,var(--shape-2) 48%,transparent),transparent),linear-gradient(120deg,var(--deep),var(--shape-1) 55%,var(--deep));background-color:var(--deep)}
 .stage-frame{width:100%;max-width:max(560px,calc((100svh - 308px)*1.6));margin:0 auto;border-radius:18px;overflow:hidden;background:var(--surface);box-shadow:0 0 0 1px rgba(255,239,205,.35),0 0 0 9px rgba(255,240,236,.14),0 0 0 10px rgba(255,239,205,.26),0 34px 60px -18px rgba(15,0,5,.75)}
