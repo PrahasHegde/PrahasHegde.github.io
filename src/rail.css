@@ -3,7 +3,8 @@
 
 #work{overflow-x:clip}
 .rails{margin-top:64px;display:grid;grid-template-columns:minmax(0,1fr);gap:36px}
-.rail{--edge:max(clamp(24px,4.4vw,64px),calc((100% - var(--wrap))/2 + clamp(24px,4.4vw,64px)))}
+/* The row lines up with .wrap on both sides and shows --n whole tiles. --pad is room for the hover zoom; it stays under the gap, so no slice of the next tile shows. */
+.rail{--n:4;--pad:12px;--edge:max(clamp(24px,4.4vw,64px),calc((100% - var(--wrap))/2 + clamp(24px,4.4vw,64px)))}
 .rail-head{display:flex;align-items:center;justify-content:space-between;gap:20px}
 .rail h3{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(21px,2vw,26px);line-height:1.2;letter-spacing:-.02em}
 .rail h3 span{margin-left:6px;font:500 14px var(--mono);letter-spacing:0;color:var(--muted)}
@@ -12,15 +13,15 @@
 .rail-nav button:hover{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .rail-nav button[aria-disabled=true]{opacity:.4;cursor:default;background:var(--surface);border-color:var(--line-2);color:var(--ink)}
 .rail-nav svg{width:20px;height:20px}
-.rail ul{display:flex;gap:16px;margin:0;padding:20px var(--edge) 26px;list-style:none;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:var(--edge);scrollbar-width:none;cursor:grab;
-  --l:36px;--r:36px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--l),#000 calc(100% - var(--r)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--l),#000 calc(100% - var(--r)),transparent)}
+.rail ul{display:flex;gap:16px;margin:0 calc(var(--edge) - var(--pad));padding:20px var(--pad) 26px;list-style:none;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:var(--pad);scrollbar-width:none;cursor:grab;
+  --l:var(--pad);--r:var(--pad);-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--l),#000 calc(100% - var(--r)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--l),#000 calc(100% - var(--r)),transparent)}
 .rail.at-start ul{--l:0px}.rail.at-end ul{--r:0px}
 .rail ul::-webkit-scrollbar{display:none}
 .rail ul.dragging{scroll-snap-type:none;scroll-behavior:auto;cursor:grabbing;user-select:none;-webkit-user-select:none}
 .rail ul.dragging *{cursor:grabbing!important}
 .rail.fits ul{cursor:auto}.rail.fits :is(.rail-nav,.rail-bar){display:none}
 
-.tile-p{position:relative;flex:none;width:clamp(232px,20.5vw,300px);display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:var(--surface);border:1px solid var(--line);scroll-snap-align:start;scroll-margin-top:100px;transition:transform .32s cubic-bezier(.2,.8,.2,1),box-shadow .32s,border-color .32s}
+.tile-p{position:relative;flex:none;width:calc((100% - (var(--n) - 1)*16px)/var(--n));display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:var(--surface);border:1px solid var(--line);scroll-snap-align:start;scroll-margin-top:100px;transition:transform .32s cubic-bezier(.2,.8,.2,1),box-shadow .32s,border-color .32s}
 .tile-p .visual.framed :is(a,.frame){inset:14px 14px -8px}
 .tile-p .visual.framed .live{left:6px;bottom:18px}
 .tile-p .visual .live{left:10px;bottom:10px;padding:4px 9px;font-size:12px}
@@ -43,9 +44,12 @@
 .rail-bar i{position:absolute;top:8px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--sun),var(--accent));transition:height .15s,top .15s}
 .rail-bar:is(:hover,:active) i{top:7px;height:6px}
 }
+@media screen and (max-width:1180px){.rail{--n:3}}
+@media screen and (max-width:860px){.rail{--n:2}}
+/* phones: edge to edge, with the next tile peeking in to invite a swipe */
 @media screen and (max-width:640px){
   .rails{margin-top:48px;gap:28px}
-  .rail ul{gap:12px;padding-block:16px 18px;--l:0px;--r:0px}
+  .rail ul{gap:12px;margin:0;padding:16px var(--edge) 18px;scroll-padding-inline:var(--edge);--l:0px;--r:0px}
   .tile-p{width:min(68vw,264px)}
 }
 @media (prefers-reduced-motion:reduce){.tile-p,.tile-p:hover{transition:none;transform:none}}

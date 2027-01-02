@@ -32,8 +32,11 @@ export function Rail({ title, count, children }: { title: string; count: number;
   const page = (dir: 1 | -1) => {
     const el = list.current;
     if (!el) return;
+    // move by as many whole tiles as fit
+    const step = (el.firstElementChild as HTMLElement).offsetWidth + parseFloat(getComputedStyle(el).columnGap);
+    const by = Math.max(1, Math.floor(el.clientWidth / step)) * step;
     // after the last tile, the arrow slides back to the first one
-    if (dir === 1 && at.end) to(0); else to(el.scrollLeft + dir * el.clientWidth * 0.75);
+    if (dir === 1 && at.end) to(0); else to(el.scrollLeft + dir * by);
   };
 
   // Drag the tiles with a mouse. Touch already swipes by itself.
