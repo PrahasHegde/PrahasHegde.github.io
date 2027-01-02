@@ -4,7 +4,7 @@
 #work{overflow-x:clip}
 .rails{margin-top:64px;display:grid;grid-template-columns:minmax(0,1fr);gap:36px}
 /* The row lines up with .wrap on both sides and shows --n whole tiles. --pad is room for the hover zoom; it stays under the gap, so no slice of the next tile shows. */
-.rail{--n:4;--pad:12px;--edge:max(clamp(24px,4.4vw,64px),calc((100% - var(--wrap))/2 + clamp(24px,4.4vw,64px)))}
+.rail{--n:5;--pad:12px;--edge:max(clamp(24px,4.4vw,64px),calc((100% - var(--wrap))/2 + clamp(24px,4.4vw,64px)))}
 .rail-head{display:flex;align-items:center;justify-content:space-between;gap:20px}
 .rail h3{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(21px,2vw,26px);line-height:1.2;letter-spacing:-.02em}
 .rail h3 span{margin-left:6px;font:500 14px var(--mono);letter-spacing:0;color:var(--muted)}
@@ -44,7 +44,8 @@
 .rail-bar i{position:absolute;top:8px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--sun),var(--accent));transition:height .15s,top .15s}
 .rail-bar:is(:hover,:active) i{top:7px;height:6px}
 }
-@media screen and (max-width:1180px){.rail{--n:3}}
+@media screen and (max-width:1280px){.rail{--n:4}}
+@media screen and (max-width:1040px){.rail{--n:3}}
 @media screen and (max-width:860px){.rail{--n:2}}
 /* phones: edge to edge, with the next tile peeking in to invite a swipe */
 @media screen and (max-width:640px){

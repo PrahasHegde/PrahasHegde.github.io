@@ -7,7 +7,6 @@ import { details } from '../data/details';
 import { Arrow } from './Icons';
 import { Diagram } from './Diagrams';
 import { Rail } from './Rail';
-import { takeTurns } from '../lib/order';
 import { SectionHead } from './SectionHead';
 import { FocusArt } from './Sections';
 import { TryThis } from './TryThis';
@@ -140,8 +139,8 @@ function Tile({ p, onOpen, copy }: { p: Project; onOpen: () => void; /** Shown a
 
 const vision = (p: Project) => p.hue === 'cv' || p.hue === 'robotics';
 const RAILS = [
-  { title: 'Language models, data and machine learning', items: takeTurns(more.filter((p) => !vision(p)), 'language') },
-  { title: 'Computer vision and robotics', items: takeTurns(more.filter(vision), 'vision') },
+  { title: 'Language models, data and machine learning', items: more.filter((p) => !vision(p)) },
+  { title: 'Computer vision and robotics', items: more.filter(vision) },
 ];
 
 /** Opens the dialog. The scrollbar's width is only measured when no other pop-up has hidden it already. */
